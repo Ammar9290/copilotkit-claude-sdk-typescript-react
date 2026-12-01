@@ -1,0 +1,178 @@
+/**
+ * Nav entries for the "intelligence-features" doc group(s). Owned by that group alone.
+ *
+ * Each route: notes page at `path`, live demo at `path/demo-chat` when
+ * `hasDemo` is set. Update `status` / `statusNote` / `summary` as you
+ * implement and test — this is the QA record the README and /status read.
+ */
+import type { NavGroup } from "../nav-config";
+
+export const GROUPS: NavGroup[] = [
+  {
+    title: "Intelligence · Automatic Learning",
+    routes: [
+      {
+        path: "/learning",
+        title: "Overview",
+        docPath: "/claude-sdk-typescript/learning",
+        summary: "getLearningContainerId routes this agent's Threads into a Learning Space; the server-side experimental Learning API lists the Space, runs and Skill candidates.",
+        status: "partial",
+        statusNote: "Thread assignment works: cloud threads from intelligence-agent carry learningContainerId \"harness-learning\". The experimental management API lists the Space (0 runs, 0 candidates). Not exercised: the analysis itself (needs ~15 eligible threads or a manual run) and Skill review. The Space was created via an undocumented POST /api/v1/learning/containers, because the doc's CLI/dashboard paths need interactive login.",
+        hasDemo: true,
+        agentId: "intelligence-agent",
+        nestedProvider: true,
+        premium: true,
+      },
+      {
+        path: "/intelligence/learned-skills",
+        title: "Skill delivery",
+        docPath: "/claude-sdk-typescript/intelligence/learned-skills",
+        summary: "BuiltInAgent with learnedSkills on the harness Learning Space: published Skills would appear as a catalog plus copilotkit_load_skill / copilotkit_read_skill_file.",
+        status: "partial",
+        statusNote: "The BuiltInAgent with learnedSkills runs and replies. The Space's snapshot is empty (manifest revision \"0\", skills: []), so copilotkit_load_skill / copilotkit_read_skill_file are never offered and delivery of a real Skill is unproven. The first run under dev-server load failed with \"The learned-skills request timed out.\" (5 s default requestTimeoutMs). No Claude Agent SDK adapter exists, so this runs on BuiltInAgent (AI SDK), not the Claude server.",
+        hasDemo: true,
+        agentId: "intelligence-skills",
+        nestedProvider: true,
+        premium: true,
+      },
+      {
+        path: "/intelligence/memories",
+        title: "User Memories",
+        docPath: "/claude-sdk-typescript/intelligence/memories",
+        summary: "memory.access policy on the runtime; the agent saves a memory through save_memory and the doc's useMemories() list shows it live.",
+        status: "partial",
+        statusNote: "Browser half works: useMemories() snapshot, realtime delta in about 2.5 s after a save, removeMemory (Forget). Agent half does not: with memory.access granting read-write, the run's Intelligence MCP lists only copilotkit_knowledge_base_shell, so save_memory/recall_memory/forget_memory never reach the agent and \"Remember that...\" saves nothing. /info reports runtimeEntitlements.features.memory: false for this Developer project.",
+        hasDemo: true,
+        agentId: "intelligence-agent",
+        nestedProvider: true,
+        premium: true,
+      },
+    ],
+  },
+  {
+    title: "Intelligence · Trajectories",
+    routes: [
+      {
+        path: "/intelligence/trajectories",
+        title: "Overview",
+        docPath: "/claude-sdk-typescript/intelligence/trajectories",
+        summary: "What a Trajectory is and how it feeds Automatic Learning; the guides it links are tested on the next routes.",
+        status: "reference",
+        statusNote: "Overview only. Trajectories are early access (enabled per project by CopilotKit engineers).",
+        premium: true,
+      },
+      {
+        path: "/intelligence/trajectories-quickstart",
+        title: "Quickstart",
+        docPath: "/claude-sdk-typescript/intelligence/trajectories-quickstart",
+        summary: "The quickstart's `learning` provider prop, pointed at cloud Intelligence (the CLI local stack is macOS-only).",
+        status: "partial",
+        statusNote: "Only step 4 (the learning prop) can run, and it gets no Trajectory. Doc steps 1-3 (copilotkit local setup) need macOS + Docker Desktop, so the demo uses cloud Intelligence. Capture then fails: console \"Trajectory capture did not start (TRAJECTORIES_ENTITLEMENT_UNAVAILABLE)\", and trajectoryId stays null. Trajectories are early access per project. Chat still works.",
+        hasDemo: true,
+        agentId: "intelligence-agent",
+        nestedProvider: true,
+        premium: true,
+      },
+      {
+        path: "/intelligence/capture-interactions",
+        title: "Capture interactions",
+        docPath: "/claude-sdk-typescript/intelligence/capture-interactions",
+        summary: "Consent toggle, autoStart:false + startTrajectory(), emitTrajectoryEvent outcomes, data-copilotkit-action and onError, all on one provider.",
+        status: "partial",
+        statusNote: "Provider learning prop, onError and the doc's ApproveButton (approveDeal then emitTrajectoryEvent) all run, and onError receives TRAJECTORIES_ENTITLEMENT_UNAVAILABLE. No Trajectory starts (trajectoryId null), so no events are saved and no rating thumbs appear on replies. Trajectories are early access, enabled per project by CopilotKit.",
+        hasDemo: true,
+        agentId: "intelligence-agent",
+        nestedProvider: true,
+        premium: true,
+      },
+      {
+        path: "/intelligence/captured-data",
+        title: "Captured data",
+        docPath: "/claude-sdk-typescript/intelligence/captured-data",
+        summary: "Event fields, redaction limits and exclusion controls; the standalone-collector demo shows the real events these rules produce.",
+        status: "reference",
+        statusNote: "Reference tables. The exclusion controls (data-copilotkit-ignore, beforeSend, capture flags) are exercised on /intelligence/standalone-collector.",
+      },
+      {
+        path: "/intelligence/trajectories-reference",
+        title: "API reference",
+        docPath: "/claude-sdk-typescript/intelligence/trajectories-reference",
+        summary: "learning prop options, Core methods and capture error codes.",
+        status: "reference",
+        statusNote: "API reference. Its options and methods are exercised on /intelligence/capture-interactions.",
+      },
+      {
+        path: "/intelligence/standalone-collector",
+        title: "Standalone collector",
+        docPath: "/claude-sdk-typescript/intelligence/standalone-collector",
+        summary: "@copilotkit/learning createCollector + httpSink posting batches to a local endpoint; the received batches are shown live.",
+        status: "working",
+        hasDemo: true,
+      },
+    ],
+  },
+  {
+    title: "Intelligence · Analytics & Channels",
+    routes: [
+      {
+        path: "/intelligence/analytics",
+        title: "Product Analytics",
+        docPath: "/claude-sdk-typescript/intelligence/analytics",
+        summary: "Dashboard-only metrics computed from runs that reach Intelligence; this harness's runs feed it, but there is no API to read them back.",
+        status: "reference",
+        statusNote: "Dashboard view in the Intelligence web app; the doc says charts are not exported and gives no API. Not testable from this app.",
+        premium: true,
+      },
+      {
+        path: "/intelligence/channels",
+        title: "Channels",
+        docPath: "/claude-sdk-typescript/intelligence/channels",
+        summary: "Slack / Teams delivery of the same agent through Intelligence; overview only, setup lives in the /slack guides.",
+        status: "reference",
+        statusNote: "Requires a Slack or Teams workspace plus managed channels (this project's entitlement: managed_channels.max_channels = 0). Not testable locally.",
+        premium: true,
+      },
+    ],
+  },
+  {
+    title: "Intelligence · Hosting",
+    routes: [
+      {
+        path: "/intelligence/managed-intelligence-platform",
+        title: "Cloud-hosted",
+        docPath: "/claude-sdk-typescript/intelligence/managed-intelligence-platform",
+        summary: "Sign in, project, API key: the cloud-hosted setup this harness's key came from.",
+        status: "reference",
+        statusNote: "Web-app walkthrough. The key it produces is what the Quickstart demo uses.",
+        premium: true,
+      },
+      {
+        path: "/intelligence/self-hosting",
+        title: "Self-hosted",
+        docPath: "/claude-sdk-typescript/intelligence/self-hosting",
+        summary: "Helm chart install on Kubernetes: dependencies, values and runtime endpoint settings.",
+        status: "reference",
+        statusNote: "Requires a Team Self-hosted / Enterprise license and a Kubernetes cluster. Not testable locally.",
+        premium: true,
+      },
+      {
+        path: "/intelligence/self-hosting-ecs",
+        title: "AWS ECS/Fargate",
+        docPath: "/claude-sdk-typescript/intelligence/self-hosting-ecs",
+        summary: "ECS/Fargate bundle install in your AWS account.",
+        status: "reference",
+        statusNote: "Requires a self-hosted license and an AWS account. Not testable locally.",
+        premium: true,
+      },
+      {
+        path: "/intelligence/self-hosting-local",
+        title: "Local evaluation",
+        docPath: "/claude-sdk-typescript/intelligence/self-hosting-local",
+        summary: "`copilotkit local setup` runs Intelligence in Docker on a Mac.",
+        status: "reference",
+        statusNote: "Not runnable here: the doc says the CLI supports macOS + Docker Desktop and does not run on Windows. This machine is Windows 11 (Docker 29.8 is installed, but that does not help).",
+        premium: true,
+      },
+    ],
+  },
+];

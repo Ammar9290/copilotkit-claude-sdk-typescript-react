@@ -1,0 +1,108 @@
+/* CSS Customization — https://docs.copilotkit.ai/claude-sdk-typescript/custom-look-and-feel/css
+ *
+ * Blocks marked DOC are the page's published code, verbatim. Blocks marked
+ * HARNESS are needed to make them run and are not on the page. */
+
+/* HARNESS: the page's token block reads `--halcyon-*` variables but the page
+ * never publishes their definitions. These values are the palette an earlier
+ * revision of the same page published (warm paper, ink, copper ember). */
+.chat-css-demo-scope {
+  --halcyon-paper: #f4efe6;
+  --halcyon-paper-soft: #ece6d9;
+  --halcyon-paper-elevated: #fbf8f2;
+  --halcyon-card: #ffffff;
+  --halcyon-rule: #d6cfbe;
+  --halcyon-ink: #1a1714;
+  --halcyon-ink-mute: #7a7468;
+  --halcyon-ember: #c44a1f;
+  --halcyon-ember-soft: #f3d7c5;
+  --halcyon-serif: "Fraunces", "Source Serif Pro", ui-serif, Georgia, "Times New Roman", serif;
+  --halcyon-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--halcyon-paper);
+}
+
+/* #region tokens */
+/* DOC: "CSS Variables (Easiest)" */
+/* CopilotKit v2 reads these on the [data-copilotkit] root inside the chat.
+ * Re-pointing them under our scope retints every Tailwind utility the
+ * runtime renders (user message bubble, prose, borders, focus rings, …)
+ * without us having to touch any individual class. */
+.chat-css-demo-scope [data-copilotkit] {
+  --background: var(--halcyon-paper);
+  --foreground: var(--halcyon-ink);
+  --card: var(--halcyon-card);
+  --card-foreground: var(--halcyon-ink);
+  --popover: var(--halcyon-paper-elevated);
+  --popover-foreground: var(--halcyon-ink);
+  --primary: var(--halcyon-ember);
+  --primary-foreground: var(--halcyon-paper-elevated);
+  --secondary: var(--halcyon-paper-soft);
+  --secondary-foreground: var(--halcyon-ink);
+  --muted: var(--halcyon-paper-soft);
+  --muted-foreground: var(--halcyon-ink-mute);
+  --accent: var(--halcyon-ember-soft);
+  --accent-foreground: var(--halcyon-ember);
+  --destructive: #b3361b;
+  --destructive-foreground: var(--halcyon-paper-elevated);
+  --border: var(--halcyon-rule);
+  --input: var(--halcyon-rule);
+  --ring: var(--halcyon-ember);
+  --radius: 0px;
+}
+/* #endregion tokens */
+
+/* #region bubble */
+/* DOC: "Custom CSS" — the user message bubble block */
+/* User message — a "transmission" in JetBrains Mono on a paper card. The
+ * outer wrapper is the right-aligning flex column; we leave it transparent
+ * and style the inner bubble (which uses cpk:bg-muted, hence we also
+ * target the substring class as a stable hook). */
+.chat-css-demo-scope .copilotKitMessage.copilotKitUserMessage {
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.chat-css-demo-scope
+  .copilotKitMessage.copilotKitUserMessage
+  > [class*="bg-muted"] {
+  font-family: var(--halcyon-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--halcyon-ink);
+  background: var(--halcyon-paper-elevated);
+  border: 1px solid var(--halcyon-rule);
+  border-left: 2px solid var(--halcyon-ember);
+  border-radius: 0;
+  padding: 12px 16px 12px 18px;
+  letter-spacing: -0.005em;
+  line-height: 1.55;
+  box-shadow: 0 1px 0 rgba(26, 23, 20, 0.03);
+  position: relative;
+}
+
+/* A mono "→" marker before the user's text to read like a CLI prompt. */
+.chat-css-demo-scope
+  .copilotKitMessage.copilotKitUserMessage
+  > [class*="bg-muted"]::before {
+  content: "→";
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--halcyon-ember);
+  font-weight: 500;
+}
+/* #endregion bubble */
+
+/* #region classes */
+/* DOC: the generic "Custom CSS" / "Custom Fonts" examples, scoped under the
+ * demo wrapper as the page recommends. */
+.chat-css-demo-scope .copilotKitMessages {
+  padding: 2rem;
+  font-family: var(--halcyon-serif);
+}
+
+.chat-css-demo-scope .copilotKitInput {
+  font-family: var(--halcyon-mono);
+}
+/* #endregion classes */

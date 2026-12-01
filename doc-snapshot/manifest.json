@@ -1,0 +1,1074 @@
+{
+  "schema": 1,
+  "docsRoot": "https://docs.copilotkit.ai/claude-sdk-typescript",
+  "syncedAt": "2026-11-20T18:14:36.942Z",
+  "pages": {
+    "/claude-sdk-typescript/AG-UI-Streams": {
+      "file": "claude-sdk-typescript__AG-UI-Streams.md",
+      "sha256": "a2a0047aebfc6c09b638b8773e151f10cab0c91b68c60115047dbf80efc7cd6d",
+      "bytes": 10911,
+      "lines": 188,
+      "routes": [
+        "/AG-UI-Streams"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/auth": {
+      "file": "claude-sdk-typescript__auth.md",
+      "sha256": "d7984c964a1e822ddf04b5feba6cd147a2db13b390159595e3639b1cfe356ddc",
+      "bytes": 13415,
+      "lines": 261,
+      "routes": [
+        "/auth"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/ag-ui": {
+      "file": "claude-sdk-typescript__backend__ag-ui.md",
+      "sha256": "51f731e0d93a8ee3481c32df48994ee67c15ff0e6d4c6e8de5e8e9505fd243db",
+      "bytes": 4452,
+      "lines": 126,
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/agent-runner": {
+      "file": "claude-sdk-typescript__backend__agent-runner.md",
+      "sha256": "3e25d468fdb1d8a40d8b5edc0f24b5a299fb4e09496a15c83e6cb78322d66fe7",
+      "bytes": 13740,
+      "lines": 271,
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/copilot-runtime": {
+      "file": "claude-sdk-typescript__backend__copilot-runtime.md",
+      "sha256": "7a377fbe3145b48963215d9b08787d3797445e6bbec3e7973063cbc4c9d47b48",
+      "bytes": 16966,
+      "lines": 341,
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/custom-ag-ui-agent": {
+      "file": "claude-sdk-typescript__backend__custom-ag-ui-agent.md",
+      "sha256": "2d76a2a9c0cbb879bcaee1c184da14c88a11e2f0d1fa060173ca3fecc2b29601",
+      "bytes": 8013,
+      "lines": 212,
+      "routes": [
+        "/backend/custom-ag-ui-agent"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/custom-agent": {
+      "file": "claude-sdk-typescript__backend__custom-agent.md",
+      "sha256": "1db46e61e96ecd7c46bf18a3599ee3fb5a5f0dfe6b719500d47c0fa4caf5039c",
+      "bytes": 18204,
+      "lines": 565,
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/message-history": {
+      "file": "claude-sdk-typescript__backend__message-history.md",
+      "sha256": "e375cc91731d6a8fd116cfde7fd47380e44d490ac556df90e5e911f49ae81496",
+      "bytes": 14532,
+      "lines": 341,
+      "routes": [
+        "/backend/message-history"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/runtime-endpoints": {
+      "file": "claude-sdk-typescript__backend__runtime-endpoints.md",
+      "sha256": "1aa7255dd63962ac96e80128d9469ddc2219f56ea928c63993313013949ab616",
+      "bytes": 29474,
+      "lines": 663,
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/backend/self-managed-agents": {
+      "file": "claude-sdk-typescript__backend__self-managed-agents.md",
+      "sha256": "9af2e1535cd95fe5c7da801562b5485e4e4074e7ce1bddb3b17b8fd9e6bd2a0b",
+      "bytes": 3752,
+      "lines": 97,
+      "routes": [
+        "/backend/self-managed-agents"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:38 GMT"
+    },
+    "/claude-sdk-typescript/build-with-agents": {
+      "file": "claude-sdk-typescript__build-with-agents.md",
+      "sha256": "64e16195a0b0b7dcff164c65d2ba32f7d801a8be6f8038c3dd682f06fcde5cbc",
+      "bytes": 19776,
+      "lines": 593,
+      "routes": [
+        "/build-with-agents"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/contributing/code-contributions": {
+      "file": "claude-sdk-typescript__contributing__code-contributions.md",
+      "sha256": "bbd18b05e6337f06003afc82e7fbfb0194d3c41fd817659fed1df5a33fe36193",
+      "bytes": 4156,
+      "lines": 122,
+      "routes": [
+        "/contributing/code-contributions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/contributing/docs-contributions": {
+      "file": "claude-sdk-typescript__contributing__docs-contributions.md",
+      "sha256": "bc45c4b8ce4522a1a70eda9590a83ea9cfe38be8bba5f015a14b3df2f7abf919",
+      "bytes": 3461,
+      "lines": 79,
+      "routes": [
+        "/contributing/docs-contributions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/custom-look-and-feel/css": {
+      "file": "claude-sdk-typescript__custom-look-and-feel__css.md",
+      "sha256": "494e77903ffbabfc10761b7a668ee18200e1693e0514386041a859b86e63a3d9",
+      "bytes": 10958,
+      "lines": 304,
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/custom-look-and-feel/headless-ui": {
+      "file": "claude-sdk-typescript__custom-look-and-feel__headless-ui.md",
+      "sha256": "39fa420fe2b3817ada33d2c1e381cbdd4d49b430601861cd62c96c1c7d02578c",
+      "bytes": 13749,
+      "lines": 358,
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/custom-look-and-feel/markdown": {
+      "file": "claude-sdk-typescript__custom-look-and-feel__markdown.md",
+      "sha256": "f57d988e7fad5698a8bc22a20f49267d6e016ff492c53196014ee91755f30a48",
+      "bytes": 5858,
+      "lines": 163,
+      "routes": [
+        "/custom-look-and-feel/markdown"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/custom-look-and-feel/reasoning-messages": {
+      "file": "claude-sdk-typescript__custom-look-and-feel__reasoning-messages.md",
+      "sha256": "4ef3406708884e69d5f4a6a581d20ceb6ca5897b09c0893fbb70f1afc51491e4",
+      "bytes": 9459,
+      "lines": 310,
+      "routes": [
+        "/custom-look-and-feel/reasoning-messages"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/custom-look-and-feel/slots": {
+      "file": "claude-sdk-typescript__custom-look-and-feel__slots.md",
+      "sha256": "a977e8916eb0150407bcb13236b4862c69bb377830c7f8964807068b16c1987f",
+      "bytes": 9023,
+      "lines": 281,
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/deploy/agentcore": {
+      "file": "claude-sdk-typescript__deploy__agentcore.md",
+      "sha256": "75798bb12a02c7ea109942423595ecd41fbbe60907b90b73afb2d3cd989bf19d",
+      "bytes": 15214,
+      "lines": 396,
+      "routes": [
+        "/deploy/agentcore"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/deploy/aws-lambda": {
+      "file": "claude-sdk-typescript__deploy__aws-lambda.md",
+      "sha256": "6f20c17f6c06b6c57377a0d1eec5aec7977fc23a22bf1d193c62277ed3127753",
+      "bytes": 18268,
+      "lines": 430,
+      "routes": [
+        "/deploy/aws-lambda"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/deploy/langsmith": {
+      "file": "claude-sdk-typescript__deploy__langsmith.md",
+      "sha256": "4eeb9d4fb3cb86418d9ef5a76ee525e72e78abb2424d918dfaf4400038d9831a",
+      "bytes": 178,
+      "lines": 6,
+      "routes": [
+        "/deploy/langsmith"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/frontend-tools": {
+      "file": "claude-sdk-typescript__frontend-tools.md",
+      "sha256": "5f1634c8c7b9d4ca66ba839755d6f8bad46eaa7c6bbf1eeb8cf1bad8dc8a9034",
+      "bytes": 6214,
+      "lines": 164,
+      "routes": [
+        "/frontend-tools"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/a2ui": {
+      "file": "claude-sdk-typescript__generative-ui__a2ui.md",
+      "sha256": "a515bdfa9a67ea98d5b2480709ccf9da5062f809ccb44fe88419ccfa072e24ba",
+      "bytes": 6835,
+      "lines": 174,
+      "routes": [
+        "/generative-ui/a2ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components": {
+      "file": "claude-sdk-typescript__generative-ui__components.md",
+      "sha256": "1c5c81d0e757574b20a7d7853c963fd43c393b1c2e226b255b709b439df7450d",
+      "bytes": 33854,
+      "lines": 793,
+      "routes": [
+        "/generative-ui/components"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/hashbrown": {
+      "file": "claude-sdk-typescript__generative-ui__hashbrown.md",
+      "sha256": "e2c6ee03db03271a7140541225a79a3c9c5a3f708f949760208b8628c0fac25b",
+      "bytes": 12221,
+      "lines": 370,
+      "routes": [
+        "/generative-ui/hashbrown"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:39 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/json-render": {
+      "file": "claude-sdk-typescript__generative-ui__json-render.md",
+      "sha256": "4132d4847eb891055f3274a780fbc7544c419cd25ce3462caccd5c94aaac2912",
+      "bytes": 10467,
+      "lines": 307,
+      "routes": [
+        "/generative-ui/json-render"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/mcp-apps": {
+      "file": "claude-sdk-typescript__generative-ui__mcp-apps.md",
+      "sha256": "19043d7472a26177efd7abe3c92517de9fe441f4223a83941b7845802bebc4c7",
+      "bytes": 11217,
+      "lines": 299,
+      "routes": [
+        "/generative-ui/mcp-apps"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/open-generative-ui": {
+      "file": "claude-sdk-typescript__generative-ui__open-generative-ui.md",
+      "sha256": "297e9ea34fd2804aee58f6ff88c1692f13ea9c737af3319015d1c1a988a9f23c",
+      "bytes": 11572,
+      "lines": 291,
+      "routes": [
+        "/generative-ui/open-generative-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/reasoning": {
+      "file": "claude-sdk-typescript__generative-ui__reasoning.md",
+      "sha256": "557121dce79934aa102dab011b52d7271963f16a29a5756fe95b5afbc458665b",
+      "bytes": 6198,
+      "lines": 179,
+      "routes": [
+        "/generative-ui/reasoning"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/state-rendering": {
+      "file": "claude-sdk-typescript__generative-ui__state-rendering.md",
+      "sha256": "ca5269690286413d75516599746755e0343f3eebaa42382c1d4d85b358ebf743",
+      "bytes": 13068,
+      "lines": 432,
+      "routes": [
+        "/generative-ui/state-rendering"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/tool-based": {
+      "file": "claude-sdk-typescript__generative-ui__tool-based.md",
+      "sha256": "93c7bb3d6c91fa67042161b591271369a51bb425c18fec905466809e1ae4ec54",
+      "bytes": 6396,
+      "lines": 175,
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/tool-rendering": {
+      "file": "claude-sdk-typescript__generative-ui__tool-rendering.md",
+      "sha256": "edf5f4013019df6ed790faa8a0ca877c9c8a9e10c43349dc84c1da89610e7359",
+      "bytes": 22216,
+      "lines": 732,
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/headless-threads": {
+      "file": "claude-sdk-typescript__headless-threads.md",
+      "sha256": "a47289b7fea301cdfdb217a6896148533f9c83df5523fb1442695432ef43c2fe",
+      "bytes": 10994,
+      "lines": 238,
+      "routes": [
+        "/headless-threads"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/human-in-the-loop": {
+      "file": "claude-sdk-typescript__human-in-the-loop.md",
+      "sha256": "709f5a01d6bfb9f02eaf0d052b304c1b462ac5727f229b592abea0bf93c75993",
+      "bytes": 8741,
+      "lines": 248,
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/human-in-the-loop/governed-actions": {
+      "file": "claude-sdk-typescript__human-in-the-loop__governed-actions.md",
+      "sha256": "d27cb6dc38ae46536ad7e2fce0e6ec314e4010424265b8a421372474d23c790d",
+      "bytes": 8807,
+      "lines": 288,
+      "routes": [
+        "/human-in-the-loop/governed-actions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/human-in-the-loop/headless": {
+      "file": "claude-sdk-typescript__human-in-the-loop__headless.md",
+      "sha256": "9b82d37def56c0af9722889acf169a9aa6cdc5c80d7069c00d4c47e3b6bf086f",
+      "bytes": 2598,
+      "lines": 58,
+      "routes": [
+        "/human-in-the-loop/headless"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/human-in-the-loop/useInterrupt": {
+      "file": "claude-sdk-typescript__human-in-the-loop__useInterrupt.md",
+      "sha256": "604c575e8dfb299966b47e036867c8017c5bca0f529e3a970d340c440d326997",
+      "bytes": 9358,
+      "lines": 226,
+      "routes": [
+        "/human-in-the-loop/useInterrupt"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/inspector": {
+      "file": "claude-sdk-typescript__inspector.md",
+      "sha256": "63a71d32d41e67a1378c44d597fd9767d787ac653b3540c5cab6887c1a5528c4",
+      "bytes": 21865,
+      "lines": 360,
+      "routes": [
+        "/inspector"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/analytics": {
+      "file": "claude-sdk-typescript__intelligence__analytics.md",
+      "sha256": "c8fc40655d874dc2a928b58b356bdf761c059b40d495c6cd6ce41206d9cc0260",
+      "bytes": 9932,
+      "lines": 148,
+      "routes": [
+        "/intelligence/analytics"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/bring-your-own-thread-system": {
+      "file": "claude-sdk-typescript__intelligence__bring-your-own-thread-system.md",
+      "sha256": "f7b89319c45140b358607a624d4575d92c97b310cf69c570be5c5a910d907563",
+      "bytes": 4814,
+      "lines": 67,
+      "routes": [
+        "/intelligence/bring-your-own-thread-system"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/capture-interactions": {
+      "file": "claude-sdk-typescript__intelligence__capture-interactions.md",
+      "sha256": "385e8c146661f7db08bd7b142ad1ffc0b1848f9dc523307dccc2f845e283181f",
+      "bytes": 9747,
+      "lines": 223,
+      "routes": [
+        "/intelligence/capture-interactions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:40 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/captured-data": {
+      "file": "claude-sdk-typescript__intelligence__captured-data.md",
+      "sha256": "2b6af17df9b7cf41b7a4754a5dcfb46eca3536a04000cb0c5ebd9c7cfaab3f16",
+      "bytes": 21988,
+      "lines": 262,
+      "routes": [
+        "/intelligence/captured-data"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/channels": {
+      "file": "claude-sdk-typescript__intelligence__channels.md",
+      "sha256": "d68701a33211d16af98be1e8c53808c88b69e695038921f680b1c7de240e2adb",
+      "bytes": 3919,
+      "lines": 54,
+      "routes": [
+        "/intelligence/channels"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/intelligence-platform": {
+      "file": "claude-sdk-typescript__intelligence__intelligence-platform.md",
+      "sha256": "22bd23be6d06c866f6f07f3b3bd257d46621708d7065abec542b8bb5a537b198",
+      "bytes": 5139,
+      "lines": 72,
+      "routes": [
+        "/intelligence/intelligence-platform"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/learned-skills": {
+      "file": "claude-sdk-typescript__intelligence__learned-skills.md",
+      "sha256": "9332ab39392c35eb23872c2b8c88585769a3d6450aa8468ef2b319aaf9a02d65",
+      "bytes": 30115,
+      "lines": 554,
+      "routes": [
+        "/intelligence/learned-skills"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/managed-intelligence-platform": {
+      "file": "claude-sdk-typescript__intelligence__managed-intelligence-platform.md",
+      "sha256": "4da545be91ec9d3f1e51ad3d1b065a53e64285d270212bcfacbc58aae56867de",
+      "bytes": 5745,
+      "lines": 104,
+      "routes": [
+        "/intelligence/managed-intelligence-platform"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/memories": {
+      "file": "claude-sdk-typescript__intelligence__memories.md",
+      "sha256": "7257524a4b00da8d94c13b7816d0e93453a439a882445441e81e261c4694b918",
+      "bytes": 19110,
+      "lines": 432,
+      "routes": [
+        "/intelligence/memories"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/overview": {
+      "file": "claude-sdk-typescript__intelligence__overview.md",
+      "sha256": "19b53441217fac499e28152ab1e8559a7ae0592cd3532d77ce64bb4c3935b3cf",
+      "bytes": 4060,
+      "lines": 63,
+      "routes": [
+        "/intelligence/overview"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/plans": {
+      "file": "claude-sdk-typescript__intelligence__plans.md",
+      "sha256": "e8085af7e38da08fc98c35724aab592fb0b2fde12dafe974fb5986f4f93084e2",
+      "bytes": 2454,
+      "lines": 46,
+      "routes": [
+        "/intelligence/plans"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/quickstart": {
+      "file": "claude-sdk-typescript__intelligence__quickstart.md",
+      "sha256": "231eba0c156555bd792257dad44f44b277ba0e5990f64d104e798721109240e1",
+      "bytes": 28444,
+      "lines": 619,
+      "routes": [
+        "/intelligence/quickstart"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/self-hosting": {
+      "file": "claude-sdk-typescript__intelligence__self-hosting.md",
+      "sha256": "88bdd6c132a28f792ab101cd21a43537055df344b7f2511ce07161f6203d1aed",
+      "bytes": 40755,
+      "lines": 579,
+      "routes": [
+        "/intelligence/self-hosting"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/self-hosting-ecs": {
+      "file": "claude-sdk-typescript__intelligence__self-hosting-ecs.md",
+      "sha256": "6d97088bbfc72c7dbb620e597d89c6bc9a9f651a2872d9e2bbde24681f243645",
+      "bytes": 23843,
+      "lines": 366,
+      "routes": [
+        "/intelligence/self-hosting-ecs"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/self-hosting-local": {
+      "file": "claude-sdk-typescript__intelligence__self-hosting-local.md",
+      "sha256": "051d85bae70f9a1d6018dcb816fd699d6fe723c1fc653f29294f2315cc44a477",
+      "bytes": 13417,
+      "lines": 255,
+      "routes": [
+        "/intelligence/self-hosting-local"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:41 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/server-side-runs": {
+      "file": "claude-sdk-typescript__intelligence__server-side-runs.md",
+      "sha256": "8cf53d569fcfaaa1b0463d33558d29bff828c980747aa109a7b19d2bb71aea15",
+      "bytes": 5534,
+      "lines": 99,
+      "routes": [
+        "/intelligence/server-side-runs"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/standalone-collector": {
+      "file": "claude-sdk-typescript__intelligence__standalone-collector.md",
+      "sha256": "523cddf65af472295964a934f29fd5f64b81cf4578c5d52145e713962d9188fc",
+      "bytes": 3701,
+      "lines": 105,
+      "routes": [
+        "/intelligence/standalone-collector"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/threads-explained": {
+      "file": "claude-sdk-typescript__intelligence__threads-explained.md",
+      "sha256": "5412a682e25f3fda406e2c6323970bca93f2ae4dd1a7c42fcb1eed72e8d4e9e2",
+      "bytes": 11515,
+      "lines": 167,
+      "routes": [
+        "/intelligence/threads-explained"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/trajectories": {
+      "file": "claude-sdk-typescript__intelligence__trajectories.md",
+      "sha256": "f53a4dad495a65fb38a418d6a58bece9e85c6e543cd06f223dfe68c81aefc381",
+      "bytes": 2821,
+      "lines": 47,
+      "routes": [
+        "/intelligence/trajectories"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/trajectories-quickstart": {
+      "file": "claude-sdk-typescript__intelligence__trajectories-quickstart.md",
+      "sha256": "d18df0030529014ea46d54e7d5c9f48bb4eaeaa6c8baa9b98c1715d14cc20056",
+      "bytes": 7591,
+      "lines": 174,
+      "routes": [
+        "/intelligence/trajectories-quickstart"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/intelligence/trajectories-reference": {
+      "file": "claude-sdk-typescript__intelligence__trajectories-reference.md",
+      "sha256": "16b8dab6f3047c754ed1d87c535a1967ff55736105010b072e577e1692be471c",
+      "bytes": 14036,
+      "lines": 202,
+      "routes": [
+        "/intelligence/trajectories-reference"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/learning": {
+      "file": "claude-sdk-typescript__learning.md",
+      "sha256": "8d9a9d8960339aa2c2a42d0e837cb6442664ea77ff38ade639e03836019606d6",
+      "bytes": 22740,
+      "lines": 368,
+      "routes": [
+        "/learning"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/multi-agent/subagents": {
+      "file": "claude-sdk-typescript__multi-agent__subagents.md",
+      "sha256": "a8524b6dcb3ce04ab47820e233362af60cf7471f1ed1e7f5d9cecbbc2823d4d8",
+      "bytes": 16008,
+      "lines": 405,
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/multimodal-attachments": {
+      "file": "claude-sdk-typescript__multimodal-attachments.md",
+      "sha256": "de053028b492d30575273c28bde66c164bb42f58e758d98ad563971c3adbdd42",
+      "bytes": 7495,
+      "lines": 202,
+      "routes": [
+        "/multimodal-attachments"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/prebuilt-components/chat": {
+      "file": "claude-sdk-typescript__prebuilt-components__chat.md",
+      "sha256": "4fd4eabf32b66c8c696fc61b02072879c47c007983ebee2574527cc160609dcf",
+      "bytes": 3386,
+      "lines": 80,
+      "routes": [
+        "/prebuilt-components/chat"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/prebuilt-components/chat-controls": {
+      "file": "claude-sdk-typescript__prebuilt-components__chat-controls.md",
+      "sha256": "e91067d95dcb91f6aec678107308723d153f474f10050075e8cd11b3a251115d",
+      "bytes": 6218,
+      "lines": 158,
+      "routes": [
+        "/prebuilt-components/chat-controls"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer": {
+      "file": "claude-sdk-typescript__prebuilt-components__copilot-threads-drawer.md",
+      "sha256": "cf1254819d1bb39fc6234d04955fa4b8f67a4d245596b6e5e24c131ab0ae0b29",
+      "bytes": 13224,
+      "lines": 323,
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/prebuilt-components/popup": {
+      "file": "claude-sdk-typescript__prebuilt-components__popup.md",
+      "sha256": "61a6bc0203296580a17cff8848f55ccc05cecd8965b918a18190433eac2c2ef2",
+      "bytes": 3131,
+      "lines": 77,
+      "routes": [
+        "/prebuilt-components/popup"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/prebuilt-components/sidebar": {
+      "file": "claude-sdk-typescript__prebuilt-components__sidebar.md",
+      "sha256": "f158f3c9dad70e023e13e90f6d3e5a3eb6ab89f4c7cbb90a9a3be9043a210c4d",
+      "bytes": 3405,
+      "lines": 78,
+      "routes": [
+        "/prebuilt-components/sidebar"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/quickstart": {
+      "file": "claude-sdk-typescript__quickstart.md",
+      "sha256": "38dd8825f0eeaa843dad167b1de9834ff1e1be54e8b33f3353fa2eca005e8f8f",
+      "bytes": 16035,
+      "lines": 519,
+      "routes": [
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/runtime-server-adapter": {
+      "file": "claude-sdk-typescript__runtime-server-adapter.md",
+      "sha256": "4563935539c1797e3e88230bb2038ecaafcab8341488c89ac614aca213a3b2f1",
+      "bytes": 30528,
+      "lines": 1049,
+      "routes": [
+        "/runtime-server-adapter"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/shared-state": {
+      "file": "claude-sdk-typescript__shared-state.md",
+      "sha256": "8a4f587b4bd5b625b0d387e2f982f0fc51f10e4b663922eb9319d65812e3a393",
+      "bytes": 21692,
+      "lines": 677,
+      "routes": [
+        "/shared-state"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:42 GMT"
+    },
+    "/claude-sdk-typescript/shared-state/agent-readonly": {
+      "file": "claude-sdk-typescript__shared-state__agent-readonly.md",
+      "sha256": "9fe969bea2bc297b9463f6a17b9c1e354cb859e225f9ba4f08f35a7b23979754",
+      "bytes": 6599,
+      "lines": 170,
+      "routes": [
+        "/shared-state/agent-readonly"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/shared-state/rendering-in-app": {
+      "file": "claude-sdk-typescript__shared-state__rendering-in-app.md",
+      "sha256": "20caa55e1204d039d5f0d11a4f16b9e5973300112a872a5084810124964de945",
+      "bytes": 5219,
+      "lines": 147,
+      "routes": [
+        "/shared-state/rendering-in-app"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/shared-state/streaming": {
+      "file": "claude-sdk-typescript__shared-state__streaming.md",
+      "sha256": "21efcb73eec0250ee16aaf4eee28b4a378d22b8df6811e6eba8e2e45cbfa3454",
+      "bytes": 7784,
+      "lines": 220,
+      "routes": [
+        "/shared-state/streaming"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/threads-import": {
+      "file": "claude-sdk-typescript__threads-import.md",
+      "sha256": "5f3dd574837659fdb60e1107a10fc88f3040f925dd92950ca518da6641805b85",
+      "bytes": 6292,
+      "lines": 83,
+      "routes": [
+        "/threads-import"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/threads-lifecycle": {
+      "file": "claude-sdk-typescript__threads-lifecycle.md",
+      "sha256": "b8b3eb6fc90200daadffb916db959722df49069c95fd181d77026e82231c742d",
+      "bytes": 15988,
+      "lines": 255,
+      "routes": [
+        "/threads-lifecycle"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/voice": {
+      "file": "claude-sdk-typescript__voice.md",
+      "sha256": "83432207bdb6994e16ab736c87e28519f193e32be88d607ffbb37c4163a7c92c",
+      "bytes": 13276,
+      "lines": 288,
+      "routes": [
+        "/voice"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/vs-code-extension": {
+      "file": "claude-sdk-typescript__vs-code-extension.md",
+      "sha256": "adcdf72fb78ec2224d2c90f74ebff53ce40414390e7a07c884f111acd5e07ead",
+      "bytes": 5742,
+      "lines": 140,
+      "routes": [
+        "/vs-code-extension"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    },
+    "/claude-sdk-typescript/webmcp": {
+      "file": "claude-sdk-typescript__webmcp.md",
+      "sha256": "94734acf74cc511447361433ab801a2ae159e88d12eceba5d24730bd02d91b29",
+      "bytes": 7687,
+      "lines": 165,
+      "routes": [
+        "/webmcp"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Fri, 20 Nov 2026 18:14:43 GMT"
+    }
+  },
+  "sitemap": {
+    "fetchedAt": "2026-11-20T18:14:36.942Z",
+    "urlsUnderRoot": 32,
+    "knownUnmapped": [
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-config",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-spec",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-spec/human-in-the-loop",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-spec/langgraph",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-spec/quickstart",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agent-spec/wayflow",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-chat-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-protocols",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-protocols/a2a",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-protocols/ag-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-protocols/ag-ui-middleware",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/agentic-protocols/mcp",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/auth",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/ag-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/agent-runner",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/copilot-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-agent",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/message-history",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/runtime-endpoints",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/backend/self-managed-agents",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/build-with-agents",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/built-in-agent",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cli",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/concepts/architecture",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/concepts/generative-ui-overview",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/concepts/oss-vs-enterprise",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/concepts/which-hook",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/contributing/code-contributions",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/contributing/code-contributions/package-linking",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/contributing/docs-contributions",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/angular-adk-agentic-app",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/arcade",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/claude-managed-agents",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/daytona",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/jev-generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/openbox-governed-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/cookbook/oracle-agent-spec-memory",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/custom-look-and-feel/markdown",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/deepagents",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/deploy/agentcore",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/deploy/aws-lambda",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/deploy/langsmith",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/examples",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/faq",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/display",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/frontend-cards",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/hashbrown",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/interactive",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/json-render",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/mcp-apps",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/open-generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/open-json-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/headless",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/headless-threads",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/governed-actions",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/headless",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/useInterrupt",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/inspector",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/connect-your-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/headless-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/learned-skills",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/managed-intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/memories",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/overview",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/quickstart",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting-ecs",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/threads-explained",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/learning",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/migrate/1.10.X",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/migrate/1.8.2",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/migrate/v2",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/connect-your-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/headless-ui",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/managed-intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/overview",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/self-hosting",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/premium/threads-explained",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/programmatic-control",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/reference/v2/hooks/useCapabilities",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/runtime-server-adapter",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/telemetry",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/threads",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/threads-import",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/threads-lifecycle",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/threads-self-managed",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/common-issues",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/debug-mode",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/error-debugging",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/error-reference",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/event-inspector",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/hook-explorer",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/troubleshooting/inspector-dev-console",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/next-steps",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/overview",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/step-1-checkout-repo",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/step-2-setup-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/step-3-copilot-textarea",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-powered-textarea/step-4-copilot-readable-state",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/next-steps",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/overview",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/step-1-checkout-repo",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/step-2-setup-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/step-3-copilot-readable-state",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/ai-todo-app/step-4-frontend-tools",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/tutorials/multi-conversation-chat",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/vs-code-extension",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/webmcp",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/a2a-mcp-handshake",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/a2ui-launch",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/generative-ui-spec-support",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/langgraph-deep-agents",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/mcp-apps-support",
+      "https://docs.copilotkit.ai/claude-sdk-typescript/whats-new/v1-50"
+    ]
+  }
+}
