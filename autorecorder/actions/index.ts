@@ -8,7 +8,9 @@ import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
 import {
+  runChatControlsAction, // ADDED
   runHeadlessThreadsAction,
+  runHeadlessUiAction, // ADDED
   runKeyboardSendAction,
   runOpenGenUiAction,
   runPromptOrError,
@@ -25,7 +27,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'generative-ui-mcp-apps': runPromptOrError,
   'generative-ui-tool-based': runPromptOrError,
   'generative-ui-open-generative-ui': runOpenGenUiAction,
-  'custom-look-and-feel-headless-ui': runKeyboardSendAction,
+  'custom-look-and-feel-headless-ui': runHeadlessUiAction, // CHANGED: composer is an <input>
+  'prebuilt-components-chat-controls': runChatControlsAction, // ADDED: open the controlled sidebar first
   // Slot markers' copy badges are <button>s labelled "...SendButton"; the shared chatSubmit selector would click them.
   'custom-look-and-feel-slots': runKeyboardSendAction,
   'prebuilt-components-copilot-threads-drawer': runThreadsDrawerAction,

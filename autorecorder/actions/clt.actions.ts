@@ -241,9 +241,11 @@ async function showErrorBanner(page: Page): Promise<void> {
  * message appeared), while type + Enter works on the same page. Then wait for the reply as usual.
  */
 const RENDERS_SURFACE = (id: string) => /^components/.test(id);
-const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
+// CHANGED: input selector is a parameter so hand-rolled composers (headless UI's <input>) can be driven.
+const KEYBOARD_INPUT = 'textarea:visible, [contenteditable="true"]:visible';
+const keyboardSendInto = (inputSel: string): PageActionHandler => async (page, config, _root, ctx) => {
   const { getAssistantMessageCount } = await import('../core/actions');
-  const input = page.locator('textarea:visible, [contenteditable="true"]:visible').first();
+  const input = page.locator(inputSel).first();
   await input.waitFor({ state: 'visible', timeout: 60000 });
   await sleep(2000);
   const before = await getAssistantMessageCount(page);
@@ -337,7 +339,10 @@ async function frameShown(page: Page): Promise<string | null> {
     return null;
   }).catch(() => null);
 }
+const keyboardSend: PageActionHandler = keyboardSendInto(KEYBOARD_INPUT);
 export const runKeyboardSendAction: PageActionHandler = keyboardSend;
+// ADDED: Headless UI's composer is a plain <input> (no textarea); the weather prompt goes to the complete chat (tool calls).
+export const runHeadlessUiAction: PageActionHandler = keyboardSendInto('[data-testid="headless-complete-input"]');
 // ---------------------------------------------------------------------------------------------
 // Scripted takes: pages whose feature only shows after an interaction (change a setting, attach a
 // file, toggle state) or whose doc page must be shown failing before the harness route.
@@ -418,6 +423,12 @@ function scripted(steps: Step[]): PageActionHandler {
     }
   };
 }
+// ADDED: Chat controls: the controlled sidebar starts closed (chatOpen=false), so its textarea sits off-screen
+// until the page's own "Ask the assistant" button opens it.
+export const runChatControlsAction: PageActionHandler = scripted([
+  { click: 'Ask the assistant', holdMs: 1500 },
+  { prompt: 'Say something worth rating.' },
+]);
 export const SCRIPTED: Record<string, PageActionHandler> = {
   'agent-config': scripted([
     { select: 0, value: 'enthusiastic' },
