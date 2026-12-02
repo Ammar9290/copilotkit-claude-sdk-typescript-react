@@ -1,0 +1,340 @@
+{
+ "root": "claude-sdk-typescript",
+ "savedAt": "2026-12-02",
+ "pages": {
+  "/claude-sdk-typescript/quickstart": [
+   "/claude-sdk-typescript/inspector",
+   "/claude-sdk-typescript/react-spa"
+  ],
+  "/claude-sdk-typescript/webmcp": [
+   "/claude-sdk-typescript/frontend-tools"
+  ],
+  "/claude-sdk-typescript/telemetry": [],
+  "/claude-sdk-typescript/frontend-tools": [
+   "/claude-sdk-typescript/generative-ui",
+   "/claude-sdk-typescript/human-in-the-loop",
+   "/claude-sdk-typescript/inspector"
+  ],
+  "/claude-sdk-typescript/multi-agent/subagents": [
+   "/claude-sdk-typescript/shared-state",
+   "/claude-sdk-typescript/shared-state/streaming"
+  ],
+  "/claude-sdk-typescript/build-with-agents": [],
+  "/claude-sdk-typescript/community-frameworks": [],
+  "/claude-sdk-typescript/prebuilt-components/popup": [
+   "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "/claude-sdk-typescript/migrate/v2",
+   "/claude-sdk-typescript/prebuilt-components/chat",
+   "/claude-sdk-typescript/prebuilt-components/chat-controls",
+   "/claude-sdk-typescript/prebuilt-components/sidebar"
+  ],
+  "/claude-sdk-typescript/prebuilt-components/chat": [
+   "/claude-sdk-typescript/custom-look-and-feel/css",
+   "/claude-sdk-typescript/custom-look-and-feel/headless-ui",
+   "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/migrate/v2",
+   "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-typescript/prebuilt-components/popup",
+   "/claude-sdk-typescript/prebuilt-components/sidebar"
+  ],
+  "/claude-sdk-typescript/prebuilt-components/chat-controls": [
+   "/claude-sdk-typescript/intelligence/capture-interactions"
+  ],
+  "/claude-sdk-typescript/multimodal-attachments": [],
+  "/claude-sdk-typescript/prebuilt-components/sidebar": [
+   "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "/claude-sdk-typescript/migrate/v2",
+   "/claude-sdk-typescript/prebuilt-components/chat",
+   "/claude-sdk-typescript/prebuilt-components/chat-controls",
+   "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-typescript/prebuilt-components/popup"
+  ],
+  "/claude-sdk-typescript/voice": [
+   "/claude-sdk-typescript/multimodal-attachments"
+  ],
+  "/claude-sdk-typescript/generative-ui/reasoning": [
+   "/claude-sdk-typescript/custom-look-and-feel/reasoning-messages"
+  ],
+  "/claude-sdk-typescript/custom-look-and-feel/css": [
+   "/claude-sdk-typescript/custom-look-and-feel/headless-ui",
+   "/claude-sdk-typescript/custom-look-and-feel/slots"
+  ],
+  "/claude-sdk-typescript/custom-look-and-feel/slots": [
+   "/claude-sdk-typescript/custom-look-and-feel/markdown",
+   "/claude-sdk-typescript/generative-ui/tool-rendering"
+  ],
+  "/claude-sdk-typescript/custom-look-and-feel/markdown": [
+   "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "/claude-sdk-typescript/generative-ui/tool-rendering"
+  ],
+  "/claude-sdk-typescript/custom-look-and-feel/headless-ui": [
+   "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "/claude-sdk-typescript/programmatic-control"
+  ],
+  "/claude-sdk-typescript/custom-look-and-feel/reasoning-messages": [],
+  "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer": [
+   "/claude-sdk-typescript/AG-UI-Streams",
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/prebuilt-components/chat",
+   "/claude-sdk-typescript/threads-lifecycle"
+  ],
+  "/claude-sdk-typescript/headless-threads": [
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/intelligence/self-hosting",
+   "/claude-sdk-typescript/intelligence/threads-explained",
+   "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-typescript/threads-import",
+   "/claude-sdk-typescript/threads-lifecycle"
+  ],
+  "/claude-sdk-typescript/generative-ui/tool-based": [
+   "/claude-sdk-typescript/custom-look-and-feel/headless-ui",
+   "/claude-sdk-typescript/generative-ui/tool-rendering",
+   "/claude-sdk-typescript/human-in-the-loop"
+  ],
+  "/claude-sdk-typescript/generative-ui/state-rendering": [
+   "/claude-sdk-typescript/shared-state",
+   "/claude-sdk-typescript/shared-state/streaming"
+  ],
+  "/claude-sdk-typescript/generative-ui/tool-rendering": [],
+  "/claude-sdk-typescript/generative-ui/components": [
+   "/claude-sdk-typescript/generative-ui/components/catalogs",
+   "/claude-sdk-typescript/generative-ui/components/from-a2ui",
+   "/claude-sdk-typescript/generative-ui/components/markdown-mode",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog",
+   "/claude-sdk-typescript/generative-ui/components/state-and-actions",
+   "/claude-sdk-typescript/generative-ui/components/surfaces",
+   "/claude-sdk-typescript/generative-ui/components/theming",
+   "/claude-sdk-typescript/generative-ui/components/transports",
+   "/claude-sdk-typescript/inspector"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/surfaces": [
+   "/claude-sdk-typescript/generative-ui/components",
+   "/claude-sdk-typescript/generative-ui/components/catalogs"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/catalogs": [
+   "/claude-sdk-typescript/generative-ui/components",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog",
+   "/claude-sdk-typescript/generative-ui/components/state-and-actions"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/standard-catalog": [
+   "/claude-sdk-typescript/generative-ui/components/catalogs",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/audio-player",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/badge",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/blockquote",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/bold",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/box",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/button",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/caption",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/card",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/carousel",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/chart",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/check-box",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/choice-picker",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/citation",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/code",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/column",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/date-time-input",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/divider",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/entity-card",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/favicon",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/flashcard-flip",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/flow",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/follow-up",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/form",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/grid",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/html-view",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/icon",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/image",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/image-grid",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/italic",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/label",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/link",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/link-card",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/list",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/map",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/markdown",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/math",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/modal",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/popover",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/pressable",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/pulse-indicator",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/radio",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/radio-group",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/row",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/segmented-control",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/select",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/shimmer-text",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/slider",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/spacer",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/strikethrough",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/svg",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/table",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/tabs",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/text",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/text-area",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/text-field",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/title",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/tooltip",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/underline",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog/video",
+   "/claude-sdk-typescript/generative-ui/components/theming"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/state-and-actions": [
+   "/claude-sdk-typescript/generative-ui/components/catalogs"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/theming": [],
+  "/claude-sdk-typescript/generative-ui/components/transports": [
+   "/claude-sdk-typescript/generative-ui/components/markdown-mode",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/markdown-mode": [
+   "/claude-sdk-typescript/generative-ui/components/state-and-actions",
+   "/claude-sdk-typescript/generative-ui/components/surfaces",
+   "/claude-sdk-typescript/generative-ui/components/transports"
+  ],
+  "/claude-sdk-typescript/generative-ui/components/from-a2ui": [
+   "/claude-sdk-typescript/generative-ui/components/catalogs",
+   "/claude-sdk-typescript/generative-ui/components/markdown-mode",
+   "/claude-sdk-typescript/generative-ui/components/standard-catalog",
+   "/claude-sdk-typescript/generative-ui/components/state-and-actions",
+   "/claude-sdk-typescript/generative-ui/components/surfaces"
+  ],
+  "/claude-sdk-typescript/generative-ui/a2ui": [
+   "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+   "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+   "/claude-sdk-typescript/generative-ui/a2ui/styling",
+   "/claude-sdk-typescript/generative-ui/components"
+  ],
+  "/claude-sdk-typescript/generative-ui/json-render": [
+   "/claude-sdk-typescript/generative-ui/hashbrown"
+  ],
+  "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema": [
+   "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema"
+  ],
+  "/claude-sdk-typescript/generative-ui/hashbrown": [
+   "/claude-sdk-typescript/generative-ui/json-render"
+  ],
+  "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema": [
+   "/claude-sdk-typescript/generative-ui/a2ui/advanced",
+   "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema"
+  ],
+  "/claude-sdk-typescript/shared-state/rendering-in-app": [
+   "/claude-sdk-typescript/shared-state",
+   "/claude-sdk-typescript/shared-state/agent-readonly",
+   "/claude-sdk-typescript/shared-state/streaming"
+  ],
+  "/claude-sdk-typescript/generative-ui/mcp-apps": [
+   "/claude-sdk-typescript/intelligence/quickstart"
+  ],
+  "/claude-sdk-typescript/generative-ui/open-generative-ui": [
+   "/claude-sdk-typescript/frontend-tools"
+  ],
+  "/claude-sdk-typescript/shared-state": [
+   "/claude-sdk-typescript/inspector",
+   "/claude-sdk-typescript/programmatic-control",
+   "/claude-sdk-typescript/shared-state/agent-readonly",
+   "/claude-sdk-typescript/shared-state/rendering-in-app",
+   "/claude-sdk-typescript/shared-state/streaming"
+  ],
+  "/claude-sdk-typescript/shared-state/streaming": [
+   "/claude-sdk-typescript/shared-state"
+  ],
+  "/claude-sdk-typescript/shared-state/agent-readonly": [
+   "/claude-sdk-typescript/inspector",
+   "/claude-sdk-typescript/shared-state",
+   "/claude-sdk-typescript/shared-state/streaming"
+  ],
+  "/claude-sdk-typescript/human-in-the-loop": [
+   "/claude-sdk-typescript/human-in-the-loop/headless",
+   "/claude-sdk-typescript/human-in-the-loop/useInterrupt",
+   "/claude-sdk-typescript/inspector"
+  ],
+  "/claude-sdk-typescript/AG-UI-Streams": [
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/inspector",
+   "/claude-sdk-typescript/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-typescript/intelligence/managed-intelligence-platform",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/intelligence/self-hosting",
+   "/claude-sdk-typescript/intelligence/threads-explained",
+   "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-typescript/threads-import",
+   "/claude-sdk-typescript/threads-lifecycle"
+  ],
+  "/claude-sdk-typescript/threads-import": [
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-typescript/intelligence/managed-intelligence-platform",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/intelligence/self-hosting",
+   "/claude-sdk-typescript/intelligence/threads-explained",
+   "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer"
+  ],
+  "/claude-sdk-typescript/human-in-the-loop/governed-actions": [
+   "/claude-sdk-typescript/frontend-tools",
+   "/claude-sdk-typescript/human-in-the-loop",
+   "/claude-sdk-typescript/human-in-the-loop/useInterrupt"
+  ],
+  "/claude-sdk-typescript/human-in-the-loop/headless": [
+   "/claude-sdk-typescript/human-in-the-loop",
+   "/claude-sdk-typescript/human-in-the-loop/useInterrupt"
+  ],
+  "/claude-sdk-typescript/human-in-the-loop/useInterrupt": [
+   "/claude-sdk-typescript/human-in-the-loop"
+  ],
+  "/claude-sdk-typescript/threads-lifecycle": [
+   "/claude-sdk-typescript/auth",
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/intelligence/threads-explained",
+   "/claude-sdk-typescript/threads-import"
+  ],
+  "/claude-sdk-typescript/runtime-server-adapter": [
+   "/claude-sdk-typescript/backend/runtime-endpoints",
+   "/claude-sdk-typescript/intelligence/quickstart"
+  ],
+  "/claude-sdk-typescript/learning": [
+   "/claude-sdk-typescript/AG-UI-Streams",
+   "/claude-sdk-typescript/cli",
+   "/claude-sdk-typescript/inspector",
+   "/claude-sdk-typescript/intelligence/capture-interactions",
+   "/claude-sdk-typescript/intelligence/learned-skills",
+   "/claude-sdk-typescript/intelligence/memories",
+   "/claude-sdk-typescript/intelligence/overview",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/intelligence/threads-explained"
+  ],
+  "/claude-sdk-typescript/inspector": [
+   "/claude-sdk-typescript/AG-UI-Streams",
+   "/claude-sdk-typescript/agent-config",
+   "/claude-sdk-typescript/agentic-protocols/ag-ui",
+   "/claude-sdk-typescript/backend/copilot-runtime",
+   "/claude-sdk-typescript/backend/runtime-endpoints",
+   "/claude-sdk-typescript/frontend-tools",
+   "/claude-sdk-typescript/generative-ui/components",
+   "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/intelligence/overview",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/learning",
+   "/claude-sdk-typescript/quickstart",
+   "/claude-sdk-typescript/shared-state",
+   "/claude-sdk-typescript/shared-state/agent-readonly",
+   "/claude-sdk-typescript/troubleshooting/debug-mode",
+   "/claude-sdk-typescript/troubleshooting/error-debugging",
+   "/claude-sdk-typescript/vs-code-extension"
+  ],
+  "/claude-sdk-typescript/vs-code-extension": [
+   "/claude-sdk-typescript/troubleshooting/event-inspector",
+   "/claude-sdk-typescript/troubleshooting/hook-explorer"
+  ],
+  "/claude-sdk-typescript/auth": [
+   "/claude-sdk-typescript/backend/runtime-endpoints",
+   "/claude-sdk-typescript/human-in-the-loop",
+   "/claude-sdk-typescript/intelligence/quickstart",
+   "/claude-sdk-typescript/migrate/v2",
+   "/claude-sdk-typescript/threads-lifecycle"
+  ]
+ }
+}

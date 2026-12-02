@@ -4,6 +4,19 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-02
+
+- voice: HIGH code, structure (+20 / -91)
+- generative-ui/mcp-apps: HIGH code, structure (+43 / -0)
+- auth: LOW prose (+30 / -14)
+- inspector: LOW prose (+1 / -1)
+- (root): HIGH code, install, structure (+34 / -30)
+- agent-config: HIGH code (+5 / -12)
+- generative-ui/a2ui/dynamic-schema: HIGH code, structure (+58 / -34)
+- generative-ui/a2ui/fixed-schema: HIGH code, structure (+131 / -120)
+- programmatic-control: MEDIUM structure (+15 / -33)
+- sidebar: baseline saved (84 pages)
+
 Holds the 3 most recent dated entries. When a change lands on a fourth
 date, the oldest entry is dropped. Entries are counted, not aged, so a gap of
 weeks between changes does not expire anything.

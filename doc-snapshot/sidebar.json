@@ -1,0 +1,426 @@
+{
+ "root": "claude-sdk-typescript",
+ "savedAt": "2026-12-02",
+ "pages": [
+  {
+   "url": "/claude-sdk-typescript/quickstart",
+   "name": "Quickstart",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/claude-sdk-typescript/build-with-agents",
+   "name": "Build with agents",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/overview",
+   "name": "Intelligence",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/claude-sdk-typescript/frontend-tools",
+   "name": "Frontend-tools",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/claude-sdk-typescript/webmcp",
+   "name": "WebMCP",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/claude-sdk-typescript/multi-agent/subagents",
+   "name": "Sub-agents",
+   "group": "Agent capabilities"
+  },
+  {
+   "url": "/claude-sdk-typescript/telemetry",
+   "name": "Open-source telemetry",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/claude-sdk-typescript/community-frameworks",
+   "name": "Community frameworks",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/chat",
+   "name": "CopilotChat",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/sidebar",
+   "name": "CopilotSidebar",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/popup",
+   "name": "CopilotPopup",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/chat-controls",
+   "name": "Open, close, and feedback",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/voice",
+   "name": "Voice",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/reasoning",
+   "name": "Reasoning",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/custom-look-and-feel/css",
+   "name": "CSS Customization",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/custom-look-and-feel/slots",
+   "name": "Slots (Subcomponents)",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/custom-look-and-feel/markdown",
+   "name": "Markdown Rendering",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/custom-look-and-feel/reasoning-messages",
+   "name": "Reasoning Messages",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
+   "name": "Threads Drawer",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/claude-sdk-typescript/headless-threads",
+   "name": "Headless Threads",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components",
+   "name": "Components and surfaces",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/surfaces",
+   "name": "Surfaces",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/catalogs",
+   "name": "Catalogs",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/standard-catalog",
+   "name": "Standard catalog",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/state-and-actions",
+   "name": "State and actions",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/theming",
+   "name": "Theming",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/transports",
+   "name": "Transports",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/markdown-mode",
+   "name": "Markdown mode",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/components/from-a2ui",
+   "name": "Adopt from A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/a2ui",
+   "name": "A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/json-render",
+   "name": "JSON Render",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/hashbrown",
+   "name": "Hashbrown",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/claude-sdk-typescript/shared-state",
+   "name": "Shared State",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/claude-sdk-typescript/shared-state/rendering-in-app",
+   "name": "Render agent state in your app",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/claude-sdk-typescript/shared-state/streaming",
+   "name": "State Streaming",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/claude-sdk-typescript/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/claude-sdk-typescript/human-in-the-loop",
+   "name": "HITL Overview",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/claude-sdk-typescript/human-in-the-loop/useInterrupt",
+   "name": "Pausing the Agent for Input",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/claude-sdk-typescript/human-in-the-loop/headless",
+   "name": "Headless Interrupts",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/claude-sdk-typescript/human-in-the-loop/governed-actions",
+   "name": "Governed Action Approval UI",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/claude-sdk-typescript/AG-UI-Streams",
+   "name": "Overview",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/bring-your-own-thread-system",
+   "name": "Bring your own thread system",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/server-side-runs",
+   "name": "Server-side runs",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/threads-import",
+   "name": "Add to Existing Threads",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/threads-lifecycle",
+   "name": "Thread & History Lifecycle",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/threads-explained",
+   "name": "Streams & Framework Threads",
+   "group": "Intelligence > AG-UI Streams"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/memories",
+   "name": "User Memories",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/standalone-collector",
+   "name": "Standalone collector",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/analytics",
+   "name": "Product Analytics",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/channels",
+   "name": "Channels",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/quickstart",
+   "name": "Quickstart",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/intelligence-platform",
+   "name": "Architecture",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/plans",
+   "name": "Plans",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-typescript/learning",
+   "name": "Overview",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/learned-skills",
+   "name": "Skill delivery",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/trajectories",
+   "name": "Overview",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/trajectories-quickstart",
+   "name": "Quickstart",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/capture-interactions",
+   "name": "Capture interactions",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/captured-data",
+   "name": "Captured data",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/trajectories-reference",
+   "name": "API reference",
+   "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/copilot-runtime",
+   "name": "Copilot Runtime",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/runtime-endpoints",
+   "name": "Runtime HTTP endpoints",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/custom-agent",
+   "name": "Use any model router",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/custom-ag-ui-agent",
+   "name": "Write your own AG-UI agent",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/agent-runner",
+   "name": "AgentRunner and persistence",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/message-history",
+   "name": "Message history",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/self-managed-agents",
+   "name": "Self-managed agents",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/backend/ag-ui",
+   "name": "Connect AG-UI agents",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/runtime-server-adapter",
+   "name": "Deploy to any runtime",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/auth",
+   "name": "Authentication",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/claude-sdk-typescript/deploy/agentcore",
+   "name": "AWS AgentCore",
+   "group": "Backend > Deployment"
+  },
+  {
+   "url": "/claude-sdk-typescript/deploy/aws-lambda",
+   "name": "AWS Lambda",
+   "group": "Backend > Deployment"
+  },
+  {
+   "url": "/claude-sdk-typescript/deploy/langsmith",
+   "name": "LangSmith Platform",
+   "group": "Backend > Deployment"
+  },
+  {
+   "url": "/claude-sdk-typescript/inspector",
+   "name": "Inspector",
+   "group": "Backend > Debugging"
+  },
+  {
+   "url": "/claude-sdk-typescript/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
+  }
+ ]
+}

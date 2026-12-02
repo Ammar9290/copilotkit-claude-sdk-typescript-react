@@ -11,16 +11,11 @@
 import type { NextRequest } from "next/server";
 import {
   CopilotRuntime,
-  TranscriptionService,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import type {
-  CopilotRuntimeOptions,
-  TranscribeFileOptions,
-} from "@copilotkit/runtime/v2";
+import type { CopilotRuntimeOptions } from "@copilotkit/runtime/v2";
 import { HttpAgent } from "@ag-ui/client";
-import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-import OpenAI from "openai";
+import { createTranscriptionService } from "@/lib/transcription-service";
 
 // HARNESS: stand-in for the unpublished `@/app/api/_shared/claude-http-agent`.
 function createClaudeHttpAgent(url: string) {
@@ -29,9 +24,6 @@ function createClaudeHttpAgent(url: string) {
 
 // #region doc
 const AGENT_URL = process.env.AGENT_URL || "http://localhost:8000";
-type VoiceOpenAI = ConstructorParameters<
-  typeof TranscriptionServiceOpenAI
->[0]["openai"];
 
 const voiceDemoAgent = createClaudeHttpAgent(`${AGENT_URL}/`);
 type StaticRuntimeAgents = Awaited<
@@ -49,40 +41,13 @@ const voiceDemoAgents: Record<string, RuntimeAgent> = {
   default: voiceDemoAgent as unknown as RuntimeAgent,
 };
 
-class GuardedOpenAITranscriptionService extends TranscriptionService {
-  private delegate: TranscriptionServiceOpenAI | null;
-
-  constructor() {
-    super();
-    const apiKey = process.env.OPENAI_API_KEY;
-    this.delegate = apiKey
-      ? new TranscriptionServiceOpenAI({
-          // @copilotkit/voice currently bundles its own OpenAI package copy.
-          // The runtime client shape is compatible, but OpenAI's private fields
-          // make TypeScript treat the two package instances nominally.
-          openai: new OpenAI({ apiKey }) as unknown as VoiceOpenAI,
-        })
-      : null;
-  }
-
-  async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-    if (!this.delegate) {
-      throw new Error(
-        "OPENAI_API_KEY not configured for this deployment (api key missing). " +
-          "Set OPENAI_API_KEY to enable voice transcription.",
-      );
-    }
-    return this.delegate.transcribeFile(options);
-  }
-}
-
 let cachedHandler: ((req: Request) => Promise<Response>) | null = null;
 function getHandler(): (req: Request) => Promise<Response> {
   if (cachedHandler) return cachedHandler;
 
   const runtime = new CopilotRuntime({
     agents: voiceDemoAgents,
-    transcriptionService: new GuardedOpenAITranscriptionService(),
+    transcriptionService: createTranscriptionService(),
   });
 
   cachedHandler = createCopilotRuntimeHandler({

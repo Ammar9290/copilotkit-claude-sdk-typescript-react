@@ -59,21 +59,13 @@ The `runtimeUrl="/api/copilotkit-voice"` points the browser to your Next.js API 
 import type { NextRequest } from "next/server";
 import {
   CopilotRuntime,
-  TranscriptionService,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import type {
-  CopilotRuntimeOptions,
-  TranscribeFileOptions,
-} from "@copilotkit/runtime/v2";
+import type { CopilotRuntimeOptions } from "@copilotkit/runtime/v2";
 import { createClaudeHttpAgent } from "@/app/api/_shared/claude-http-agent";
-import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-import OpenAI from "openai";
+import { createTranscriptionService } from "@/lib/transcription-service";
 
 const AGENT_URL = process.env.AGENT_URL || "http://localhost:8000";
-type VoiceOpenAI = ConstructorParameters<
-  typeof TranscriptionServiceOpenAI
->[0]["openai"];
 
 const voiceDemoAgent = createClaudeHttpAgent(`${AGENT_URL}/`);
 type StaticRuntimeAgents = Awaited<
@@ -91,40 +83,13 @@ const voiceDemoAgents: Record<string, RuntimeAgent> = {
   default: voiceDemoAgent as unknown as RuntimeAgent,
 };
 
-class GuardedOpenAITranscriptionService extends TranscriptionService {
-  private delegate: TranscriptionServiceOpenAI | null;
-
-  constructor() {
-    super();
-    const apiKey = process.env.OPENAI_API_KEY;
-    this.delegate = apiKey
-      ? new TranscriptionServiceOpenAI({
-          // @copilotkit/voice currently bundles its own OpenAI package copy.
-          // The runtime client shape is compatible, but OpenAI's private fields
-          // make TypeScript treat the two package instances nominally.
-          openai: new OpenAI({ apiKey }) as unknown as VoiceOpenAI,
-        })
-      : null;
-  }
-
-  async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-    if (!this.delegate) {
-      throw new Error(
-        "OPENAI_API_KEY not configured for this deployment (api key missing). " +
-          "Set OPENAI_API_KEY to enable voice transcription.",
-      );
-    }
-    return this.delegate.transcribeFile(options);
-  }
-}
-
 let cachedHandler: ((req: Request) => Promise<Response>) | null = null;
 function getHandler(): (req: Request) => Promise<Response> {
   if (cachedHandler) return cachedHandler;
 
   const runtime = new CopilotRuntime({
     agents: voiceDemoAgents,
-    transcriptionService: new GuardedOpenAITranscriptionService(),
+    transcriptionService: createTranscriptionService(),
   });
 
   cachedHandler = createCopilotRuntimeHandler({
@@ -183,67 +148,31 @@ it with your own wording bypasses that and everything lands as a generic provide
 
 Create the service only when its API key is set. If the key is missing, omit `transcriptionService`. The runtime then reports the capability as disabled and hides the mic. A direct call to `/transcribe` returns the 503 described above:
 
-```typescript title="src/app/api/copilotkit-voice/[[...slug]]/route.ts"
-import type { NextRequest } from "next/server";
-import {
-  CopilotRuntime,
-  TranscriptionService,
-  createCopilotRuntimeHandler,
-} from "@copilotkit/runtime/v2";
-import type {
-  CopilotRuntimeOptions,
-  TranscribeFileOptions,
-} from "@copilotkit/runtime/v2";
-import { createClaudeHttpAgent } from "@/app/api/_shared/claude-http-agent";
+```typescript title="src/lib/transcription-service.ts"
 import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-import OpenAI from "openai";
+import { OpenAI } from "openai";
 
-const AGENT_URL = process.env.AGENT_URL || "http://localhost:8000";
+const OPENAI_TRANSCRIPTION_URL = "https://api.openai.com/v1";
+
+// @copilotkit/voice currently bundles its own OpenAI package copy. The
+// runtime client shape is compatible, but OpenAI's private fields make
+// TypeScript treat the two package instances nominally.
 type VoiceOpenAI = ConstructorParameters<
   typeof TranscriptionServiceOpenAI
 >[0]["openai"];
 
-const voiceDemoAgent = createClaudeHttpAgent(`${AGENT_URL}/`);
-type StaticRuntimeAgents = Awaited<
-  Exclude<CopilotRuntimeOptions["agents"], (...args: never[]) => unknown>
->;
-type RuntimeAgent = StaticRuntimeAgents[keyof StaticRuntimeAgents];
+export function createTranscriptionService(
+  env: NodeJS.ProcessEnv = process.env,
+): TranscriptionServiceOpenAI | undefined {
+  const apiKey = env.OPENAI_TRANSCRIPTION_API_KEY;
+  if (!apiKey) return undefined;
 
-// CopilotRuntime 1.59.4 types against @ag-ui/client@0.0.53 while the
-// current local install may still expose @ag-ui/client@0.0.55 at the app root.
-// AbstractAgent has private fields, so TypeScript treats those otherwise
-// compatible HttpAgent instances nominally. Keep the bridge at the runtime
-// boundary; package.json/lock align the clean install back to 0.0.53.
-const voiceDemoAgents: Record<string, RuntimeAgent> = {
-  "voice-demo": voiceDemoAgent as unknown as RuntimeAgent,
-  default: voiceDemoAgent as unknown as RuntimeAgent,
-};
-
-class GuardedOpenAITranscriptionService extends TranscriptionService {
-  private delegate: TranscriptionServiceOpenAI | null;
-
-  constructor() {
-    super();
-    const apiKey = process.env.OPENAI_API_KEY;
-    this.delegate = apiKey
-      ? new TranscriptionServiceOpenAI({
-          // @copilotkit/voice currently bundles its own OpenAI package copy.
-          // The runtime client shape is compatible, but OpenAI's private fields
-          // make TypeScript treat the two package instances nominally.
-          openai: new OpenAI({ apiKey }) as unknown as VoiceOpenAI,
-        })
-      : null;
-  }
-
-  async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-    if (!this.delegate) {
-      throw new Error(
-        "OPENAI_API_KEY not configured for this deployment (api key missing). " +
-          "Set OPENAI_API_KEY to enable voice transcription.",
-      );
-    }
-    return this.delegate.transcribeFile(options);
-  }
+  return new TranscriptionServiceOpenAI({
+    openai: new OpenAI({
+      apiKey,
+      baseURL: env.OPENAI_TRANSCRIPTION_BASE_URL ?? OPENAI_TRANSCRIPTION_URL,
+    }) as unknown as VoiceOpenAI,
+  });
 }
 ```
 

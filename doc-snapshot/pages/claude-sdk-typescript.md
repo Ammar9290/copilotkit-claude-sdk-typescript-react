@@ -2,31 +2,30 @@
 
 > Run a Claude Agent SDK TypeScript agent behind CopilotKit.
 
-
-## Start with your coding agent
+## Start with your coding agent [#start-with-your-coding-agent]
 
 Use this prompt to connect your Claude Agent SDK for TypeScript agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Ask your coding agent to follow the setup steps on this page for your selected framework and frontend.
+<PageAgentPrompt />
 
 This quickstart gives you two working paths:
 
 - **Start from scratch** to scaffold the full Claude Agent SDK TypeScript showcase.
 - **Use an existing agent** to expose your own Claude Agent SDK process over AG-UI and connect it to a React app.
 
-## Prerequisites
+## Prerequisites [#prerequisites]
 
 Before you begin, you'll need the following:
 
 - An Anthropic API key
-- Node.js 20+
+- Node.js 20.9+
 - Your favorite package manager
 
-## Getting started
+## Getting started [#getting-started]
 
 <Steps>
   <Step>
-    ### Choose your starting point
+    ### Choose your starting point [#choose-your-starting-point]
 
     <TailoredContent className="step" id="agent">
       <TailoredContentOption
@@ -35,34 +34,43 @@ Before you begin, you'll need the following:
         description="Scaffold the canonical Claude Agent SDK TypeScript starter."
       >
         <Step>
-          ### Run the CLI
+          ### Run the CLI [#run-the-cli]
 
           ```bash
           npx copilotkit@latest init --framework claude-sdk-typescript
           ```
 
-          The starter contains three pieces:
+          The starter contains these pieces:
 
-          - `src/agent_server.ts` - the Claude Agent SDK backend process
-          - `src/app/api/copilotkit/route.ts` - the CopilotKit runtime route that proxies to the agent
-          - `src/app/page.tsx` - the starter chat UI to inspect first
+          - `agent/src/server.ts` - the AG-UI server for the agent. It listens on port 8000.
+          - `agent/src/agent.ts` - the agent. It passes the system prompt and the backend tools to `ClaudeAgentAdapter`.
+          - `src/app/api/copilotkit/[[...slug]]/route.ts` - the CopilotKit runtime route. It registers the agent as `default` and reaches it with `HttpAgent`.
+          - `src/app/page.tsx` - the starter UI to inspect first
         </Step>
 
         <Step>
-          ### Configure your environment
+          ### Configure your environment [#configure-your-environment]
 
-          Create a `.env` file in the generated project root:
+          Copy the example file in the generated project root:
+
+          ```bash
+          cp .env.example .env
+          ```
+
+          Then add your Anthropic API key to `.env`:
 
           ```plaintext title=".env"
           ANTHROPIC_API_KEY=your_anthropic_api_key
-          CLAUDE_MODEL=claude-opus-4-8
           ```
 
-          The runtime route defaults to `AGENT_URL=http://localhost:8000`, which is where the starter's agent server listens.
+          The other values in `.env.example` are optional:
+
+          - `COPILOTKIT_AGENT_MODEL` sets the Claude model as `anthropic:<model>`. The agent runs Anthropic models only.
+          - `AGENT_URL` is the address the runtime route uses to reach the agent. The default is `http://localhost:8000`, where the starter's agent server listens.
         </Step>
 
         <Step>
-          ### Install dependencies
+          ### Install dependencies [#install-dependencies]
 
           <Tabs groupId="package-manager" items={['npm', 'pnpm', 'yarn', 'bun']}>
             <Tab value="npm">
@@ -86,10 +94,12 @@ Before you begin, you'll need the following:
               ```
             </Tab>
           </Tabs>
+
+          The `postinstall` script also installs the agent's own dependencies in `agent/`.
         </Step>
 
         <Step>
-          ### Start the development server
+          ### Start the development server [#start-the-development-server]
 
           <Tabs groupId="package-manager" items={['npm', 'pnpm', 'yarn', 'bun']}>
             <Tab value="npm">
@@ -114,7 +124,7 @@ Before you begin, you'll need the following:
             </Tab>
           </Tabs>
 
-          This starts both the Next.js app and the TypeScript agent server.
+          This starts the Next.js app on `http://localhost:3000` and the agent server on `http://localhost:8000`.
         </Step>
       </TailoredContentOption>
 
@@ -124,7 +134,7 @@ Before you begin, you'll need the following:
         description="I already have a Claude Agent SDK TypeScript agent and want to add CopilotKit."
       >
         <Step>
-          ### Install the required packages
+          ### Install the required packages [#install-the-required-packages]
 
           Install the Claude Agent SDK adapter, AG-UI event packages, and Express server dependencies for the agent process:
 
@@ -135,7 +145,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Configure your agent environment
+          ### Configure your agent environment [#configure-your-agent-environment]
 
           Create a `.env` file for the process that runs your Claude agent:
 
@@ -147,7 +157,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Expose Claude Agent SDK over AG-UI
+          ### Expose Claude Agent SDK over AG-UI [#expose-claude-agent-sdk-over-ag-ui]
 
           CopilotKit talks to agents over AG-UI. The small server below receives AG-UI run input, passes it to `ClaudeAgentAdapter`, and streams AG-UI events back to the runtime.
 
@@ -165,7 +175,7 @@ Before you begin, you'll need the following:
           app.use(express.json({ limit: "10mb" }));
 
           const agent = new ClaudeAgentAdapter({
-            agentId: "claude_agent",
+            agentId: "claude-sdk-typescript",
             model: process.env.CLAUDE_MODEL ?? "claude-opus-4-8",
             systemPrompt: "You are a helpful assistant embedded in a CopilotKit app.",
             tools: [],
@@ -211,30 +221,35 @@ Before you begin, you'll need the following:
           });
           ```
 
-          Start it and confirm the health check:
+          Start the agent server:
 
           ```bash
           npx tsx src/agent-server.ts
+          ```
+
+          In a second terminal, check it. The response is `{"status":"ok"}`:
+
+          ```bash
           curl http://localhost:8000/health
           ```
         </Step>
 
         <Step>
-          ### Create your frontend
+          ### Create your frontend [#create-your-frontend]
 
           CopilotKit works with any React app. This example uses Next.js App Router:
 
           ```bash
           npx create-next-app@latest frontend
           cd frontend
-          npm install @copilotkit/runtime @copilotkit/react-core @ag-ui/client
+          npm install @copilotkit/runtime @copilotkit/react-core @ag-ui/client@1.0.2
           ```
         </Step>
 
         <Step>
-          ### Add the CopilotKit runtime route
+          ### Add the CopilotKit runtime route [#add-the-copilotkit-runtime-route]
 
-          Create `app/api/copilotkit/route.ts` in your Next.js app. It registers the Claude agent server as an AG-UI `HttpAgent`.
+          Create `app/api/copilotkit/route.ts` in your Next.js app. It registers the Claude agent server as an AG-UI `HttpAgent` under the name `default`, the same name the starter uses.
 
           ```ts title="app/api/copilotkit/route.ts"
           import { HttpAgent } from "@ag-ui/client";
@@ -246,7 +261,7 @@ Before you begin, you'll need the following:
 
           const runtime = new CopilotRuntime({
             agents: {
-              claude_agent: new HttpAgent({
+              default: new HttpAgent({
                 url: process.env.AGENT_URL ?? "http://localhost:8000",
               }),
             },
@@ -263,7 +278,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Mount CopilotKit in React
+          ### Mount CopilotKit in React [#mount-copilotkit-in-react]
 
           Wrap your app with `CopilotKit` and target the agent name you registered in the runtime route.
 
@@ -274,15 +289,14 @@ Before you begin, you'll need the following:
 
           export function Providers({ children }: { children: React.ReactNode }) {
             return (
-              <CopilotKit runtimeUrl="/api/copilotkit" agent="claude_agent">
+              <CopilotKit runtimeUrl="/api/copilotkit" agent="default">
                 {children}
               </CopilotKit>
             );
           }
           ```
 
-          `app/layout.tsx` is a server component and cannot import the provider
-          directly, so it renders your client file instead:
+          Render `Providers` in `app/layout.tsx`:
 
           ```tsx title="app/layout.tsx"
           import { Providers } from "./providers";
@@ -302,13 +316,7 @@ Before you begin, you'll need the following:
           }
           ```
 
-          <Callout type="info" title="This relative runtimeUrl assumes Next.js serves the runtime">
-            `/api/copilotkit` resolves only because Next.js serves your app and the runtime from the
-            same origin. A client-only frontend has no shared origin, so it needs a standalone runtime
-            server of its own and an absolute `runtimeUrl` such as
-            `http://localhost:8200/api/copilotkit`. The per-frontend guides at `/react-spa`, `/vue`,
-            `/angular` and `/react-native` each show that setup.
-          </Callout>
+          Not using Next.js? See [React SPA](/claude-sdk-typescript/react-spa), [Vue](/vue), [Angular](/angular), or [React Native](/react-native).
 
           Add a chat surface:
 
@@ -328,7 +336,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Start the UI
+          ### Start the UI [#start-the-ui]
 
           Keep the agent server running, then start the frontend in a second terminal:
 
@@ -341,7 +349,7 @@ Before you begin, you'll need the following:
   </Step>
 
   <Step>
-    ### Verify the integration
+    ### Verify the integration [#verify-the-integration]
 
     Open `http://localhost:3000` and ask:
 
@@ -361,21 +369,20 @@ Before you begin, you'll need the following:
   </Step>
 
     <Step>
-        ### Open Inspector and confirm setup
+        ### Open Inspector and confirm setup [#open-inspector-and-confirm-setup]
 
-On localhost, click the Inspector button in the corner of the app.
+        On localhost, click the Inspector button in the corner of the app.
 
-1. Open **Agents**, then **Agent**. Your agent is listed.
-2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.
-3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+        1. Open **Inspect**, then **Agent**. Your agent is listed.
+        2. Send a chat message. Open **Inspect**, then **AG-UI Events**. Events are moving.
+        3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
-More detail: [Inspector](/claude-sdk-typescript/inspector).
-
+        More detail: [Inspector](/claude-sdk-typescript/inspector).
     </Step>
 
 </Steps>
 
-## Backend tools and state
+## Backend tools and state [#backend-tools-and-state]
 
 The minimal server above is enough for text chat. To support backend tools, shared state snapshots, and richer demos, expose your tool schemas through the Claude SDK MCP bridge and emit AG-UI state events:
 
@@ -395,7 +402,6 @@ The minimal server above is enough for text chat. To support backend tools, shar
     receives the AG-UI run input, emits AG-UI events back to CopilotKit, and can
     expose backend tools through an in-process Claude SDK MCP server.
 
-    
 ~~~~typescript title="claude-agent-sdk-adapter.ts"
 function createClaudeAgentAdapter({
   toolSchemas,
@@ -435,8 +441,6 @@ function createClaudeAgentAdapter({
 }
 ~~~~
 
-
-    
 ~~~~typescript title="claude-agent-sdk-adapter.ts"
 export async function runWithClaudeAgentSdk({
   input,

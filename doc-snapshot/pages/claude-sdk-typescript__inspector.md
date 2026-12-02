@@ -116,7 +116,7 @@ debugging question:
 | Question                                                    | Open                                                                | Related guide                                               |
 | ----------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Which agent ran, and what did it do?                        | **Agent**                                                           | [Agent configuration](/claude-sdk-typescript/agent-config)                        |
-| Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/agentic-protocols/ag-ui)                  |
+| Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/claude-sdk-typescript/agentic-protocols/ag-ui)                  |
 | Which browser-side tools are registered?                    | **Frontend Tools**                                                  | [Frontend Tools](/claude-sdk-typescript/frontend-tools)                           |
 | What readable or document context was shared?               | **Context**                                                         | [Agent read-only context](/claude-sdk-typescript/shared-state/agent-readonly)     |
 | Which components can the agent render, and what did it see? | **Generative UI**                                                   | [Components and surfaces](/claude-sdk-typescript/generative-ui/components)        |
