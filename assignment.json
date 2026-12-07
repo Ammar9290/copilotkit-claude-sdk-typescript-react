@@ -690,7 +690,7 @@
    "status": "N/A",
    "findings": [],
    "notes": [
-    "Not in the team doc; source harness verified it only against a test double of document.modelContext (native WebMCP unavailable in the test browser) -> N/A, not filmed."
+    "2026-12-07: live page has code, but it needs a browser exposing document.modelContext (Chrome 149 origin trial or chrome://flags/#enable-webmcp-testing); the CI/probe Chromium lacks it, so CopilotKit no-ops and the page is untestable here -> kept N/A, not filmed."
    ],
    "probed": false,
    "links": []
