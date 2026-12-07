@@ -4,6 +4,23 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-07
+
+- multimodal-attachments: LOW prose (+1 / -1)
+- prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
+- generative-ui/components: LOW prose (+1 / -1)
+- generative-ui/a2ui: LOW prose (+1 / -1)
+- generative-ui/open-generative-ui: LOW prose (+1 / -1)
+- shared-state/streaming: LOW prose (+2 / -2)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- webmcp: HIGH code, structure (+112 / -29)
+- threads-lifecycle: LOW prose (+2 / -2)
+- AG-UI-Streams: LOW prose (+1 / -1)
+- learning: LOW prose (+1 / -1)
+- generative-ui/a2ui/dynamic-schema: LOW prose (+1 / -1)
+- sidebar: added none; removed /claude-sdk-typescript/generative-ui/components/surfaces, /claude-sdk-typescript/generative-ui/components/catalogs, /claude-sdk-typescript/generative-ui/components/standard-catalog, /claude-sdk-typescript/generative-ui/components/state-and-actions, /claude-sdk-typescript/generative-ui/components/theming, /claude-sdk-typescript/generative-ui/components/transports, /claude-sdk-typescript/generative-ui/components/markdown-mode, /claude-sdk-typescript/generative-ui/components/from-a2ui
+
 ## 2026-12-02
 
 - voice: HIGH code, structure (+20 / -91)

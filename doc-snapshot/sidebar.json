@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-typescript",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/claude-sdk-typescript/quickstart",
@@ -43,41 +43,6 @@
    "group": "Other > Troubleshooting"
   },
   {
-   "url": "/claude-sdk-typescript/prebuilt-components/chat",
-   "name": "CopilotChat",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/claude-sdk-typescript/prebuilt-components/sidebar",
-   "name": "CopilotSidebar",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/claude-sdk-typescript/prebuilt-components/popup",
-   "name": "CopilotPopup",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/claude-sdk-typescript/prebuilt-components/chat-controls",
-   "name": "Open, close, and feedback",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/claude-sdk-typescript/multimodal-attachments",
-   "name": "Multimodal Attachments",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/claude-sdk-typescript/voice",
-   "name": "Voice",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/reasoning",
-   "name": "Reasoning",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
    "url": "/claude-sdk-typescript/custom-look-and-feel/css",
    "name": "CSS Customization",
    "group": "Basics > Custom Look and Feel"
@@ -101,6 +66,41 @@
    "url": "/claude-sdk-typescript/custom-look-and-feel/reasoning-messages",
    "name": "Reasoning Messages",
    "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/voice",
+   "name": "Voice",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/reasoning",
+   "name": "Reasoning",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/chat",
+   "name": "CopilotChat",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/sidebar",
+   "name": "CopilotSidebar",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/popup",
+   "name": "CopilotPopup",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/claude-sdk-typescript/prebuilt-components/chat-controls",
+   "name": "Open, close, and feedback",
+   "group": "Basics > Prebuilt Components"
   },
   {
    "url": "/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
@@ -133,46 +133,6 @@
    "group": "Generative UI > Declarative"
   },
   {
-   "url": "/claude-sdk-typescript/generative-ui/components/surfaces",
-   "name": "Surfaces",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/catalogs",
-   "name": "Catalogs",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/standard-catalog",
-   "name": "Standard catalog",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/state-and-actions",
-   "name": "State and actions",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/theming",
-   "name": "Theming",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/transports",
-   "name": "Transports",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/markdown-mode",
-   "name": "Markdown mode",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/components/from-a2ui",
-   "name": "Adopt from A2UI",
-   "group": "Generative UI > Declarative"
-  },
-  {
    "url": "/claude-sdk-typescript/generative-ui/a2ui",
    "name": "A2UI",
    "group": "Generative UI > Declarative"
@@ -186,26 +146,6 @@
    "url": "/claude-sdk-typescript/generative-ui/hashbrown",
    "name": "Hashbrown",
    "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
-   "name": "Dynamic Schema A2UI",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
-   "name": "Fixed Schema A2UI",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/open-generative-ui",
-   "name": "Open Generative UI",
-   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/claude-sdk-typescript/shared-state",
@@ -226,6 +166,26 @@
    "url": "/claude-sdk-typescript/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/claude-sdk-typescript/human-in-the-loop",
@@ -298,6 +258,16 @@
    "group": "Intelligence > Trajectories"
   },
   {
+   "url": "/claude-sdk-typescript/learning",
+   "name": "Overview",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
+   "url": "/claude-sdk-typescript/intelligence/learned-skills",
+   "name": "Skill delivery",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
    "url": "/claude-sdk-typescript/intelligence/quickstart",
    "name": "Quickstart",
    "group": "Intelligence > Get started"
@@ -311,16 +281,6 @@
    "url": "/claude-sdk-typescript/intelligence/plans",
    "name": "Plans",
    "group": "Intelligence > Get started"
-  },
-  {
-   "url": "/claude-sdk-typescript/learning",
-   "name": "Overview",
-   "group": "Intelligence > Automatic Learning"
-  },
-  {
-   "url": "/claude-sdk-typescript/intelligence/learned-skills",
-   "name": "Skill delivery",
-   "group": "Intelligence > Automatic Learning"
   },
   {
    "url": "/claude-sdk-typescript/intelligence/trajectories",
@@ -398,6 +358,16 @@
    "group": "Backend > Runtime"
   },
   {
+   "url": "/claude-sdk-typescript/inspector",
+   "name": "Inspector",
+   "group": "Backend > Debugging"
+  },
+  {
+   "url": "/claude-sdk-typescript/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
+  },
+  {
    "url": "/claude-sdk-typescript/deploy/agentcore",
    "name": "AWS AgentCore",
    "group": "Backend > Deployment"
@@ -409,18 +379,8 @@
   },
   {
    "url": "/claude-sdk-typescript/deploy/langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": "Backend > Deployment"
-  },
-  {
-   "url": "/claude-sdk-typescript/inspector",
-   "name": "Inspector",
-   "group": "Backend > Debugging"
-  },
-  {
-   "url": "/claude-sdk-typescript/vs-code-extension",
-   "name": "VS Code Extension",
-   "group": "Backend > Debugging"
   }
  ]
 }
