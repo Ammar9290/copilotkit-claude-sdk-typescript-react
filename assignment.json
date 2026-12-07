@@ -414,16 +414,16 @@
       "child": true,
       "docPath": "generative-ui/components",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        2
+      ],
+      "notes": [
+        "Issue: The agent never replies within 120s (no assistant message), so no component or surface renders. CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit). FINDINGS.md #2."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "CLT-react-21-ComponentsAndSurfaces",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-a2ui",

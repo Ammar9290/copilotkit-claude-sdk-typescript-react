@@ -11,6 +11,10 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` 1.89.0, `@ag-ui/client` 
 - **Doc:** the page's code region `headless-promise-primitives` is missing for Claude Agent SDK (TypeScript); the Code tab's showcase file waits for an `on_interrupt` event.
 - **Result:** the demo can only be reconstructed from the prose, and `@ag-ui/claude-agent-sdk` 0.0.6 never emits `on_interrupt`, so the showcase surface stays idle (source harness evidence).
 
+### [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components)
+**#2 The agent never replies within 120s (no assistant message), so no component or surface renders.**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
 ## Minor notes
 
 - Quickstart: the unpinned `@ag-ui/claude-agent-sdk` install resolves to 0.0.9, which fails with ERESOLVE against the pinned `@anthropic-ai/claude-agent-sdk`; 0.0.6 used.
