@@ -21,6 +21,14 @@ import {
 export const ACTION_MAP: Record<string, PageActionHandler> = {
   // Generative UI pages answer with a surface (often no assistant text): the keyboard take's surface-as-reply check.
   'generative-ui-components': runKeyboardSendAction,
+  'generative-ui-components-surfaces': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-catalogs': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-standard-catalog': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-state-and-actions': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-theming': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-transports': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-markdown-mode': runKeyboardSendAction, // ADDED (2026-12-08)
+  'generative-ui-components-from-a2ui': runKeyboardSendAction, // ADDED (2026-12-08)
   'generative-ui-a2ui': runKeyboardSendAction,
   'generative-ui-json-render': runKeyboardSendAction,
   'generative-ui-hashbrown': runKeyboardSendAction,

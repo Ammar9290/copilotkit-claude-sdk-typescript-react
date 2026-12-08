@@ -426,6 +426,142 @@
       "clip": null
     },
     {
+      "id": "generative-ui-components-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08; 3 of 5 runs overall: in the others the agent drew the grid in the chat, not the #featured target), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/catalogs); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/standard-catalog); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/state-and-actions); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/theming); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/transports); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/markdown-mode); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-from-a2ui",
+      "label": "Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: sub-page of Components and surfaces, in the React sidebar under Generative UI > Declarative (https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/from-a2ui); built from its React tab.",
+        "Local probe 2/2 pass (2026-12-08), on the shared runtime /api/copilotkit (Quickstart Claude `default` agent), as deepagents-js/react does; the Angular and Vue repos mirror this."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
       "id": "generative-ui-a2ui",
       "label": "A2UI",
       "kind": "guide",

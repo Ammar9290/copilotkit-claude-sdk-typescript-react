@@ -24,6 +24,30 @@ export const GROUPS: NavGroup[] = [
         agentId: "default",
         nestedProvider: true,
       },
+      // ADDED (2026-12-08, owner's request): the eight sub-pages of Components and surfaces (React sidebar,
+      // Generative UI > Declarative). Each runs on the shared runtime /api/copilotkit (the Quickstart's
+      // Claude `default` agent), with its own nested provider. Status lives in assignment.json.
+      ...(
+        [
+          ["surfaces", "Surfaces", "Named page targets (GenerativeUISurface): featured row, one per product, notes; errorBoundary on the provider."],
+          ["catalogs", "Catalogs", "A custom createGenerativeUI catalog (acme/shop@1: ProductGrid + ProductCard) on the provider; exportA2UICatalog."],
+          ["standard-catalog", "Standard catalog", "standardUI as it is, plus the page's extends / omit / overrides catalogs."],
+          ["state-and-actions", "State and actions", "state + bind, functions + events, writable props: generated UI wired to an app cart."],
+          ["theming", "Theming", "The provider's theme option on the standard components; dark mode by class."],
+          ["transports", "Transports", "Tool transport (render_ui), markdown transport, agentIds."],
+          ["markdown-mode", "Markdown mode", "transport: \"markdown\": the agent writes a2ui code blocks in its reply."],
+          ["from-a2ui", "Adopt from A2UI", "The migrated provider and catalog (acme/flights@1: Airport, Arrow on standardUI)."],
+        ] as const
+      ).map(([sub, title, summary]) => ({
+        path: `/generative-ui/components/${sub}`,
+        title,
+        docPath: `/claude-sdk-typescript/generative-ui/components/${sub}`,
+        summary,
+        status: "working" as const,
+        hasDemo: true,
+        agentId: "default",
+        nestedProvider: true,
+      })),
       {
         path: "/generative-ui/a2ui",
         title: "A2UI",
