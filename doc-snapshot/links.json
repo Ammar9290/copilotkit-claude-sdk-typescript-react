@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-typescript",
- "savedAt": "2026-12-08",
+ "savedAt": "2026-12-09",
  "pages": {
   "/claude-sdk-typescript/quickstart": [
    "/claude-sdk-typescript/inspector",
@@ -315,6 +315,7 @@
    "/claude-sdk-typescript/frontend-tools",
    "/claude-sdk-typescript/generative-ui/components",
    "/claude-sdk-typescript/headless-threads",
+   "/claude-sdk-typescript/intelligence/learned-skills",
    "/claude-sdk-typescript/intelligence/overview",
    "/claude-sdk-typescript/intelligence/quickstart",
    "/claude-sdk-typescript/learning",

@@ -827,7 +827,8 @@
       "status": "N/A",
       "findings": [],
       "notes": [
-        "2026-12-07: live page has code, but it needs a browser exposing document.modelContext (Chrome 149 origin trial or chrome://flags/#enable-webmcp-testing); the CI/probe Chromium lacks it, so CopilotKit no-ops and the page is untestable here -> kept N/A, not filmed."
+        "2026-12-07: live page has code, but it needs a browser exposing document.modelContext (Chrome 149 origin trial or chrome://flags/#enable-webmcp-testing); the CI/probe Chromium lacks it, so CopilotKit no-ops and the page is untestable here -> kept N/A, not filmed.",
+        "2026-12-09: page rewritten (HIGH code drift); it still needs Chrome 149+ with chrome://flags/#enable-webmcp-testing or an origin trial plus Chrome's Model Context Tool Inspector extension, which the CI/probe Chromium lacks -> still N/A, not filmed."
       ],
       "probed": false,
       "links": []
