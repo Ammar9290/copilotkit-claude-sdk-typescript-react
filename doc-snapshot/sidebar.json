@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-typescript",
- "savedAt": "2026-12-09",
+ "savedAt": "2026-12-14",
  "pages": [
   {
    "url": "/claude-sdk-typescript/quickstart",
@@ -113,6 +113,21 @@
    "group": "Basics > Threads"
   },
   {
+   "url": "/claude-sdk-typescript/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-typescript/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
    "url": "/claude-sdk-typescript/generative-ui/components",
    "name": "Components and surfaces",
    "group": "Generative UI > Declarative"
@@ -173,19 +188,14 @@
    "group": "Generative UI > Declarative"
   },
   {
-   "url": "/claude-sdk-typescript/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
   },
   {
-   "url": "/claude-sdk-typescript/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
+   "url": "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
   },
   {
    "url": "/claude-sdk-typescript/generative-ui/mcp-apps",
@@ -196,16 +206,6 @@
    "url": "/claude-sdk-typescript/generative-ui/open-generative-ui",
    "name": "Open Generative UI",
    "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
-   "name": "Dynamic Schema A2UI",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
-   "name": "Fixed Schema A2UI",
-   "group": "Generative UI > Declarative"
   },
   {
    "url": "/claude-sdk-typescript/shared-state",

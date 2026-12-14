@@ -27,7 +27,9 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [],
-      "notes": [],
+      "notes": [
+        "2026-12-14: the Quickstart install line now pins @ag-ui/client@1.0.5 (was 1.0.2); snapshot synced, but frontend/package.json still pins 1.0.2 until the page is updated and re-filmed (waiting on Anthropic credit)."
+      ],
       "probed": false,
       "links": [
         {

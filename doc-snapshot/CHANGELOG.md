@@ -4,6 +4,10 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-14 (quickstart)
+
+- quickstart: HIGH code, install (+1 / -1)
+
 ## 2026-12-09 (nav)
 
 - sidebar: added /claude-sdk-typescript/generative-ui/components/surfaces, /claude-sdk-typescript/generative-ui/components/catalogs, /claude-sdk-typescript/generative-ui/components/standard-catalog, /claude-sdk-typescript/generative-ui/components/state-and-actions, /claude-sdk-typescript/generative-ui/components/theming, /claude-sdk-typescript/generative-ui/components/transports, /claude-sdk-typescript/generative-ui/components/markdown-mode, /claude-sdk-typescript/generative-ui/components/from-a2ui; removed none
