@@ -80,6 +80,9 @@ for (const def of ALL_AGENTS) {
     throw new Error(`Duplicate or empty agent id "${def.id}" in agents/*.ts`);
   }
   seen.add(def.id);
+  // HARNESS (owner decision 2026-12-23): CI runs every agent on Haiku to cut cost (ci/write-env.sh), except the
+  // A2UI agents, which get A2UI_MODEL (the docs' default claude-opus-4-8 in CI). Not doc code.
+  const DEF_MODEL = /a2ui|^declarative-gen-ui$/.test(def.id) ? (process.env.A2UI_MODEL ?? MODEL) : MODEL;
 
   if (def.handler) {
     app.post(`/${def.id}`, def.handler);
@@ -106,7 +109,7 @@ for (const def of ALL_AGENTS) {
         systemPrompt: def.systemPrompt ?? "You are a helpful assistant embedded in a CopilotKit app.",
         toolSchemas,
         initialState,
-        model: MODEL,
+        model: DEF_MODEL,
         executeTool,
       });
       res.end();
@@ -116,7 +119,7 @@ for (const def of ALL_AGENTS) {
 
   const routeAgent = new ClaudeAgentAdapter({
     agentId: def.id,
-    model: MODEL,
+    model: DEF_MODEL,
     systemPrompt: def.systemPrompt ?? "You are a helpful assistant embedded in a CopilotKit app.",
     tools: [],
     permissionMode: "dontAsk",
