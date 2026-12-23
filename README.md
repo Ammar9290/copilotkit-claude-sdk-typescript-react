@@ -8,7 +8,7 @@ A navigable, working test harness for the CopilotKit ↔ Claude Agent SDK (TypeS
 | **Docs tracked** | <https://docs.copilotkit.ai/claude-sdk-typescript> |
 | **Frontend** | `@copilotkit/react-core` / `runtime` / `voice` / `a2ui-renderer` / `learning` / `sqlite-runner` **1.89.0** (v2 surface), `@ag-ui/client` 1.0.2 (pinned, per the Quickstart), Next.js 16.3.0, React 19.2.8 |
 | **Backend** | `@ag-ui/claude-agent-sdk` **0.0.6**, `@anthropic-ai/claude-agent-sdk` 0.2.141 (`^0.2.58`), `@ag-ui/core` / `encoder` / `client` 1.0.2, Express 5.3, zod 4 |
-| **Status** | 45 routes — **25 working · 13 partial · 1 broken · 4 reference · 2 not probed** (§8; scope changed 2026-12-23). Live count on `/status`, computed from `nav-config.ts`. |
+| **Status** | 45 routes — **28 working · 12 partial · 1 broken · 4 reference** (§8; scope changed 2026-12-23). Live count on `/status`, computed from `nav-config.ts`. |
 | **Type check** | `tsc --noEmit` is clean in `frontend/`, `backend/` and `autorecorder/`. Where a doc snippet does not type-check it is kept verbatim behind a commented `@ts-expect-error` and listed in §9. |
 | **Recordings** | All **62/62** demo clips recorded 2026-11-20 on `claude-opus-4-8` (`npm run manifest:check` → 0 stale, 0 missing). `autorecorder/videos/MANIFEST.md` lists them; the `.webm` files themselves are not committed. See *Recording the demos*. |
 | **CI** | none configured |
@@ -324,19 +324,21 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Show me a sales dashboard: three KPI metrics, revenue by region as a pie chart, and a table of the top 4 reps vs quota`
 - **What was verified:** Both setups work in the browser: A (catalog on provider, no runtime a2ui) drew Metric/PieChart/DataTable surfaces; B (runtime injectA2UITool, no catalog) drew a basic-catalog Card. Not implementable: the Python a2ui.* helpers and the 'opt out' getA2UITools() path (TS export exists only in @ag-ui/langgraph).
 
-#### `/generative-ui/a2ui/dynamic-schema` — Dynamic Schema A2UI · ⏳ Not probed
+#### `/generative-ui/a2ui/dynamic-schema` — Dynamic Schema A2UI · ✅ Working
 
 - **Demonstrates:** The page's dashboard catalog (definitions / renderers / catalog) on the provider; the runtime has no `a2ui` block and `generate_a2ui` is auto-injected.
 - **Open:** `/generative-ui/a2ui/dynamic-schema/demo-chat`
 - **Try:** type `Show me my sales dashboard for this quarter`
 - **Success:** A dashboard surface drawn with the catalog's components (metrics, charts, a table).
+- **What was verified:** Probed 2026-12-23 on claude-opus-4-8: 3/4 runs render the dashboard from the provider catalog; 1 run the generated surface failed validation (Column: unrecognized key 'gap').
 
-#### `/generative-ui/a2ui/fixed-schema` — Fixed Schema A2UI · ⏳ Not probed
+#### `/generative-ui/a2ui/fixed-schema` — Fixed Schema A2UI · ✅ Working
 
 - **Demonstrates:** `flight_schema.json` on the agent, the backend `display_flight` tool returning `a2ui_operations`, `injectA2UITool: false` on its runtime, and the 5-component catalog on the provider.
 - **Open:** `/generative-ui/a2ui/fixed-schema/demo-chat`
 - **Try:** type `Find me a flight from SFO to JFK on United for $289`
 - **Success:** A flight card with SFO → JFK, the United badge, $289 and a Book flight button.
+- **What was verified:** Probed 2026-12-23 on claude-opus-4-8: 2/2, the flight card renders (SFO → JFK, United, $289).
 
 #### `/generative-ui/json-render` — JSON Render · ✅ Working
 
@@ -431,19 +433,19 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Open:** `/backend/copilot-runtime/demo-chat`
 - **Try:** type `Reply with exactly: hello from default`
 
-#### `/backend/runtime-endpoints` — Runtime HTTP endpoints · ⚠️ Partial
+#### `/backend/runtime-endpoints` — Runtime HTTP endpoints · ✅ Working
 
 - **Demonstrates:** A raw HTTP console over every runtime route (multi-route on the shared runtime, single-route on its own), plus live provider/handler transport pairs.
 - **Open:** `/backend/runtime-endpoints/demo-chat`
 - **Try:** type `GET /info, POST /agent/default/run, GET /threads/:id/messages`
-- **What was verified:** Every route answers as documented, but a provider with useSingleEndpoint omitted never connects to the doc's single-route mount (POST-only exact path): it stays 'connecting' instead of auto-detecting. {false} against single-route also hangs in 'connecting'.
+- **What was verified:** Probed 2026-12-23 (CopilotKit 1.92): every route answers its documented status and all six useSingleEndpoint provider/handler pairs connect or fail as the page's table says.
 
 #### `/backend/custom-agent` — Use any model router · ⚠️ Partial
 
 - **Demonstrates:** Every BuiltInAgent factory-mode sample (AI SDK, TanStack AI, custom generator; tools, reasoning, context/state, forwardedProps) registered side by side on one runtime.
 - **Open:** `/backend/custom-agent/demo-chat`
 - **Try:** type `Highlight the city Lisbon using the highlightCity tool.`
-- **What was verified:** AI SDK Quick Start / async factory / tools / reasoning / forwardedProps and both custom-generator samples work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.7). AI SDK 'System Prompt, Context, and State' fails: 'AI_InvalidPromptError: System messages are not allowed in the prompt or messages fields'.
+- **What was verified:** AI SDK Quick Start / tools / reasoning and the custom generator work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.11, FINDINGS.md #3). AI SDK 'System Prompt, Context, and State' fails: 'System messages are not allowed in the prompt or messages fields' (ai 7.1, #4).
 
 #### `/backend/agent-runner` — AgentRunner and persistence · ✅ Working
 
@@ -487,7 +489,7 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 
 ## 8. Testing checklist / current status
 
-Generated from `nav-config.ts` — the same data `/status` renders live. **45 routes:** 25 working · 13 partial · 1 broken · 4 reference · 2 not probed yet. 💎 = needs a CopilotKit Intelligence key / premium entitlement to fully exercise.
+Generated from `nav-config.ts` — the same data `/status` renders live. **45 routes:** 28 working · 12 partial · 1 broken · 4 reference. 💎 = needs a CopilotKit Intelligence key / premium entitlement to fully exercise.
 
 | Doc page | Route | Status | Notes |
 |---|---|---|---|
@@ -512,8 +514,8 @@ Generated from `nav-config.ts` — the same data `/status` renders live. **45 ro
 | [Generative UI · Controlled › State Rendering](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/state-rendering) | `/generative-ui/state-rendering` | ⚠️ Partial | set_notes -> STATE_SNAPSHOT -> agent.state.notes renders (panel + messageView.children). But the doc's frontend samples read agent 'shared-state-streaming' / key `document` (and `state.searches`), which the page's own set_notes backend never writes, so the doc's 'write a short poem' check cannot pass; runAgenticLoop is never defined. |
 | [Generative UI · Declarative › Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components) | `/generative-ui/components` | ⚠️ Partial | Doc's TanStack BuiltInAgent (step 2) is broken as published: TS2345 'threadId' missing on chat() and every run fails with 'Error: chat() needs a threadId. Pass a non-empty string…' (no reply). Step 3 with the Claude agent works: standardUI table surface ([data-generative-ui-root]) rendered via injected render_ui. In-place follow-up edit not confirmed. |
 | [Generative UI · Declarative › A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui) | `/generative-ui/a2ui` | ⚠️ Partial | Both setups work in the browser: A (catalog on provider, no runtime a2ui) drew Metric/PieChart/DataTable surfaces; B (runtime injectA2UITool, no catalog) drew a basic-catalog Card. Not implementable: the Python a2ui.* helpers and the 'opt out' getA2UITools() path (TS export exists only in @ag-ui/langgraph). |
-| [Generative UI · Declarative › Dynamic Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema) | `/generative-ui/a2ui/dynamic-schema` | ⏳ Not probed | Rebuilt from the live page 2026-12-23; probe pending (local Anthropic key rejected). |
-| [Generative UI · Declarative › Fixed Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/fixed-schema) | `/generative-ui/a2ui/fixed-schema` | ⏳ Not probed | Rebuilt from the live page 2026-12-23; probe pending (local Anthropic key rejected). |
+| [Generative UI · Declarative › Dynamic Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema) | `/generative-ui/a2ui/dynamic-schema` | ✅ Working | Probed 2026-12-23 on claude-opus-4-8: 3/4 runs render the dashboard from the provider catalog; 1 run the generated surface failed validation (Column: unrecognized key 'gap'). |
+| [Generative UI · Declarative › Fixed Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/fixed-schema) | `/generative-ui/a2ui/fixed-schema` | ✅ Working | Probed 2026-12-23 on claude-opus-4-8: 2/2, the flight card renders (SFO → JFK, United, $289). |
 | [Generative UI · Declarative › JSON Render](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/json-render) | `/generative-ui/json-render` | ✅ Working | — |
 | [Generative UI · Declarative › Hashbrown](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/hashbrown) | `/generative-ui/hashbrown` | ✅ Working | — |
 | [Generative UI · Open-ended › Open Generative UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/open-generative-ui) | `/generative-ui/open-generative-ui` | ✅ Working | Greeting card streams into a sandboxed iframe; sandbox-function bridge reaches the host (evaluateExpression logged). Observed the generated UI call evaluateExpression("76") with a bare string, so the doc handler returned 'Unsupported characters'. Advanced page.tsx code block on the doc is malformed (unclosed JSX fused with sandbox-functions.ts). |
@@ -527,8 +529,8 @@ Generated from `nav-config.ts` — the same data `/status` renders live. **45 ro
 | [Interactivity · Human-in-the-loop › Governed Action Approval UI](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/governed-actions) | `/human-in-the-loop/governed-actions` | ⚠️ Partial | The useHumanInTheLoop pattern works on Claude. The inline useInterrupt pattern cannot fire (adapter never interrupts) and its sample fails tsc (render returns null; 1.89 types it as ReactElement) — it only works against the harness probe. |
 | [Agent Capabilities › Sub-agents](https://docs.copilotkit.ai/claude-sdk-typescript/multi-agent/subagents) | `/multi-agent/subagents` | ✅ Working | — |
 | [Backend · Runtime › Copilot Runtime](https://docs.copilotkit.ai/claude-sdk-typescript/backend/copilot-runtime) | `/backend/copilot-runtime` | ✅ Working | — |
-| [Backend · Runtime › Runtime HTTP endpoints](https://docs.copilotkit.ai/claude-sdk-typescript/backend/runtime-endpoints) | `/backend/runtime-endpoints` | ⚠️ Partial | Every route answers as documented, but a provider with useSingleEndpoint omitted never connects to the doc's single-route mount (POST-only exact path): it stays 'connecting' instead of auto-detecting. {false} against single-route also hangs in 'connecting'. |
-| [Backend · Runtime › Use any model router](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-agent) | `/backend/custom-agent` | ⚠️ Partial | AI SDK Quick Start / async factory / tools / reasoning / forwardedProps and both custom-generator samples work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.7). AI SDK 'System Prompt, Context, and State' fails: 'AI_InvalidPromptError: System messages are not allowed in the prompt or messages fields'. |
+| [Backend · Runtime › Runtime HTTP endpoints](https://docs.copilotkit.ai/claude-sdk-typescript/backend/runtime-endpoints) | `/backend/runtime-endpoints` | ✅ Working | Probed 2026-12-23 (CopilotKit 1.92): every route answers its documented status and all six useSingleEndpoint provider/handler pairs connect or fail as the page's table says. |
+| [Backend · Runtime › Use any model router](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-agent) | `/backend/custom-agent` | ⚠️ Partial | AI SDK Quick Start / tools / reasoning and the custom generator work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.11, FINDINGS.md #3). AI SDK 'System Prompt, Context, and State' fails: 'System messages are not allowed in the prompt or messages fields' (ai 7.1, #4). |
 | [Backend · Runtime › AgentRunner and persistence](https://docs.copilotkit.ai/claude-sdk-typescript/backend/agent-runner) | `/backend/agent-runner` | ✅ Working | — |
 | [Backend · Runtime › Connect AG-UI agents](https://docs.copilotkit.ai/claude-sdk-typescript/backend/ag-ui) | `/backend/ag-ui` | ✅ Working | — |
 | [Backend · Runtime › Authentication](https://docs.copilotkit.ai/claude-sdk-typescript/auth) | `/auth` | ✅ Working | — |

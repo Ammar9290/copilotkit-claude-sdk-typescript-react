@@ -67,9 +67,9 @@ export const GROUPS: NavGroup[] = [
         docPath: "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
         summary:
           "Restored 2026-12-23 (back in the live sidebar): the page's dashboard catalog on the provider (a2ui={{ catalog: myCatalog }}), runtime with no a2ui block, generate_a2ui auto-injected.",
-        status: "not-started",
+        status: "working",
         statusNote:
-          "Rebuilt from the live page 2026-12-23; not probed yet (the local Anthropic key was rejected). Result: assignment.json.",
+          "Probed 2026-12-23 on claude-opus-4-8: 3/4 runs render the dashboard from the provider catalog; 1 run the generated surface failed validation (Column: unrecognized key 'gap'). Result: assignment.json.",
         hasDemo: true,
         agentId: "declarative-gen-ui",
         nestedProvider: true,
@@ -80,9 +80,9 @@ export const GROUPS: NavGroup[] = [
         docPath: "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
         summary:
           "Restored 2026-12-23 (back in the live sidebar): flight_schema.json on the agent, backend display_flight tool returning a2ui_operations, runtime injectA2UITool: false, 5-component catalog on the provider.",
-        status: "not-started",
+        status: "working",
         statusNote:
-          "Rebuilt from the live page 2026-12-23; not probed yet (the local Anthropic key was rejected). Result: assignment.json.",
+          "Probed 2026-12-23 on claude-opus-4-8: 2/2, the flight card renders (SFO → JFK, United, $289). Result: assignment.json.",
         hasDemo: true,
         agentId: "a2ui-fixed-schema",
         nestedProvider: true,

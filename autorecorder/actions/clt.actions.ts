@@ -978,7 +978,8 @@ export const BACKEND_ACTIONS: Record<string, PageActionHandler> = {
     { prompt: 'Remember the word mango. Reply in one short sentence.' },
     { reload: true, holdMs: 8000 },
     { expect: 'text=mango', label: 'transcript restored from the SQLite file after a reload', fail: 'After a reload the thread came back empty: SqliteAgentRunner did not persist it.', timeoutMs: 45000 },
-    { fetch: 'sqlite-messages', status: 200, label: 'GET /threads/:id/messages (SQLite)', text: 'mango' },
+    // The page: "SqliteAgentRunner opts out of local read routes, so those return `422`."
+    { fetch: 'sqlite-messages', status: 422, label: 'GET /threads/:id/messages (SQLite read routes answer 422, as documented)' },
     { tap: '[data-testid="tab-memory"]', label: 'MyRunner + supersede tab', holdMs: 4000 },
     { tap: '[data-testid="supersede-button"]', label: 'Fire two runs on one thread', holdMs: 2000 },
     { expect: '[data-testid="supersede"]', text: 'run #2: HTTP 200 · last event RUN_FINISHED', label: 'supersede: the second run finishes', fail: 'With onConcurrentRun "supersede" the second run on the busy thread did not finish.', timeoutMs: 120000 },

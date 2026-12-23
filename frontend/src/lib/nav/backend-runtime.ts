@@ -28,9 +28,9 @@ export const GROUPS: NavGroup[] = [
         docPath: "/claude-sdk-typescript/backend/runtime-endpoints",
         summary:
           "A raw HTTP console over every runtime route (multi-route on the shared runtime, single-route on its own), plus live provider/handler transport pairs.",
-        status: "partial",
+        status: "working",
         statusNote:
-          "Every route answers as documented, but a provider with useSingleEndpoint omitted never connects to the doc's single-route mount (POST-only exact path): it stays 'connecting' instead of auto-detecting. {false} against single-route also hangs in 'connecting'.",
+          "Probed 2026-12-23 (CopilotKit 1.92): every route answers its documented status and all six useSingleEndpoint provider/handler pairs connect or fail as the page's table says.",
         hasDemo: true,
         agentId: "default",
       },
@@ -42,7 +42,7 @@ export const GROUPS: NavGroup[] = [
           "Every BuiltInAgent factory-mode sample (AI SDK, TanStack AI, custom generator; tools, reasoning, context/state, forwardedProps) registered side by side on one runtime.",
         status: "partial",
         statusNote:
-          "AI SDK Quick Start / async factory / tools / reasoning / forwardedProps and both custom-generator samples work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string\u2026' (@tanstack/ai 1.7). AI SDK 'System Prompt, Context, and State' fails: 'AI_InvalidPromptError: System messages are not allowed in the prompt or messages fields'.",
+          "AI SDK Quick Start / tools / reasoning and the custom generator work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.11, FINDINGS.md #3). AI SDK 'System Prompt, Context, and State' fails: 'System messages are not allowed in the prompt or messages fields' (ai 7.1, #4).",
         hasDemo: true,
         agentId: "aisdk-quickstart",
         nestedProvider: true,

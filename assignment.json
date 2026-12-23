@@ -572,14 +572,14 @@
       "child": true,
       "docPath": "generative-ui/a2ui/dynamic-schema",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: restored (back in the live sidebar, under A2UI). Rebuilt from the live page, which no longer matches the retired code; retired copies removed.",
         "Seen in the page text, to confirm by probe: the renderers.tsx snippet has no imports and uses helpers it never defines (Card*, Badge, Button, DonutChart, CHART_COLORS, CHART_TOOLTIP_STYLE, useSeenIndices, AnimatedBar; the page says to use your own) and a MyDefinitions type definitions.ts does not export; the provider page.tsx snippet is cut off after </CopilotKit> (no closing `);` / `}`) and has no \"use client\" while passing a catalog of renderer functions; the runtime is not shown. Harness additions are marked ADDED.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 3/4 pass, the dashboard (charts, metrics, table) renders from the provider catalog. 1 run failed A2UI validation (Column: unrecognized key \"gap\", \"Unable to display this surface\"), model-generated props; minor note. On claude-haiku-5-5 the agent answered in prose and never called render_a2ui (0/2): not the doc model, not judged. The doc snippet gaps above are level 2 (helpers ADDED); minor note in FINDINGS.md."
       ],
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
@@ -590,14 +590,14 @@
       "child": true,
       "docPath": "generative-ui/a2ui/fixed-schema",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: restored (back in the live sidebar, under A2UI). Rebuilt from the live page, which no longer matches the retired code; retired copies removed.",
         "Seen in the page text, to confirm by probe: renderers.tsx has no imports and names a Definitions type definitions.ts does not export; a2ui-fixed-prompt.ts uses Anthropic.Tool without importing it (type-only); the provider snippet names no agent while the runtime registers only \"a2ui-fixed-schema\" (agent prop ADDED); the runtime's `agent` is never defined. The page now publishes the schema JSON and the backend wiring (runWithClaudeAgentSdk + buildBackendToolServer), which the retired route lacked.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass, the flight card renders (SFO → JFK, United, $289); also 2/2 on claude-haiku-5-5. The doc snippet gaps above are level 2 (imports and agent ADDED); minor note in FINDINGS.md."
       ],
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
@@ -840,15 +840,15 @@
       "child": true,
       "docPath": "backend/copilot-runtime",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (Go 1.26+, LangChain naming), no code; my_agent's doc URL http://localhost:8000/ re-pointed to AGENT_URL (QA-RULES §4).",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass (default agent reply, my_agent tab reply, header table, /info lists my_agent). The first runs failed only on a rejected local OPENAI_API_KEY (harness trouble); key replaced, not a finding."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     },
     {
       "id": "backend-runtime-endpoints",
@@ -858,15 +858,15 @@
       "child": true,
       "docPath": "backend/runtime-endpoints",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (thread-route authorization text, identifyUser on the /v2 runtime, auth-hook note), no code or documented status changes.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass: every documented route answers its documented status (info 200, inspector-metadata 204, run/connect 200 RUN_FINISHED, messages 200, threads 403, bad stop 400, unknown agent 404, single-route info/run 200) and all six useSingleEndpoint provider/handler pairs connect or fail as the page's table says (omitted → single-route now connects; the older \"partial\" note no longer holds on 1.92). Also 2/2 on claude-haiku-5-5."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     },
     {
       "id": "backend-custom-agent",
@@ -876,15 +876,18 @@
       "child": true,
       "docPath": "backend/custom-agent",
       "reachable": "sidebar",
-      "status": "N/A",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        3,
+        4
+      ],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: unchanged since the snapshot. Harness mock-LLM URL default moved off port 3000 to 3370.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "Issue: every TanStack AI factory sample fails on each run with \"chat() needs a threadId\" (@tanstack/ai 1.11.0; the page pins no version and its chat() calls pass no threadId), so the TanStack AI tabs never reply (FINDINGS.md #3); the AI SDK \"With System Prompt, Context, and State\" sample also fails every run with \"System messages are not allowed in the prompt or messages fields\" (ai 7.1.1, FINDINGS.md #4). The AI SDK Quick Start, Tools and Reasoning samples and the custom generator reply.2026-12-23: local probe 4/4 fail (2 runs with the agent server on claude-haiku-5-5, 2 on claude-opus-4-8; the failing TanStack path calls OpenAI from the frontend, so it is model-independent), CopilotKit 1.92.0."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     },
     {
       "id": "backend-agent-runner",
@@ -894,15 +897,15 @@
       "child": true,
       "docPath": "backend/agent-runner",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (identifyUser callout reworded, new \"Stored message history\" prose section), no code. Its EchoAgent helper moved into the route folder (custom-ag-ui-agent route removed).",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass: the transcript comes back from the SQLite file after a reload, GET /threads/:id/messages answers 422 as the page documents for SqliteAgentRunner (recorder check corrected from 200), and onConcurrentRun \"supersede\" finishes the second run."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     },
     {
       "id": "backend-ag-ui",
@@ -912,15 +915,15 @@
       "child": true,
       "docPath": "backend/ag-ui",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: unchanged since the snapshot.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass: the reply, then onTextMessageContentEvent, onToolCallEndEvent (record_finding) and onStateChanged all fire. Also 2/2 on claude-haiku-5-5."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     },
     {
       "id": "auth",
@@ -930,15 +933,15 @@
       "child": true,
       "docPath": "auth",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
         "Route checked against the live doc 2026-12-23: unchanged since the snapshot.",
-        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+        "2026-12-23: local probe on the doc model claude-opus-4-8 (CLAUDE_MODEL override; backend/.env sets claude-haiku-5-5), CopilotKit 1.92.0: 2/2 pass: signed in as Alice the agent sees her identity, no token gives GET /info 401, and Bob reading Alice's thread gives 403. On claude-haiku-5-5 1/2 (run 1 timed out before the page loaded, harness timing)."
       ],
       "links": [],
-      "probed": false
+      "probed": true
     }
   ]
 }
