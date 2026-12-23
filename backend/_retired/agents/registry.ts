@@ -1,3 +1,4 @@
+// NOTE 2026-12-23: the A2UI fixed-schema files this imported were removed (page rebuilt under src/agents/genui-declarative/); dead code, not compiled.
 /**
  * Every agent this server serves, and the system prompt it runs on.
  *

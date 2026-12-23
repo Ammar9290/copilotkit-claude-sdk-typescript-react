@@ -112,18 +112,6 @@ export const GROUPS: NavGroup[] = [
         agentId: "governed-actions",
         nestedProvider: true,
       },
-      {
-        path: "/webmcp",
-        title: "WebMCP",
-        docPath: "/claude-sdk-typescript/webmcp",
-        summary:
-          "useFrontendTool({ webmcp }) mirrors searchOrders onto document.modelContext; the same handler answers a WebMCP call and the chat agent.",
-        status: "partial",
-        statusNote:
-          "Registration, schema, annotations and execute() verified against a harness test double of document.modelContext; native WebMCP (Chrome 149+ origin trial/flag) was not available, so no real browser agent was exercised.",
-        hasDemo: true,
-        agentId: "webmcp",
-      },
     ],
   },
   {

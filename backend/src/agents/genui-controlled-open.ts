@@ -5,7 +5,6 @@
  *   gen-ui-tool-based      /generative-ui/tool-based        plain (frontend tool via useComponent)
  *   tool-rendering         /generative-ui/tool-rendering    backend tools through the doc bridge
  *   state-rendering        /generative-ui/state-rendering   custom: the doc's route + set_notes
- *   mcp-apps               /generative-ui/mcp-apps          plain (MCP tools arrive via runtime middleware)
  *   open-gen-ui(-advanced) /generative-ui/open-generative-ui plain (generateSandboxedUi arrives as a frontend tool)
  */
 import { randomUUID } from "node:crypto";
@@ -176,14 +175,6 @@ export const AGENTS: AgentDef[] = [
     handler: (req, res, next) => {
       sharedStateReadWriteHandler(req, res).catch(next);
     },
-  },
-  {
-    id: "mcp-apps",
-    doc: "generative-ui/mcp-apps",
-    systemPrompt:
-      "You are a helpful assistant with access to Excalidraw tools that render an " +
-      "interactive whiteboard in the chat. When the user asks you to draw, sketch or " +
-      "diagram something, use the Excalidraw tools. Keep text replies short.",
   },
   {
     id: "open-gen-ui",

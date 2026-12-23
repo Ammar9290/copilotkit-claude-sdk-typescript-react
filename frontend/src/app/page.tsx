@@ -160,7 +160,6 @@ export default function Page() {
             ["/frontend-tools", "An agent that changes the page"],
             ["/human-in-the-loop", "An agent that stops and asks"],
             ["/backend/ag-ui", "Raw AG-UI events, for debugging"],
-            ["/inspector", "The CopilotKit Inspector, on a live run"],
           ].map(([path, label]) => (
             <li key={path}>
               <Link

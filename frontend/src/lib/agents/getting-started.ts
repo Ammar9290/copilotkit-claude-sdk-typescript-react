@@ -9,7 +9,6 @@
  * adds nothing here.
  */
 export const AGENT_IDS: string[] = [
-  "build-with-agents",
   "agentic_chat",
   "prebuilt-sidebar",
   "prebuilt-popup",

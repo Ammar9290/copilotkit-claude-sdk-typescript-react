@@ -34,7 +34,7 @@ const runtime = new CopilotRuntime({
     // Frontend components use this agent unless given another agentId.
     default: new BuiltInAgent({ model: "openai:gpt-6-luna" }),
     // `my_agent` is the key — the one string the frontend may ask for.
-    my_agent: new HttpAgent({ url: "http://localhost:8000/" }),
+    my_agent: new HttpAgent({ url: `${AGENT_URL}/` }), // CHANGED: doc "http://localhost:8000/"; harness agent server port via AGENT_URL (QA-RULES §4)
     // Harness probe: echoes the headers that reached the agent.
     "header-echo": new HttpAgent({
       url: `${AGENT_URL}/backend-runtime-header-echo`,

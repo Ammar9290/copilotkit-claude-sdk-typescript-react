@@ -18,7 +18,6 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` 1.89.0, `@ag-ui/client` 
 ## Minor notes
 
 - Quickstart: the unpinned `@ag-ui/claude-agent-sdk` install resolves to 0.0.9, which fails with ERESOLVE against the pinned `@anthropic-ai/claude-agent-sdk`; 0.0.6 used.
-- MCP Apps: the doc's fallback URL `https://mcp.excalidraw.com` 308-redirects and the MCP client drops the server silently; `https://mcp.excalidraw.com/mcp` works.
 - Next.js dev "N Issues" badge hidden with `devIndicators: false` (HARNESS, QA-RULES §1).
 
 ## Build-only

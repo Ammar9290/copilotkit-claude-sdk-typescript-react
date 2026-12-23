@@ -8,7 +8,7 @@ A navigable, working test harness for the CopilotKit ↔ Claude Agent SDK (TypeS
 | **Docs tracked** | <https://docs.copilotkit.ai/claude-sdk-typescript> |
 | **Frontend** | `@copilotkit/react-core` / `runtime` / `voice` / `a2ui-renderer` / `learning` / `sqlite-runner` **1.89.0** (v2 surface), `@ag-ui/client` 1.0.2 (pinned, per the Quickstart), Next.js 16.3.0, React 19.2.8 |
 | **Backend** | `@ag-ui/claude-agent-sdk` **0.0.6**, `@anthropic-ai/claude-agent-sdk` 0.2.141 (`^0.2.58`), `@ag-ui/core` / `encoder` / `client` 1.0.2, Express 5.3, zod 4 |
-| **Status** | 79 routes — **34 working · 27 partial · 1 broken · 17 reference** (§8). Live count on `/status`, computed from `nav-config.ts`. |
+| **Status** | 45 routes — **25 working · 13 partial · 1 broken · 4 reference · 2 not probed** (§8; scope changed 2026-12-23). Live count on `/status`, computed from `nav-config.ts`. |
 | **Type check** | `tsc --noEmit` is clean in `frontend/`, `backend/` and `autorecorder/`. Where a doc snippet does not type-check it is kept verbatim behind a commented `@ts-expect-error` and listed in §9. |
 | **Recordings** | All **62/62** demo clips recorded 2026-11-20 on `claude-opus-4-8` (`npm run manifest:check` → 0 stale, 0 missing). `autorecorder/videos/MANIFEST.md` lists them; the `.webm` files themselves are not committed. See *Recording the demos*. |
 | **CI** | none configured |
@@ -19,11 +19,11 @@ A navigable, working test harness for the CopilotKit ↔ Claude Agent SDK (TypeS
 
 The Claude Agent SDK integration runs a Claude agent in your own Node process and exposes it to CopilotKit over the AG-UI protocol through `ClaudeAgentAdapter` from `@ag-ui/claude-agent-sdk`. The Next app never calls Anthropic itself: it talks to a Copilot Runtime route, which forwards each run to the agent server as an `HttpAgent`.
 
-This repo turns every page under `docs.copilotkit.ai/claude-sdk-typescript` into a route, following the sidebar as restructured in November 2026 — Getting Started, Chat, Threads, Generative UI, Interactivity, Intelligence, Backend and Deployment. Each route has two halves: a **notes page** (what the doc prescribes, what runs here, where they differ, with the running source read live off disk) and a **demo** at `<route>/demo-chat` (the chrome-free surface you actually test).
+This repo turns every page under `docs.copilotkit.ai/claude-sdk-typescript` into a route, following the sidebar as restructured in November 2026 — Getting Started, Chat, Threads, Generative UI, Interactivity and Backend. Each route has two halves: a **notes page** (what the doc prescribes, what runs here, where they differ, with the running source read live off disk) and a **demo** at `<route>/demo-chat` (the chrome-free surface you actually test).
 
 It is a QA instrument, not a showcase. The doc code is used as published; where it is incomplete or wrong the route is marked Partial or Broken and says exactly why rather than being quietly patched. §9 is that list.
 
-Out of scope by decision: the **Concepts** and **Troubleshooting** sidebar groups (reference prose with nothing to run — §10 still translates the troubleshooting content into this repo's symptoms). Pages from the previous doc structure that no longer exist (Agent Config, Programmatic Control, A2UI fixed/dynamic schema) are retired, not deleted: their code is under `frontend/src/_retired/` and `backend/_retired/`, excluded from type-checking, and their nav entries are commented out in `frontend/src/lib/nav/harness.ts`.
+Out of scope by decision: the **Concepts** and **Troubleshooting** sidebar groups (reference prose with nothing to run — §10 still translates the troubleshooting content into this repo's symptoms). Removed on 2026-12-23 by the owner's decision: Build with agents, MCP Apps, WebMCP, every Intelligence page, Write your own AG-UI agent, Message history, Self-managed agents, Deploy to any runtime, AWS AgentCore, AWS Lambda, Inspector and VS Code Extension (routes, agents and recorder entries deleted). Dynamic and Fixed Schema A2UI are back in the live sidebar and were rebuilt from the live pages on 2026-12-23. Pages from the previous doc structure that no longer exist (Agent Config, Programmatic Control) are retired, not deleted: their code is under `frontend/src/_retired/` and `backend/_retired/`, excluded from type-checking, and their nav entries are commented out in `frontend/src/lib/nav/harness.ts`.
 
 ---
 
@@ -38,9 +38,8 @@ Next.js frontend  :3000
   ├─ /api/copilotkit/[[...slug]]            shared runtime — `default` (the Quickstart's
   │                                          agent) + one HttpAgent per shared doc route
   ├─ /api/copilotkit-threads/[[...slug]]    Intelligence mode, one agent (threads, streams)
-  ├─ /api/copilotkit-intelligence/...       Intelligence + memory + learning
   ├─ /api/copilotkit-voice/...              + TranscriptionService (Whisper)
-  ├─ /api/copilotkit-{a2ui,components,mcp-apps,ogui,declarative-*}/...  per-feature runtimes
+  ├─ /api/copilotkit-{a2ui,components,ogui,declarative-*}/...  per-feature runtimes
   └─ /api/copilotkit-{copilot-runtime,auth,agent-runner,custom-agent,...}/  Backend pages
         │  HttpAgent → http://localhost:8000/<agent-id>
         ▼
@@ -69,7 +68,7 @@ Worth knowing because it explains much of §9: `ClaudeAgentAdapter` does more th
 | Node.js | 20+ (built and tested on 24.19) | Both processes. The Quickstart says 20+. |
 | npm | 10+ (tested on 11.17) | Lockfiles are npm's. npm 11 asks you to approve install scripts — see Setup. |
 | Anthropic API key | — | **Required.** The Claude Agent SDK's CLI child process reads `ANTHROPIC_API_KEY`. |
-| CopilotKit Intelligence key | — | Optional, but the Threads, AG-UI Streams and Intelligence routes need it (`CPK_INTELLIGENCE_API_KEY`). Free Developer tier works; some Intelligence features need entitlements the Developer tier does not report (§9). |
+| CopilotKit Intelligence key | — | Optional, but the Threads routes need it (`CPK_INTELLIGENCE_API_KEY`). Free Developer tier works; some Intelligence features need entitlements the Developer tier does not report (§9). |
 | OpenAI API key | — | Optional: Whisper on `/voice`, and the BuiltInAgent examples on the Backend pages (`openai:` models). Every Claude route ignores it. |
 | Playwright Chromium | via `npx playwright install chromium` | Only for `autorecorder/`. |
 
@@ -102,20 +101,19 @@ cd autorecorder && npm install && npx playwright install chromium && cd ..
 
 | Variable | Where | Required | What it does |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | `backend/.env` (+ `frontend/.env.local` for the AI-SDK / BuiltInAgent examples that call Anthropic from the Next process — Learned Skills, Custom Agent) | **yes** | Authenticates the Claude Agent SDK. Nothing runs without it. |
+| `ANTHROPIC_API_KEY` | `backend/.env` (+ `frontend/.env.local` for the AI-SDK / BuiltInAgent examples that call Anthropic from the Next process — Custom Agent) | **yes** | Authenticates the Claude Agent SDK. Nothing runs without it. |
 | `CLAUDE_MODEL` | `backend/.env` | no | Model for every agent. Defaults to `claude-opus-4-8`, the Quickstart's value. |
 | `AGENT_PORT` | `backend/.env` | no | Agent server port, default `8000`. Change together with `AGENT_URL`. |
 | `ENABLE_CLAUDEAI_MCP_SERVERS` | `backend/.env` | **recommended: `false`** | Stops the Agent SDK's CLI from loading the claude.ai connectors signed in on this machine (Gmail, Drive, Asana…). Without it every agent sees and can announce your personal connectors (§9). |
 | `AGENT_URL` | `frontend/.env.local` | no | Where runtimes forward runs. Default `http://localhost:8000`. |
-| `CPK_INTELLIGENCE_API_KEY` | `frontend/.env.local` | for Threads / Intelligence | CopilotKit Intelligence project key. Server-side only — never `NEXT_PUBLIC_`. |
+| `CPK_INTELLIGENCE_API_KEY` | `frontend/.env.local` | for Threads | CopilotKit Intelligence project key. Server-side only — never `NEXT_PUBLIC_`. |
 | `CPK_TELEMETRY_ID` | `frontend/.env.local` | no | Read by `@copilotkit/runtime` itself as its telemetry identity (no repo code touches it). Opt out of telemetry entirely with `COPILOTKIT_TELEMETRY_DISABLED=true`. |
 | `COPILOTKIT_LICENSE_TOKEN` | `frontend/.env.local` | no | Passed to the Threads runtime as `licenseToken` only if set. Not needed with a cloud Intelligence key — the Threads Drawer is unlocked without it (§9). |
 | `OPENAI_API_KEY` | `frontend/.env.local` | no | Whisper on `/voice`; BuiltInAgent `openai:` examples on Backend pages. |
-| `MCP_SERVER_URL` | `frontend/.env.local` | no | MCP Apps server. Defaults to `https://mcp.excalidraw.com/mcp` (the doc's own fallback URL fails — §9). |
 | `NEXT_PUBLIC_DEMO_USER_ID` / `_NAME` | `frontend/.env.local` | no | The identity `identifyUser` reads, so threads and memories scope per user. |
 | `NEXT_PUBLIC_COPILOTKIT_INSPECTOR` | `frontend/.env.local` | no | `off` disables the Inspector overlay app-wide. |
 
-**Default ports:** frontend `3000`, backend `8000`. Backend > Runtime Server Adapter starts throwaway servers on `4240–4252` while its demo is open.
+**Default ports:** frontend `3000`, backend `8000`.
 
 ---
 
@@ -172,14 +170,6 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Tell me in one sentence what this app can do.`
 - **Success:** Open the demo; the `CopilotSidebar` is already open on the right (its `defaultOpen` defaults to `true`). Send the prompt — a one-sentence Claude reply streams in token by token. That reply came from `POST http://localhost:8000/`, the doc's own server.
 - **Failure:** No launcher (provider/styles missing), the message hangs with no reply (runtime cannot reach `AGENT_URL` — check the connection panel below), or an authentication error bubble (`ANTHROPIC_API_KEY` not visible to the backend process).
-
-#### `/build-with-agents` — Build with agents · ✅ Working
-
-- **Demonstrates:** The CopilotKit MCP docs server (https://mcp.copilotkit.ai/mcp) wired into a Claude Agent SDK agent as an mcpServers entry, answering the page's own search-docs acceptance prompt. Skills install checked from the CLI.
-- **Open:** `/build-with-agents/demo-chat`
-- **Try:** type `Use CopilotKit's search-docs tool to find documentation for useFrontendTool.`
-- **Success:** A violet CopilotKit MCP · search-docs card appears with the query, flips to "returned" with a character count, and the reply summarises the `useFrontendTool` docs (pages like `reference/hooks/useFrontendTool`).
-- **Failure:** No card and an answer from memory (the MCP server never connected or the tool was not allowed), or a permission-denied tool error (missing `allowedTools` entry under `permissionMode: "dontAsk"`).
 
 ### Chat · Prebuilt Components
 
@@ -334,6 +324,20 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Show me a sales dashboard: three KPI metrics, revenue by region as a pie chart, and a table of the top 4 reps vs quota`
 - **What was verified:** Both setups work in the browser: A (catalog on provider, no runtime a2ui) drew Metric/PieChart/DataTable surfaces; B (runtime injectA2UITool, no catalog) drew a basic-catalog Card. Not implementable: the Python a2ui.* helpers and the 'opt out' getA2UITools() path (TS export exists only in @ag-ui/langgraph).
 
+#### `/generative-ui/a2ui/dynamic-schema` — Dynamic Schema A2UI · ⏳ Not probed
+
+- **Demonstrates:** The page's dashboard catalog (definitions / renderers / catalog) on the provider; the runtime has no `a2ui` block and `generate_a2ui` is auto-injected.
+- **Open:** `/generative-ui/a2ui/dynamic-schema/demo-chat`
+- **Try:** type `Show me my sales dashboard for this quarter`
+- **Success:** A dashboard surface drawn with the catalog's components (metrics, charts, a table).
+
+#### `/generative-ui/a2ui/fixed-schema` — Fixed Schema A2UI · ⏳ Not probed
+
+- **Demonstrates:** `flight_schema.json` on the agent, the backend `display_flight` tool returning `a2ui_operations`, `injectA2UITool: false` on its runtime, and the 5-component catalog on the provider.
+- **Open:** `/generative-ui/a2ui/fixed-schema/demo-chat`
+- **Try:** type `Find me a flight from SFO to JFK on United for $289`
+- **Success:** A flight card with SFO → JFK, the United badge, $289 and a Book flight button.
+
 #### `/generative-ui/json-render` — JSON Render · ✅ Working
 
 - **Demonstrates:** Agent answers with one { root, elements } spec; a custom assistantMessage slot renders it through a @json-render/react registry (MetricCard, BarChart, PieChart).
@@ -347,13 +351,6 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Show me a Q4 sales dashboard. Include a total-revenue metric card, a pie chart of revenue by segment, and a bar chart of monthly revenue.`
 
 ### Generative UI · Open-ended
-
-#### `/generative-ui/mcp-apps` — MCP Apps · ⚠️ Partial
-
-- **Demonstrates:** Own runtime with mcpApps.servers = public Excalidraw MCP app; the built-in MCPAppsActivityRenderer mounts the widget iframe in a plain CopilotChat.
-- **Open:** `/generative-ui/mcp-apps/demo-chat`
-- **Try:** type `Draw a simple flowchart with Excalidraw: Start → Process → End`
-- **What was verified:** Doc's fallback URL https://mcp.excalidraw.com returns 308 -> MCP client (redirect:'error') fails 'unexpected redirect', middleware drops the server silently, agent gets no Excalidraw tool. With MCP_SERVER_URL=https://mcp.excalidraw.com/mcp (route default, harness) Claude calls create_view and the Excalidraw widget renders the flowchart.
 
 #### `/generative-ui/open-generative-ui` — Open Generative UI · ✅ Working
 
@@ -418,13 +415,6 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Send an email to alice@example.com with the subject 'Q4 numbers' saying the report is attached.`
 - **What was verified:** The useHumanInTheLoop pattern works on Claude. The inline useInterrupt pattern cannot fire (adapter never interrupts) and its sample fails tsc (render returns null; 1.89 types it as ReactElement) — it only works against the harness probe.
 
-#### `/webmcp` — WebMCP · ⚠️ Partial
-
-- **Demonstrates:** useFrontendTool({ webmcp }) mirrors searchOrders onto document.modelContext; the same handler answers a WebMCP call and the chat agent.
-- **Open:** `/webmcp/demo-chat`
-- **Try:** type `Which of my orders are still open?`
-- **What was verified:** Registration, schema, annotations and execute() verified against a harness test double of document.modelContext; native WebMCP (Chrome 149+ origin trial/flag) was not available, so no real browser agent was exercised.
-
 ### Agent Capabilities
 
 #### `/multi-agent/subagents` — Sub-agents · ✅ Working
@@ -432,190 +422,6 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Demonstrates:** A supervisor delegates to research / writing / critique sub-agents (backend tools on the doc bridge, one Messages-API call each); delegations stream into state and the DelegationLog renders them live.
 - **Open:** `/multi-agent/subagents/demo-chat`
 - **Try:** type `Write a short paragraph about why solar energy is growing.`
-
-### Intelligence · Get started
-
-#### `/intelligence/overview` — Overview · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Map of what Intelligence adds (streams, memory, learning, channels, analytics) and where each one is tested in this harness.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Landing page with feature cards only; nothing to run. Each feature is exercised on its own route.
-
-#### `/intelligence/quickstart` — Quickstart · ✅ Working · 💎 Intelligence
-
-- **Demonstrates:** Runtime with CopilotKitIntelligence + identifyUser, multi-route provider; /info reports mode "intelligence" and a message creates a cloud Thread.
-- **Open:** `/intelligence/quickstart/demo-chat`
-- **Try:** type `Hello — what can you do?`
-- **Success:** The strip above the chat reads `mode: intelligence` with agents `intelligence-agent, intelligence-skills`. The reply streams. In the Inspector (kite icon) Home shows Intelligence connected and Rich Threads lists the new thread with your message.
-- **Failure:** `mode: sse` means `intelligence` was not passed. An auth error on the first request means the key is empty or from another project. A chat reply alone proves nothing: an SSE runtime replies too.
-
-#### `/intelligence/intelligence-platform` — Architecture · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Frontend / runtime / Intelligence layers, project boundaries, realtime sync and the cloud vs self-hosted contract.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Architecture explainer; no code samples. The runtime it describes is the one the Quickstart demo runs.
-
-#### `/intelligence/plans` — Plans · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Developer / Pro / Team / Enterprise and which Intelligence features each includes, compared with the entitlement this project's runtime reports.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Pricing page; nothing to run. Requires a CopilotKit account to change plans.
-
-### Intelligence · AG-UI Streams
-
-#### `/AG-UI-Streams` — Overview · ✅ Working · 💎 Intelligence
-
-- **Demonstrates:** The overview's 'verify your first thread' check: drawer + chat on a stable threadId; reload the page and the recorded history replays.
-- **Open:** `/AG-UI-Streams/demo-chat`
-- **Try:** type `Remember the number 4471. Reply only OK.`
-- **What was verified:** Verified: run → browser reload → same ?thread= id → both messages replayed from Intelligence. Late in testing, new runs on /api/copilotkit-threads intermittently failed with 502 {"error":"Failed to start runner","message":"Timed out joining channel"} / "Runner connection dropped" (Intelligence realtime under load from parallel workers); retry when idle.
-
-#### `/intelligence/bring-your-own-thread-system` — Bring your own thread system · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** A mock native store's ids reused as CopilotChat threadIds; a live check shows the Intelligence record appears only after the first run.
-- **Open:** `/intelligence/bring-your-own-thread-system/demo-chat`
-- **Try:** type `My order number is 88123. Reply only OK.`
-- **What was verified:** Verified: native id reused as threadId; no Intelligence record on open (checked 8s); after the first run + reload the record exists (named from the message) and the history replays for the same id. Not verified: the record appearing live in the useThreads list without a reload (did not arrive within 180s in our run while the server was heavily loaded).
-
-#### `/intelligence/server-side-runs` — Server-side runs · ✅ Working · 💎 Intelligence
-
-- **Demonstrates:** runAgentInThread from Next server actions (no browser attached); the stored run replays when the thread is opened. Also history fn, abort, busy thread.
-- **Open:** `/intelligence/server-side-runs/demo-chat`
-- **Try:** type `Server run → new thread`
-
-#### `/threads-import` — Add to Existing Threads · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Historical import into Intelligence — supported only for ADK, LangGraph, Mastra and Strands sources; summarised as reference.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** No Claude Agent SDK import source or importer exists on the page; live recording without import is covered by /intelligence/bring-your-own-thread-system.
-
-#### `/threads-lifecycle` — Thread & History Lifecycle · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** setActiveThreadId({ explicit }) vs startNewThread on a non-prop-controlled chat, agent.messages hydration readout, up-front and submit-time thread minting.
-- **Open:** `/threads-lifecycle/demo-chat`
-- **Try:** type `Remember: my pet is a tortoise. Reply only OK.`
-- **What was verified:** Mint, run, explicit replay (setActiveThreadId explicit:true → history + agent.messages=2), startNewThread and up-front minting all work. Two doc claims fail: setActiveThreadId(id, { explicit: false }) leaves the already-shown history on screen (no welcome screen); the submit-time sample's agent.threadId = id is reverted to the chat configuration's id while `<CopilotChat>` is mounted, so the run is recorded under the configuration thread, not the minted one.
-
-#### `/intelligence/threads-explained` — Streams & Framework Threads · ✅ Working · 💎 Intelligence
-
-- **Demonstrates:** Auto-naming, archive vs delete with includeArchived / unarchiveThread, and mutation promises, on the live Intelligence thread list.
-- **Open:** `/intelligence/threads-explained/demo-chat`
-- **Try:** type `Please give me three short tips for writing better unit tests today`
-
-### Intelligence · Automatic Learning
-
-#### `/learning` — Overview · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** getLearningContainerId routes this agent's Threads into a Learning Space; the server-side experimental Learning API lists the Space, runs and Skill candidates.
-- **Open:** `/learning/demo-chat`
-- **Try:** type `Review this expense: $420 team dinner, no receipt attached. Approve or reject?`
-- **Success:** The pane shows `harness-learning — Harness learning` with its run and candidate lists. The chat run succeeds, which shows the runtime accepted the container id when it created and locked the Thread. Start manual run now returns an admitted run id, or a Learning error code.
-- **Failure:** A 500 on the chat run means the container id failed validation. A `learning-error` in the pane means the project key cannot use the Learning management API.
-- **Status note:** Thread assignment works: cloud threads from intelligence-agent carry learningContainerId "harness-learning". The experimental management API lists the Space (0 runs, 0 candidates). Not exercised: the analysis itself (needs ~15 eligible threads or a manual run) and Skill review. The Space was created via an undocumented POST /api/v1/learning/containers, because the doc's CLI/dashboard paths need interactive login.
-
-#### `/intelligence/learned-skills` — Skill delivery · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** BuiltInAgent with learnedSkills on the harness Learning Space: published Skills would appear as a catalog plus copilotkit_load_skill / copilotkit_read_skill_file.
-- **Open:** `/intelligence/learned-skills/demo-chat`
-- **Try:** type `Which skills do you have available? Load one if you can.`
-- **Success:** With a published Skill: a `copilotkit_load_skill` tool card that returns the Skill's `SKILL.md`. With an empty Space, as here: a normal reply with no skill tools. A delivery denial or a missing Space fails the run.
-- **Failure:** A run error that names delivery or entitlement means the Space has Skill delivery turned off, or the key cannot read it.
-- **Status note:** The BuiltInAgent with learnedSkills runs and replies. The Space's snapshot is empty (manifest revision "0", skills: []), so copilotkit_load_skill / copilotkit_read_skill_file are never offered and delivery of a real Skill is unproven. The first run under dev-server load failed with "The learned-skills request timed out." (5 s default requestTimeoutMs). No Claude Agent SDK adapter exists, so this runs on BuiltInAgent (AI SDK), not the Claude server.
-
-#### `/intelligence/memories` — User Memories · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** memory.access policy on the runtime; the agent saves a memory through save_memory and the doc's useMemories() list shows it live.
-- **Open:** `/intelligence/memories/demo-chat`
-- **Try:** type `Remember that I prefer concise status updates.`
-- **Success:** As documented: the agent calls `save_memory` and a new row appears under Your memories without a reload. Observed on this project: the run gets no memory tools, only `copilotkit_knowledge_base_shell`, so the agent just acknowledges and nothing is saved. The browser half does work: realtime shows `connected`, a memory saved with the harness Save box (or over REST) appears within about 2.5 s, and Forget removes it.
-- **Failure:** &ldquo;Memory is not available for this runtime&rdquo; means the routes 404 (no `memory` config). The agent replying &ldquo;I can't remember things&rdquo; means no memory tools reached the run. Forget returning 403 means the client grant is read-only.
-- **Status note:** Browser half works: useMemories() snapshot, realtime delta in about 2.5 s after a save, removeMemory (Forget). Agent half does not: with memory.access granting read-write, the run's Intelligence MCP lists only copilotkit_knowledge_base_shell, so save_memory/recall_memory/forget_memory never reach the agent and "Remember that..." saves nothing. /info reports runtimeEntitlements.features.memory: false for this Developer project.
-
-### Intelligence · Trajectories
-
-#### `/intelligence/trajectories` — Overview · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** What a Trajectory is and how it feeds Automatic Learning; the guides it links are tested on the next routes.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Overview only. Trajectories are early access (enabled per project by CopilotKit engineers).
-
-#### `/intelligence/trajectories-quickstart` — Quickstart · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** The quickstart's `learning` provider prop, pointed at cloud Intelligence (the CLI local stack is macOS-only).
-- **Open:** `/intelligence/trajectories-quickstart/demo-chat`
-- **Try:** type `Hi! I just clicked a button and edited a field.`
-- **Success:** `trajectoryId` shows a UUID within a few seconds of load, and the Trajectory appears in the project's Trajectories list with the click on its timeline.
-- **Failure:** trajectoryId stays null and the console warns with a capture error code. See the reference page for each code.
-- **Status note:** Only step 4 (the learning prop) can run, and it gets no Trajectory. Doc steps 1-3 (copilotkit local setup) need macOS + Docker Desktop, so the demo uses cloud Intelligence. Capture then fails: console "Trajectory capture did not start (TRAJECTORIES_ENTITLEMENT_UNAVAILABLE)", and trajectoryId stays null. Trajectories are early access per project. Chat still works.
-
-#### `/intelligence/capture-interactions` — Capture interactions · ⚠️ Partial · 💎 Intelligence
-
-- **Demonstrates:** Consent toggle, autoStart:false + startTrajectory(), emitTrajectoryEvent outcomes, data-copilotkit-action and onError, all on one provider.
-- **Open:** `/intelligence/capture-interactions/demo-chat`
-- **Try:** type `I just approved deal 41. Summarise what I did.`
-- **Success:** `trajectoryId` turns from null to a UUID, approved ×1 appears, and finished replies show Good / Bad response thumbs. In manual mode the id stays null until you click Start capture. Unticking consent sets it back to null.
-- **Failure:** A red last capture error code (for example `TRAJECTORIES_NOT_ENABLED`) means Intelligence refused capture for this project, and the trajectoryId stays null.
-- **Status note:** Provider learning prop, onError and the doc's ApproveButton (approveDeal then emitTrajectoryEvent) all run, and onError receives TRAJECTORIES_ENTITLEMENT_UNAVAILABLE. No Trajectory starts (trajectoryId null), so no events are saved and no rating thumbs appear on replies. Trajectories are early access, enabled per project by CopilotKit.
-
-#### `/intelligence/captured-data` — Captured data · 📖 Reference
-
-- **Demonstrates:** Event fields, redaction limits and exclusion controls; the standalone-collector demo shows the real events these rules produce.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Reference tables. The exclusion controls (data-copilotkit-ignore, beforeSend, capture flags) are exercised on /intelligence/standalone-collector.
-
-#### `/intelligence/trajectories-reference` — API reference · 📖 Reference
-
-- **Demonstrates:** learning prop options, Core methods and capture error codes.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** API reference. Its options and methods are exercised on /intelligence/capture-interactions.
-
-#### `/intelligence/standalone-collector` — Standalone collector · ✅ Working
-
-- **Demonstrates:** @copilotkit/learning createCollector + httpSink posting batches to a local endpoint; the received batches are shown live.
-- **Open:** `/intelligence/standalone-collector/demo-chat`
-- **Try:** type `(no chat) click, type, export`
-- **Success:** Within about 2 s the right pane fills with batches: a `page` event, `click` events labelled with the button text, an `input` event for Greeting (field name, not your text), and `report.exported` with `&#123;format:"csv",rows:120&#125;`. The Private note field (`data-copilotkit-ignore`) produces no input event. After `collector.stop()` no new events arrive.
-- **Failure:** Zero batches means `start()` never ran or the sink URL 404s. If the sink's own POSTs show up as `network` events, `httpSink` did not add itself to `ignoreUrls`.
-
-### Intelligence · Analytics & Channels
-
-#### `/intelligence/analytics` — Product Analytics · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Dashboard-only metrics computed from runs that reach Intelligence; this harness's runs feed it, but there is no API to read them back.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Dashboard view in the Intelligence web app; the doc says charts are not exported and gives no API. Not testable from this app.
-
-#### `/intelligence/channels` — Channels · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Slack / Teams delivery of the same agent through Intelligence; overview only, setup lives in the /slack guides.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Requires a Slack or Teams workspace plus managed channels (this project's entitlement: managed_channels.max_channels = 0). Not testable locally.
-
-### Intelligence · Hosting
-
-#### `/intelligence/managed-intelligence-platform` — Cloud-hosted · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Sign in, project, API key: the cloud-hosted setup this harness's key came from.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Web-app walkthrough. The key it produces is what the Quickstart demo uses.
-
-#### `/intelligence/self-hosting` — Self-hosted · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** Helm chart install on Kubernetes: dependencies, values and runtime endpoint settings.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Requires a Team Self-hosted / Enterprise license and a Kubernetes cluster. Not testable locally.
-
-#### `/intelligence/self-hosting-ecs` — AWS ECS/Fargate · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** ECS/Fargate bundle install in your AWS account.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Requires a self-hosted license and an AWS account. Not testable locally.
-
-#### `/intelligence/self-hosting-local` — Local evaluation · 📖 Reference · 💎 Intelligence
-
-- **Demonstrates:** `copilotkit local setup` runs Intelligence in Docker on a Mac.
-- **Open:** notes page only — no live surface (reference material or not runnable locally).
-- **What was verified:** Not runnable here: the doc says the CLI supports macOS + Docker Desktop and does not run on Windows. This machine is Windows 11 (Docker 29.8 is installed, but that does not help).
 
 ### Backend · Runtime
 
@@ -639,43 +445,17 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 - **Try:** type `Highlight the city Lisbon using the highlightCity tool.`
 - **What was verified:** AI SDK Quick Start / async factory / tools / reasoning / forwardedProps and both custom-generator samples work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.7). AI SDK 'System Prompt, Context, and State' fails: 'AI_InvalidPromptError: System messages are not allowed in the prompt or messages fields'.
 
-#### `/backend/custom-ag-ui-agent` — Write your own AG-UI agent · ✅ Working
-
-- **Demonstrates:** The doc's EchoAgent and SupportAgent (with clone override) on the runtime, the same agent without clone to reproduce the documented failure, and a remote HttpAgent.
-- **Open:** `/backend/custom-ag-ui-agent/demo-chat`
-- **Try:** type `hello`
-
 #### `/backend/agent-runner` — AgentRunner and persistence · ✅ Working
 
 - **Demonstrates:** SqliteAgentRunner persisting a thread across reloads and runner instances, the doc's MyRunner subclass with onConcurrentRun: "supersede", and an out-of-process check of the in-memory limits.
 - **Open:** `/backend/agent-runner/demo-chat`
 - **Try:** type `Remember the word PINEAPPLE. Reply with exactly: noted`
 
-#### `/backend/message-history` — Message history · ✅ Working
-
-- **Demonstrates:** messageFilter on the provider, TrimHistoryMiddleware in the runtime and on a selfManagedAgents agent — each checked by a probe agent that reports how many messages it received.
-- **Open:** `/backend/message-history/demo-chat`
-- **Try:** type `first message`
-
-#### `/backend/self-managed-agents` — Self-managed agents · ⚠️ Partial
-
-- **Demonstrates:** selfManagedAgents and agents__unsafe_dev_only providers with no runtime, key-collision precedence, combination with runtimeUrl, and the doc's localhost:8000 URL verbatim.
-- **Open:** `/backend/self-managed-agents/demo-chat`
-- **Try:** type `Who are you? one short sentence.`
-- **What was verified:** selfManagedAgents, agents__unsafe_dev_only and the key collision work (self-managed wins). The doc's dev sample verbatim (HttpAgent → http://localhost:8000) is blocked by CORS: the Quickstart agent server sends no Access-Control-Allow-Origin, so the browser run fails with 'Failed to fetch'.
-
 #### `/backend/ag-ui` — Connect AG-UI agents · ✅ Working
 
 - **Demonstrates:** The doc's useAgent AgentStatus and EventLog snippets on `research-agent`, beside a raw capture of every AG-UI event the run streams.
 - **Open:** `/backend/ag-ui/demo-chat`
 - **Try:** type `Research the topic: honeybees`
-
-#### `/runtime-server-adapter` — Deploy to any runtime · ⚠️ Partial
-
-- **Demonstrates:** The doc's Bun, Node HTTP, Express, Hono and Cloudflare Worker servers started as real processes on :4240–4252, plus the Next.js App Router routes — each driven by a chat.
-- **Open:** `/runtime-server-adapter/demo-chat`
-- **Try:** type `Reply with exactly: express ok`
-- **What was verified:** All 12 Bun / Node HTTP / Express / Hono servers, the Cloudflare Worker module and the Next.js multi-route route start and answer chat (BuiltInAgent openai/gpt-6-luna), single-route servers auto-detected. The Next.js single-route sample does not connect with the doc's frontend: the transport probe's GET …/info gets Next's 405 (POST-only route) and the chat never becomes usable. Deno, Elysia, React Router and TanStack Start samples are not runnable here (packages / runtime not installed).
 
 #### `/auth` — Authentication · ✅ Working
 
@@ -685,40 +465,11 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 
 ### Backend · Deployment
 
-#### `/deploy/agentcore` — AWS AgentCore · ⚠️ Partial
-
-- **Demonstrates:** The doc's runtime route, AgentCoreRunner and CopilotSidebar against a local stand-in for an AgentCore /invocations URL that enforces a Bearer token.
-- **Open:** `/deploy/agentcore/demo-chat`
-- **Try:** type `Reply with exactly: agentcore ok`
-- **What was verified:** Not testable locally: a real AgentCore deployment (CLI templates, CDK, Cognito). The doc's 'I already have an agent' path works end to end against a local /invocations stand-in: CopilotSidebar replies, AgentCoreRunner returns an empty snapshot for a never-run thread, and an unset token reproduces the doc's 401 'Missing Authentication Token'. AgentCoreRunner does not type-check (TS2344 on of`<BaseEvent>`).
-
-#### `/deploy/aws-lambda` — AWS Lambda · ⚠️ Partial
-
-- **Demonstrates:** The doc's Lambda handlers (Function URL streaming, REST payload 1.0, serverless-http fallback) invoked locally through a Function-URL emulator.
-- **Open:** `/deploy/aws-lambda/demo-chat`
-- **Try:** type `Reply with exactly: lambda ok`
-- **What was verified:** Not testable locally: AWS Function URL / API Gateway / CDK / SAM. The doc's handlers run under a local emulator: Function URL handler chat works and streams progressively (21 chunks over ~2 s), REST payload-1.0 handler chat works, serverless-http buffered handler returns one buffered body. Needs @types/aws-lambda (never mentioned) — shimmed.
-
 #### `/deploy/langsmith` — LangSmith Platform · 📖 Reference
 
 - **Demonstrates:** A LangGraph / Google ADK deployment page whose body is a single unresolved include — nothing to implement.
 - **Open:** notes page only — no live surface (reference material or not runnable locally).
 - **What was verified:** Doc body is only `<Content partial="integrations/langsmith/index.mdx" />` under a LangGraph/ADK title; no Claude Agent SDK content or code.
-
-### Backend · Debugging
-
-#### `/inspector` — Inspector · ✅ Working
-
-- **Demonstrates:** The built-in Inspector overlay on the root provider, with a chat, a frontend tool and a context entry so its Agent, AG-UI Events, Frontend Tools and Context panes have content.
-- **Open:** `/inspector/demo-chat`
-- **Try:** type `Set the panel colour to lightgreen`
-
-#### `/vs-code-extension` — VS Code Extension · ⚠️ Partial
-
-- **Demonstrates:** Reference for the VS Code extension; its AG-UI Inspector's data source ({runtimeUrl}/cpk-debug-events) is exercised live against the shared runtime.
-- **Open:** `/vs-code-extension/demo-chat`
-- **Try:** type `Say hello in one sentence.`
-- **What was verified:** The extension itself runs only inside VS Code (not testable here). Its AG-UI Inspector data source works: GET /api/copilotkit/cpk-debug-events streams every runtime event (RUN_STARTED … RUN_FINISHED seen live).
 
 ### Other · Contributing
 
@@ -736,12 +487,11 @@ Generated from `frontend/src/lib/nav-config.ts` (summary, status), each route's 
 
 ## 8. Testing checklist / current status
 
-Generated from `nav-config.ts` — the same data `/status` renders live. **79 routes:** 34 working · 27 partial · 1 broken · 17 reference. 💎 = needs a CopilotKit Intelligence key / premium entitlement to fully exercise.
+Generated from `nav-config.ts` — the same data `/status` renders live. **45 routes:** 25 working · 13 partial · 1 broken · 4 reference · 2 not probed yet. 💎 = needs a CopilotKit Intelligence key / premium entitlement to fully exercise.
 
 | Doc page | Route | Status | Notes |
 |---|---|---|---|
 | [Getting Started › Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/quickstart) | `/quickstart` | ✅ Working | Chat works end to end. Doc drift: the install command fails with ERESOLVE (unpinned @ag-ui/claude-agent-sdk → 0.0.9 needs claude-agent-sdk 0.3.306; 0.0.6 used), HttpAgent from the pinned @ag-ui/client 1.0.2 fails type-checking against runtime 1.89, and adapter 0.0.6 triggers [ag-ui][enforce] console warnings. |
-| [Getting Started › Build with agents](https://docs.copilotkit.ai/claude-sdk-typescript/build-with-agents) | `/build-with-agents` | ✅ Working | Editor-specific setup tabs are not runnable here; the MCP server and `npx skills add` were exercised (skills install takes ~275 s on Windows and installs 9 skills, not the 2 the page describes). |
 | [Chat · Prebuilt Components › CopilotChat](https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/chat) | `/prebuilt-components/chat` | ✅ Working | — |
 | [Chat · Prebuilt Components › CopilotSidebar](https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/sidebar) | `/prebuilt-components/sidebar` | ✅ Working | — |
 | [Chat · Prebuilt Components › CopilotPopup](https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/popup) | `/prebuilt-components/popup` | ✅ Working | — |
@@ -762,9 +512,10 @@ Generated from `nav-config.ts` — the same data `/status` renders live. **79 ro
 | [Generative UI · Controlled › State Rendering](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/state-rendering) | `/generative-ui/state-rendering` | ⚠️ Partial | set_notes -> STATE_SNAPSHOT -> agent.state.notes renders (panel + messageView.children). But the doc's frontend samples read agent 'shared-state-streaming' / key `document` (and `state.searches`), which the page's own set_notes backend never writes, so the doc's 'write a short poem' check cannot pass; runAgenticLoop is never defined. |
 | [Generative UI · Declarative › Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components) | `/generative-ui/components` | ⚠️ Partial | Doc's TanStack BuiltInAgent (step 2) is broken as published: TS2345 'threadId' missing on chat() and every run fails with 'Error: chat() needs a threadId. Pass a non-empty string…' (no reply). Step 3 with the Claude agent works: standardUI table surface ([data-generative-ui-root]) rendered via injected render_ui. In-place follow-up edit not confirmed. |
 | [Generative UI · Declarative › A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui) | `/generative-ui/a2ui` | ⚠️ Partial | Both setups work in the browser: A (catalog on provider, no runtime a2ui) drew Metric/PieChart/DataTable surfaces; B (runtime injectA2UITool, no catalog) drew a basic-catalog Card. Not implementable: the Python a2ui.* helpers and the 'opt out' getA2UITools() path (TS export exists only in @ag-ui/langgraph). |
+| [Generative UI · Declarative › Dynamic Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema) | `/generative-ui/a2ui/dynamic-schema` | ⏳ Not probed | Rebuilt from the live page 2026-12-23; probe pending (local Anthropic key rejected). |
+| [Generative UI · Declarative › Fixed Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/fixed-schema) | `/generative-ui/a2ui/fixed-schema` | ⏳ Not probed | Rebuilt from the live page 2026-12-23; probe pending (local Anthropic key rejected). |
 | [Generative UI · Declarative › JSON Render](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/json-render) | `/generative-ui/json-render` | ✅ Working | — |
 | [Generative UI · Declarative › Hashbrown](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/hashbrown) | `/generative-ui/hashbrown` | ✅ Working | — |
-| [Generative UI · Open-ended › MCP Apps](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/mcp-apps) | `/generative-ui/mcp-apps` | ⚠️ Partial | Doc's fallback URL https://mcp.excalidraw.com returns 308 -> MCP client (redirect:'error') fails 'unexpected redirect', middleware drops the server silently, agent gets no Excalidraw tool. With MCP_SERVER_URL=https://mcp.excalidraw.com/mcp (route default, harness) Claude calls create_view and the Excalidraw widget renders the flowchart. |
 | [Generative UI · Open-ended › Open Generative UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/open-generative-ui) | `/generative-ui/open-generative-ui` | ✅ Working | Greeting card streams into a sandboxed iframe; sandbox-function bridge reaches the host (evaluateExpression logged). Observed the generated UI call evaluateExpression("76") with a bare string, so the doc handler returned 'Unsupported characters'. Advanced page.tsx code block on the doc is malformed (unclosed JSX fused with sandbox-functions.ts). |
 | [Interactivity · Shared State › Shared State](https://docs.copilotkit.ai/claude-sdk-typescript/shared-state) | `/shared-state` | ✅ Working | — |
 | [Interactivity · Shared State › Render agent state in your app](https://docs.copilotkit.ai/claude-sdk-typescript/shared-state/rendering-in-app) | `/shared-state/rendering-in-app` | ✅ Working | — |
@@ -774,48 +525,14 @@ Generated from `nav-config.ts` — the same data `/status` renders live. **79 ro
 | [Interactivity · Human-in-the-loop › Pausing the Agent for Input](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/useInterrupt) | `/human-in-the-loop/useInterrupt` | ❌ Broken | No picker ever appears against Claude (waited 90s; Claude replies that 'the scheduling tool (schedule_meeting) isn't available'): @ag-ui/claude-agent-sdk 0.0.6 never emits an on_interrupt CUSTOM event or a RUN_FINISHED interrupt outcome, the doc sample registers no tool, and the backend snippet is missing ('backend-tool-call' region). The page's prose says useHumanInTheLoop is used instead, contradicting its own code. The same component works against the harness probe (/human-in-the-loop/useInterrupt/probe). |
 | [Interactivity · Human-in-the-loop › Headless Interrupts](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/headless) | `/human-in-the-loop/headless` | ⚠️ Partial | The page publishes no code for this framework (region 'headless-promise-primitives' missing); the working demo is reconstructed from its prose. The showcase file behind the Code tab waits for an on_interrupt event the Claude adapter never emits. |
 | [Interactivity · Human-in-the-loop › Governed Action Approval UI](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/governed-actions) | `/human-in-the-loop/governed-actions` | ⚠️ Partial | The useHumanInTheLoop pattern works on Claude. The inline useInterrupt pattern cannot fire (adapter never interrupts) and its sample fails tsc (render returns null; 1.89 types it as ReactElement) — it only works against the harness probe. |
-| [Interactivity · Human-in-the-loop › WebMCP](https://docs.copilotkit.ai/claude-sdk-typescript/webmcp) | `/webmcp` | ⚠️ Partial | Registration, schema, annotations and execute() verified against a harness test double of document.modelContext; native WebMCP (Chrome 149+ origin trial/flag) was not available, so no real browser agent was exercised. |
 | [Agent Capabilities › Sub-agents](https://docs.copilotkit.ai/claude-sdk-typescript/multi-agent/subagents) | `/multi-agent/subagents` | ✅ Working | — |
-| [Intelligence · Get started › Overview](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/overview) | `/intelligence/overview` | 📖 Reference 💎 | Landing page with feature cards only; nothing to run. Each feature is exercised on its own route. |
-| [Intelligence · Get started › Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/quickstart) | `/intelligence/quickstart` | ✅ Working 💎 | — |
-| [Intelligence · Get started › Architecture](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/intelligence-platform) | `/intelligence/intelligence-platform` | 📖 Reference 💎 | Architecture explainer; no code samples. The runtime it describes is the one the Quickstart demo runs. |
-| [Intelligence · Get started › Plans](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/plans) | `/intelligence/plans` | 📖 Reference 💎 | Pricing page; nothing to run. Requires a CopilotKit account to change plans. |
-| [Intelligence · AG-UI Streams › Overview](https://docs.copilotkit.ai/claude-sdk-typescript/AG-UI-Streams) | `/AG-UI-Streams` | ✅ Working 💎 | Verified: run → browser reload → same ?thread= id → both messages replayed from Intelligence. Late in testing, new runs on /api/copilotkit-threads intermittently failed with 502 {"error":"Failed to start runner","message":"Timed out joining channel"} / "Runner connection dropped" (Intelligence realtime under load from parallel workers); retry when idle. |
-| [Intelligence · AG-UI Streams › Bring your own thread system](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/bring-your-own-thread-system) | `/intelligence/bring-your-own-thread-system` | ⚠️ Partial 💎 | Verified: native id reused as threadId; no Intelligence record on open (checked 8s); after the first run + reload the record exists (named from the message) and the history replays for the same id. Not verified: the record appearing live in the useThreads list without a reload (did not arrive within 180s in our run while the server was heavily loaded). |
-| [Intelligence · AG-UI Streams › Server-side runs](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/server-side-runs) | `/intelligence/server-side-runs` | ✅ Working 💎 | — |
-| [Intelligence · AG-UI Streams › Add to Existing Threads](https://docs.copilotkit.ai/claude-sdk-typescript/threads-import) | `/threads-import` | 📖 Reference 💎 | No Claude Agent SDK import source or importer exists on the page; live recording without import is covered by /intelligence/bring-your-own-thread-system. |
-| [Intelligence · AG-UI Streams › Thread & History Lifecycle](https://docs.copilotkit.ai/claude-sdk-typescript/threads-lifecycle) | `/threads-lifecycle` | ⚠️ Partial 💎 | Mint, run, explicit replay (setActiveThreadId explicit:true → history + agent.messages=2), startNewThread and up-front minting all work. Two doc claims fail: setActiveThreadId(id, { explicit: false }) leaves the already-shown history on screen (no welcome screen); the submit-time sample's agent.threadId = id is reverted to the chat configuration's id while `<CopilotChat>` is mounted, so the run is recorded under the configuration thread, not the minted one. |
-| [Intelligence · AG-UI Streams › Streams & Framework Threads](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/threads-explained) | `/intelligence/threads-explained` | ✅ Working 💎 | — |
-| [Intelligence · Automatic Learning › Overview](https://docs.copilotkit.ai/claude-sdk-typescript/learning) | `/learning` | ⚠️ Partial 💎 | Thread assignment works: cloud threads from intelligence-agent carry learningContainerId "harness-learning". The experimental management API lists the Space (0 runs, 0 candidates). Not exercised: the analysis itself (needs ~15 eligible threads or a manual run) and Skill review. The Space was created via an undocumented POST /api/v1/learning/containers, because the doc's CLI/dashboard paths need interactive login. |
-| [Intelligence · Automatic Learning › Skill delivery](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/learned-skills) | `/intelligence/learned-skills` | ⚠️ Partial 💎 | The BuiltInAgent with learnedSkills runs and replies. The Space's snapshot is empty (manifest revision "0", skills: []), so copilotkit_load_skill / copilotkit_read_skill_file are never offered and delivery of a real Skill is unproven. The first run under dev-server load failed with "The learned-skills request timed out." (5 s default requestTimeoutMs). No Claude Agent SDK adapter exists, so this runs on BuiltInAgent (AI SDK), not the Claude server. |
-| [Intelligence · Automatic Learning › User Memories](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/memories) | `/intelligence/memories` | ⚠️ Partial 💎 | Browser half works: useMemories() snapshot, realtime delta in about 2.5 s after a save, removeMemory (Forget). Agent half does not: with memory.access granting read-write, the run's Intelligence MCP lists only copilotkit_knowledge_base_shell, so save_memory/recall_memory/forget_memory never reach the agent and "Remember that..." saves nothing. /info reports runtimeEntitlements.features.memory: false for this Developer project. |
-| [Intelligence · Trajectories › Overview](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories) | `/intelligence/trajectories` | 📖 Reference 💎 | Overview only. Trajectories are early access (enabled per project by CopilotKit engineers). |
-| [Intelligence · Trajectories › Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories-quickstart) | `/intelligence/trajectories-quickstart` | ⚠️ Partial 💎 | Only step 4 (the learning prop) can run, and it gets no Trajectory. Doc steps 1-3 (copilotkit local setup) need macOS + Docker Desktop, so the demo uses cloud Intelligence. Capture then fails: console "Trajectory capture did not start (TRAJECTORIES_ENTITLEMENT_UNAVAILABLE)", and trajectoryId stays null. Trajectories are early access per project. Chat still works. |
-| [Intelligence · Trajectories › Capture interactions](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/capture-interactions) | `/intelligence/capture-interactions` | ⚠️ Partial 💎 | Provider learning prop, onError and the doc's ApproveButton (approveDeal then emitTrajectoryEvent) all run, and onError receives TRAJECTORIES_ENTITLEMENT_UNAVAILABLE. No Trajectory starts (trajectoryId null), so no events are saved and no rating thumbs appear on replies. Trajectories are early access, enabled per project by CopilotKit. |
-| [Intelligence · Trajectories › Captured data](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/captured-data) | `/intelligence/captured-data` | 📖 Reference | Reference tables. The exclusion controls (data-copilotkit-ignore, beforeSend, capture flags) are exercised on /intelligence/standalone-collector. |
-| [Intelligence · Trajectories › API reference](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories-reference) | `/intelligence/trajectories-reference` | 📖 Reference | API reference. Its options and methods are exercised on /intelligence/capture-interactions. |
-| [Intelligence · Trajectories › Standalone collector](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/standalone-collector) | `/intelligence/standalone-collector` | ✅ Working | — |
-| [Intelligence · Analytics & Channels › Product Analytics](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/analytics) | `/intelligence/analytics` | 📖 Reference 💎 | Dashboard view in the Intelligence web app; the doc says charts are not exported and gives no API. Not testable from this app. |
-| [Intelligence · Analytics & Channels › Channels](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/channels) | `/intelligence/channels` | 📖 Reference 💎 | Requires a Slack or Teams workspace plus managed channels (this project's entitlement: managed_channels.max_channels = 0). Not testable locally. |
-| [Intelligence · Hosting › Cloud-hosted](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/managed-intelligence-platform) | `/intelligence/managed-intelligence-platform` | 📖 Reference 💎 | Web-app walkthrough. The key it produces is what the Quickstart demo uses. |
-| [Intelligence · Hosting › Self-hosted](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting) | `/intelligence/self-hosting` | 📖 Reference 💎 | Requires a Team Self-hosted / Enterprise license and a Kubernetes cluster. Not testable locally. |
-| [Intelligence · Hosting › AWS ECS/Fargate](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting-ecs) | `/intelligence/self-hosting-ecs` | 📖 Reference 💎 | Requires a self-hosted license and an AWS account. Not testable locally. |
-| [Intelligence · Hosting › Local evaluation](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting-local) | `/intelligence/self-hosting-local` | 📖 Reference 💎 | Not runnable here: the doc says the CLI supports macOS + Docker Desktop and does not run on Windows. This machine is Windows 11 (Docker 29.8 is installed, but that does not help). |
 | [Backend · Runtime › Copilot Runtime](https://docs.copilotkit.ai/claude-sdk-typescript/backend/copilot-runtime) | `/backend/copilot-runtime` | ✅ Working | — |
 | [Backend · Runtime › Runtime HTTP endpoints](https://docs.copilotkit.ai/claude-sdk-typescript/backend/runtime-endpoints) | `/backend/runtime-endpoints` | ⚠️ Partial | Every route answers as documented, but a provider with useSingleEndpoint omitted never connects to the doc's single-route mount (POST-only exact path): it stays 'connecting' instead of auto-detecting. {false} against single-route also hangs in 'connecting'. |
 | [Backend · Runtime › Use any model router](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-agent) | `/backend/custom-agent` | ⚠️ Partial | AI SDK Quick Start / async factory / tools / reasoning / forwardedProps and both custom-generator samples work. Every TanStack AI sample fails: RUN_ERROR 'chat() needs a threadId. Pass a non-empty string…' (@tanstack/ai 1.7). AI SDK 'System Prompt, Context, and State' fails: 'AI_InvalidPromptError: System messages are not allowed in the prompt or messages fields'. |
-| [Backend · Runtime › Write your own AG-UI agent](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-ag-ui-agent) | `/backend/custom-ag-ui-agent` | ✅ Working | — |
 | [Backend · Runtime › AgentRunner and persistence](https://docs.copilotkit.ai/claude-sdk-typescript/backend/agent-runner) | `/backend/agent-runner` | ✅ Working | — |
-| [Backend · Runtime › Message history](https://docs.copilotkit.ai/claude-sdk-typescript/backend/message-history) | `/backend/message-history` | ✅ Working | — |
-| [Backend · Runtime › Self-managed agents](https://docs.copilotkit.ai/claude-sdk-typescript/backend/self-managed-agents) | `/backend/self-managed-agents` | ⚠️ Partial | selfManagedAgents, agents__unsafe_dev_only and the key collision work (self-managed wins). The doc's dev sample verbatim (HttpAgent → http://localhost:8000) is blocked by CORS: the Quickstart agent server sends no Access-Control-Allow-Origin, so the browser run fails with 'Failed to fetch'. |
 | [Backend · Runtime › Connect AG-UI agents](https://docs.copilotkit.ai/claude-sdk-typescript/backend/ag-ui) | `/backend/ag-ui` | ✅ Working | — |
-| [Backend · Runtime › Deploy to any runtime](https://docs.copilotkit.ai/claude-sdk-typescript/runtime-server-adapter) | `/runtime-server-adapter` | ⚠️ Partial | All 12 Bun / Node HTTP / Express / Hono servers, the Cloudflare Worker module and the Next.js multi-route route start and answer chat (BuiltInAgent openai/gpt-6-luna), single-route servers auto-detected. The Next.js single-route sample does not connect with the doc's frontend: the transport probe's GET …/info gets Next's 405 (POST-only route) and the chat never becomes usable. Deno, Elysia, React Router and TanStack Start samples are not runnable here (packages / runtime not installed). |
 | [Backend · Runtime › Authentication](https://docs.copilotkit.ai/claude-sdk-typescript/auth) | `/auth` | ✅ Working | — |
-| [Backend · Deployment › AWS AgentCore](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/agentcore) | `/deploy/agentcore` | ⚠️ Partial | Not testable locally: a real AgentCore deployment (CLI templates, CDK, Cognito). The doc's 'I already have an agent' path works end to end against a local /invocations stand-in: CopilotSidebar replies, AgentCoreRunner returns an empty snapshot for a never-run thread, and an unset token reproduces the doc's 401 'Missing Authentication Token'. AgentCoreRunner does not type-check (TS2344 on of`<BaseEvent>`). |
-| [Backend · Deployment › AWS Lambda](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/aws-lambda) | `/deploy/aws-lambda` | ⚠️ Partial | Not testable locally: AWS Function URL / API Gateway / CDK / SAM. The doc's handlers run under a local emulator: Function URL handler chat works and streams progressively (21 chunks over ~2 s), REST payload-1.0 handler chat works, serverless-http buffered handler returns one buffered body. Needs @types/aws-lambda (never mentioned) — shimmed. |
 | [Backend · Deployment › LangSmith Platform](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/langsmith) | `/deploy/langsmith` | 📖 Reference | Doc body is only `<Content partial="integrations/langsmith/index.mdx" />` under a LangGraph/ADK title; no Claude Agent SDK content or code. |
-| [Backend · Debugging › Inspector](https://docs.copilotkit.ai/claude-sdk-typescript/inspector) | `/inspector` | ✅ Working | — |
-| [Backend · Debugging › VS Code Extension](https://docs.copilotkit.ai/claude-sdk-typescript/vs-code-extension) | `/vs-code-extension` | ⚠️ Partial | The extension itself runs only inside VS Code (not testable here). Its AG-UI Inspector data source works: GET /api/copilotkit/cpk-debug-events streams every runtime event (RUN_STARTED … RUN_FINISHED seen live). |
 | [Other · Contributing › Code Contributions](https://docs.copilotkit.ai/claude-sdk-typescript/contributing/code-contributions) | `/contributing/code-contributions` | 📖 Reference | — |
 | [Other · Contributing › Documentation Contributions](https://docs.copilotkit.ai/claude-sdk-typescript/contributing/docs-contributions) | `/contributing/docs-contributions` | 📖 Reference | — |
 | [Harness › Doc drift](https://docs.copilotkit.ai/claude-sdk-typescript/quickstart) | `/doc-sync` | 📖 Reference | — |
@@ -839,7 +556,6 @@ Everything here was observed against the packages listed in the header, on 2026-
 
 ### 9.2 Getting Started & Chat
 
-- **Build with agents** — `npx skills add CopilotKit/CopilotKit/skills -y` installs 9 skills (the page describes 2 "and a few more") and took ~275 s on Windows; a shorter timeout leaves a silent partial install.
 - **Chat controls** — `OpenChatButton`'s "no provider" guard can never fire, because `<CopilotKit>` already wraps children in a `CopilotChatConfigurationProvider`. `<CopilotPopup defaultOpen={false}>` inside `isModalDefaultOpen={false}` still mounts **open**. `defaultOpen` defaults to `true` on sidebar and popup (unstated). The feedback sample's `analytics` is undefined.
 - **Prebuilt chat / sidebar / popup** — the suggestion hooks and `MainContent` they render are not printed; taken from the CopilotKit showcase.
 - **CSS** — the token block reads `--halcyon-*` variables the page never defines; `--radius: 0` does not square the composer pill.
@@ -854,9 +570,6 @@ Everything here was observed against the packages listed in the header, on 2026-
 - **Threads Drawer** — the page says a deployment without a license token shows a locked view; with only the cloud project key it is fully usable (`licenseStatus: "unknown"`, entitlements unavailable). Matches the page's own cloud-hosted paragraph.
 - **Headless threads / Drawer** — after a reload, selecting a just-created thread intermittently draws an empty chat although the socket delivered the replay; a follow-up then runs without history. With the doc's thread-scoped `useAgent({ agentId: \`chat-${id}\` … })` mounted, `CopilotChat` drew nothing (the demo keeps it behind an off-by-default checkbox). `deleteThread` is destructured but never wired.
 - **Messages sent before the thread connects are silently dropped** (all Intelligence-mode chats). The composer is enabled as soon as it renders, but the provider still has to POST `/agent/<id>/connect` and replay the thread over the realtime socket. A message submitted in that window produces no user bubble, no run request and no error. Reproduced headless on `/AG-UI-Streams/demo-chat` by typing immediately after load; waiting ~3 s works every time. The recorder's Threads handlers wait for the connect for this reason.
-- **Threads lifecycle** — `setActiveThreadId(id, { explicit: false })` does not bring back the welcome screen; in the submit-time sample, `agent.threadId = id` is reverted to the configuration's id while a `CopilotChat` is mounted.
-- **Bring your own thread system** — the example is LangGraph-only on this framework's tree; the Intelligence record never appeared live in the list without a reload.
-- **Threads import** — no Claude Agent SDK import source exists.
 - **Frontend tools / Tool-based** — step 1's `buildTools()` belongs to an unpublished direct Messages-API server; the adapter path needs no conversion.
 - Under load the Intelligence realtime gateway intermittently returned `502 Timed out joining channel` / `Runner connection dropped`.
 
@@ -867,7 +580,6 @@ Everything here was observed against the packages listed in the header, on 2026-
 - **Components (declarative)** — the React runtime sample (TanStack `chat({...})`) is TS2345 and fails every run with `chat() needs a threadId` (`@tanstack/ai` 1.7). The seven sub-pages it links still resolve but are no longer in the sidebar.
 - **A2UI** — the only agent-side code is Python (`from copilotkit import a2ui`); the TypeScript opt-out `getA2UITools()` exists only in `@ag-ui/langgraph`; `myCatalog` is defined on an off-sidebar page.
 - **JSON Render / Hashbrown** — a dedicated single-route runtime 404s on `<runtimeUrl>/info`, so the chat never connects; they run in multi-route mode. Only part of each demo is printed; the hashbrown renderer's comment names a Python agent.
-- **MCP Apps** — the fallback `https://mcp.excalidraw.com` answers `308 → /mcp`; `MCPAppsMiddleware` fetches with `redirect: "error"`, logs `MCP tool discovery failed … unexpected redirect`, and silently drops the server. `/mcp` works (`HARNESS_MCP_USE_DOC_DEFAULT=1` reproduces the failure).
 - **Open generative UI** — the advanced `page.tsx` block is malformed (JSX never closed, `sandbox-functions.ts` fused into it); `VISUALIZATION_DESIGN_SKILL`, `Chat`, `./suggestions` and `agents` are unpublished.
 
 ### 9.5 Interactivity
@@ -878,31 +590,15 @@ Everything here was observed against the packages listed in the header, on 2026-
 - **useInterrupt — broken.** The Claude adapter never emits an interrupt, the sample registers no tool, and the `backend-tool-call` snippet region is missing upstream. The component itself works against an LLM-free probe agent that does emit one (`/human-in-the-loop/useInterrupt/probe`). The prose says `useHumanInTheLoop`; the code uses `useInterrupt`.
 - **Headless HITL** — the `headless-promise-primitives` region is missing upstream; rebuilt from the prose.
 - **Governed actions** — the inline `useInterrupt` pattern cannot fire on Claude; its `render` returning `null` is a TS error on 1.89. The tool-call card disappears after a decision, against the page's "auditable" guidance.
-- **WebMCP** — `searchOrders` is undefined; tested against a labelled test double of `document.modelContext` (no native WebMCP available).
 - **Sub-agents** — the run loop is described, not printed; the showcase's `Delegation.status` type allows only `"completed"`.
-
-### 9.6 Intelligence
-
-- **Plan vs entitlement** — `/info` reports `features.memory: false` on this Developer project, though the plans page lists User Memory for Developer. The agent then only gets `copilotkit_knowledge_base_shell`, never save/recall/forget, so "remember that…" saves nothing; the browser memory routes still answer 200/201.
-- **Memories** — the doc's policy makes the browser read-only while its own `MemoryList` shows Forget (which would 403); `isFreePlan` and `authenticateApplicationUser` are undefined.
-- Every Intelligence run also gets an undocumented `copilotkit_knowledge_base_shell` tool.
-- **Learning** — no way to create a Learning Space from code is documented (only dashboard / interactive CLI).
-- **Learned skills** — no Claude Agent SDK adapter, so the page uses BuiltInAgent; the 5 s `requestTimeoutMs` default times out under load.
-- **Trajectories** — `TRAJECTORIES_ENTITLEMENT_UNAVAILABLE` on this project; the quickstart pins `@copilotkit/*@1.79.1`; the CLI local stack is macOS-only.
-- **Standalone collector** — `capture.ts` calls `start()` at module load, which also runs during Next's server render; no receiving endpoint is printed.
 
 ### 9.7 Backend & Deployment
 
 - **Custom agent** — every TanStack sample fails with `chat() needs a threadId`; `messages.unshift({ role: "system" })` is rejected by `ai` 7 (`AI_InvalidPromptError`); `openai(model, { apiKey })` is TS2554 and the key is ignored; `convertToolsToVercelAITools` hits a ToolSet clash; TanStack `modelOptions.thinking` is unknown.
-- **Runtime endpoints / Server adapter** — the auto transport cannot reach a Next.js single-route (POST-only) route: its `GET /info` probe gets Next's own 405/404, so the provider stays "connecting". The doc's single-route filename is `[[...slug]]` while its comment says no catch-all is needed.
-- **Self-managed agents** — the dev URL `http://localhost:8000` fails the CORS preflight against the Quickstart server, which sends no CORS headers.
+- **Runtime endpoints** — the auto transport cannot reach a Next.js single-route (POST-only) route: its `GET /info` probe gets Next's own 405/404, so the provider stays "connecting". The doc's single-route filename is `[[...slug]]` while its comment says no catch-all is needed.
 - **Agent runner** — the SQLite 422 body says "Missing CopilotKitIntelligence configuration"; `./data` must already exist; without `identifyUser` the owner is `""`.
-- **Message history** — the check script is TS2339 on `toolCallId`.
 - **Auth** — `onRequest` verifies the token but never rejects an invalid one; `verifyJwt`, `verifyRequest`, `userOwnsThread` are undefined; tool gating is shown in Python only.
-- **AgentCore** — `AgentCoreRunner` has `of<BaseEvent>(…)` TS2344 errors; imports an unused `InMemoryAgentRunner`. Tested against a local `/invocations` stand-in (no AWS).
-- **AWS Lambda** — `@types/aws-lambda` needed but not mentioned; the REST section is incomplete. Tested under a local emulator.
 - **LangSmith** — the page body is a LangGraph/ADK partial with nothing for this framework.
-- **VS Code extension** — its data source `/cpk-debug-events` is missing from the endpoints table and is unauthenticated, exposing all agents' inputs.
 
 ---
 
@@ -920,8 +616,6 @@ The Troubleshooting doc group is out of scope as pages, but its content — plus
 | Dev server dies with `turbo-tasks … panicked … Restore of All … failed` | Corrupt Turbopack persistent cache (seen under heavy parallel load) | Stop the server, move `frontend/.next` away, restart. |
 | Reasoning card is empty | Thinking display defaults to omitted | The adapter needs `thinking: { type: "adaptive", display: "summarized" }` (§9.2). |
 | Threads routes show no persistence, `/info` mode is not "intelligence" | No Intelligence key | Set `CPK_INTELLIGENCE_API_KEY` in `frontend/.env.local`. |
-| `TRAJECTORIES_ENTITLEMENT_UNAVAILABLE`, memories never saved by the agent | Project entitlements | Not fixable locally — needs CopilotKit to enable the feature on the project (§9.6). |
-| MCP Apps agent never gets Excalidraw | Doc's fallback URL redirects | Use `MCP_SERVER_URL=https://mcp.excalidraw.com/mcp` (the default here). |
 | Blank page, dev server pegged | Two Inspectors on one page | A nested `<CopilotKit>` route must set `nestedProvider: true` in its `lib/nav/*.ts` entry so the root Inspector stands down (`lib/inspector.ts`). |
 | `better-sqlite3` "could not locate the bindings file" | npm 11 skipped its install script | `npm approve-scripts better-sqlite3 && npm rebuild better-sqlite3` in `frontend/`. |
 | "OPENAI_API_KEY not configured" on the mic | Expected without the key | Set it, or use `/voice`'s sample-audio button. |
@@ -966,9 +660,9 @@ claude-sdk-typescript/
 │   │   │                                  buildBackendToolServer, verbatim
 │   │   ├── doc-gaps.ts              what the docs use but never define (§9.1)
 │   │   └── agents/
-│   │       ├── index.ts · types.ts  ALL_AGENTS from the 8 group files
+│   │       ├── index.ts · types.ts  ALL_AGENTS from the 7 group files
 │   │       ├── getting-started.ts · chat-custom.ts · threads-streams.ts · genui-controlled-open.ts
-│   │       ├── genui-declarative.ts · interactivity.ts · intelligence.ts · backend-runtime.ts
+│   │       ├── genui-declarative.ts · interactivity.ts · backend-runtime.ts
 │   │       └── <group>/             prompts, backend tools, probes per group
 │   └── _retired/                    pages that left the docs (excluded from tsc)
 │
@@ -1009,7 +703,6 @@ Every doc page this repo tests, grouped as the doc sidebar groups them.
 
 **Getting Started**
 - [Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/quickstart)
-- [Build with agents](https://docs.copilotkit.ai/claude-sdk-typescript/build-with-agents)
 
 **Chat · Prebuilt Components**
 - [CopilotChat](https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/chat)
@@ -1044,11 +737,12 @@ Every doc page this repo tests, grouped as the doc sidebar groups them.
 **Generative UI · Declarative**
 - [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components)
 - [A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui)
+- [Dynamic Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema)
+- [Fixed Schema A2UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/a2ui/fixed-schema)
 - [JSON Render](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/json-render)
 - [Hashbrown](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/hashbrown)
 
 **Generative UI · Open-ended**
-- [MCP Apps](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/mcp-apps)
 - [Open Generative UI](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/open-generative-ui)
 
 **Interactivity · Shared State**
@@ -1062,68 +756,27 @@ Every doc page this repo tests, grouped as the doc sidebar groups them.
 - [Pausing the Agent for Input](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/useInterrupt)
 - [Headless Interrupts](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/headless)
 - [Governed Action Approval UI](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/governed-actions)
-- [WebMCP](https://docs.copilotkit.ai/claude-sdk-typescript/webmcp)
 
 **Agent Capabilities**
 - [Sub-agents](https://docs.copilotkit.ai/claude-sdk-typescript/multi-agent/subagents)
 
-**Intelligence · Get started**
-- [Overview](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/overview)
-- [Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/quickstart)
-- [Architecture](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/intelligence-platform)
-- [Plans](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/plans)
 
-**Intelligence · AG-UI Streams**
-- [Overview](https://docs.copilotkit.ai/claude-sdk-typescript/AG-UI-Streams)
-- [Bring your own thread system](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/bring-your-own-thread-system)
-- [Server-side runs](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/server-side-runs)
-- [Add to Existing Threads](https://docs.copilotkit.ai/claude-sdk-typescript/threads-import)
-- [Thread & History Lifecycle](https://docs.copilotkit.ai/claude-sdk-typescript/threads-lifecycle)
-- [Streams & Framework Threads](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/threads-explained)
 
-**Intelligence · Automatic Learning**
-- [Overview](https://docs.copilotkit.ai/claude-sdk-typescript/learning)
-- [Skill delivery](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/learned-skills)
-- [User Memories](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/memories)
 
-**Intelligence · Trajectories**
-- [Overview](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories)
-- [Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories-quickstart)
-- [Capture interactions](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/capture-interactions)
-- [Captured data](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/captured-data)
-- [API reference](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/trajectories-reference)
-- [Standalone collector](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/standalone-collector)
 
-**Intelligence · Analytics & Channels**
-- [Product Analytics](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/analytics)
-- [Channels](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/channels)
 
-**Intelligence · Hosting**
-- [Cloud-hosted](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/managed-intelligence-platform)
-- [Self-hosted](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting)
-- [AWS ECS/Fargate](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting-ecs)
-- [Local evaluation](https://docs.copilotkit.ai/claude-sdk-typescript/intelligence/self-hosting-local)
 
 **Backend · Runtime**
 - [Copilot Runtime](https://docs.copilotkit.ai/claude-sdk-typescript/backend/copilot-runtime)
 - [Runtime HTTP endpoints](https://docs.copilotkit.ai/claude-sdk-typescript/backend/runtime-endpoints)
 - [Use any model router](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-agent)
-- [Write your own AG-UI agent](https://docs.copilotkit.ai/claude-sdk-typescript/backend/custom-ag-ui-agent)
 - [AgentRunner and persistence](https://docs.copilotkit.ai/claude-sdk-typescript/backend/agent-runner)
-- [Message history](https://docs.copilotkit.ai/claude-sdk-typescript/backend/message-history)
-- [Self-managed agents](https://docs.copilotkit.ai/claude-sdk-typescript/backend/self-managed-agents)
 - [Connect AG-UI agents](https://docs.copilotkit.ai/claude-sdk-typescript/backend/ag-ui)
-- [Deploy to any runtime](https://docs.copilotkit.ai/claude-sdk-typescript/runtime-server-adapter)
 - [Authentication](https://docs.copilotkit.ai/claude-sdk-typescript/auth)
 
 **Backend · Deployment**
-- [AWS AgentCore](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/agentcore)
-- [AWS Lambda](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/aws-lambda)
 - [LangSmith Platform](https://docs.copilotkit.ai/claude-sdk-typescript/deploy/langsmith)
 
-**Backend · Debugging**
-- [Inspector](https://docs.copilotkit.ai/claude-sdk-typescript/inspector)
-- [VS Code Extension](https://docs.copilotkit.ai/claude-sdk-typescript/vs-code-extension)
 
 **Other · Contributing**
 - [Code Contributions](https://docs.copilotkit.ai/claude-sdk-typescript/contributing/code-contributions)

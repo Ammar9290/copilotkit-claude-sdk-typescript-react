@@ -27,7 +27,7 @@ export type ExecuteTool = (
   args: Record<string, unknown>,
   state: Record<string, unknown>,
   emit: Emit,
-) => Promise<{ resultText: string; state?: Record<string, unknown> }>;
+) => Promise<{ resultText: string; state?: Record<string, unknown> | null }>; // CHANGED 2026-12-23: `| null`, the Fixed Schema page's handler returns `state: null`
 
 /** Never defined in the docs. Converts an Anthropic `input_schema` (JSON Schema)
  * into the zod raw shape the Claude Agent SDK's `tool()` expects. */

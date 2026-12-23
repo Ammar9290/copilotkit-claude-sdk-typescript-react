@@ -9,7 +9,6 @@ import { AGENTS as threadsStreams } from "./threads-streams";
 import { AGENTS as genuiControlledOpen } from "./genui-controlled-open";
 import { AGENTS as genuiDeclarative } from "./genui-declarative";
 import { AGENTS as interactivity } from "./interactivity";
-import { AGENTS as intelligence } from "./intelligence";
 import { AGENTS as backendRuntime } from "./backend-runtime";
 import type { AgentDef } from "./types";
 
@@ -20,6 +19,5 @@ export const ALL_AGENTS: AgentDef[] = [
   ...genuiControlledOpen,
   ...genuiDeclarative,
   ...interactivity,
-  ...intelligence,
   ...backendRuntime,
 ];

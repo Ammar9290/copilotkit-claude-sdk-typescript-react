@@ -1,6 +1,5 @@
 /**
- * Agents for the "backend-runtime" doc group (Backend · Runtime, Deployment,
- * Debugging). Owned by that group alone - other groups add their own file;
+ * Agents for the "backend-runtime" doc group (Backend · Runtime). Owned by that group alone - other groups add their own file;
  * nobody edits another group's file.
  *
  * Most pages in this group are about the Copilot Runtime, not the agent, so
@@ -9,7 +8,6 @@
  * each doc page describes can be asserted instead of inferred.
  */
 import { ClaudeAgentAdapter } from "@ag-ui/claude-agent-sdk";
-import type { RunAgentInput } from "@ag-ui/core";
 
 import { sseHandler, streamAdapter } from "./backend-runtime/sse";
 import type { AgentDef } from "./types";
@@ -90,18 +88,6 @@ const headerEcho: AgentDef = {
   }),
 };
 
-// ── /backend/message-history ───────────────────────────────────────────────
-// Reports how many messages each run actually carried, so `messageFilter`
-// and `TrimHistoryMiddleware` can be checked against the real request body.
-const historyProbe: AgentDef = {
-  id: "message-history-probe",
-  doc: "backend/message-history",
-  handler: sseHandler((input: RunAgentInput) => {
-    const roles = input.messages.map((m) => m.role).join(", ");
-    return `RECEIVED ${input.messages.length} message(s): [${roles}]`;
-  }),
-};
-
 // ── /auth ──────────────────────────────────────────────────────────────────
 // The runtime authenticates the Bearer token in `onRequest`; this agent proves
 // the token was forwarded to it. It emits the claims it read as a
@@ -131,53 +117,8 @@ const authAgent: AgentDef = {
   },
 };
 
-// ── /deploy/agentcore ───────────────────────────────────────────────────────
-// A LOCAL STAND-IN for an AgentCore Runtime `/invocations` URL (we cannot
-// deploy to AWS from here). It enforces a Bearer token the way AgentCore does
-// and, when missing or wrong, answers with the exact 401 body the doc's
-// Troubleshooting section quotes. Otherwise it runs a Claude agent.
-export const AGENTCORE_LOCAL_TOKEN = process.env.AGENTCORE_ACCESS_TOKEN ?? "local-agentcore-token";
-const agentcoreAgent = claude(
-  "agentcore-invocations",
-  "You are an agent deployed on (a local stand-in for) AWS Bedrock AgentCore. Be brief.",
-);
-const agentcoreInvocations: AgentDef = {
-  id: "agentcore-invocations",
-  doc: "deploy/agentcore",
-  handler: (req, res) => {
-    if (req.headers.authorization !== `Bearer ${AGENTCORE_LOCAL_TOKEN}`) {
-      res.status(401).json({
-        jsonrpc: "2.0",
-        error: { code: -32001, message: "Missing Authentication Token" },
-        id: "null",
-      });
-      return;
-    }
-    streamAdapter(agentcoreAgent, req, res);
-  },
-};
-
-// ── /backend/self-managed-agents ───────────────────────────────────────────
-const selfManagedSupport: AgentDef = {
-  id: "self-managed-support",
-  doc: "backend/self-managed-agents",
-  systemPrompt:
-    "You are the support-agent, reached by the browser through `selfManagedAgents` " +
-    "(no Copilot Runtime in between). Start every reply with '[support-agent]'.",
-};
-const selfManagedDev: AgentDef = {
-  id: "self-managed-dev",
-  doc: "backend/self-managed-agents#development-local-agents",
-  systemPrompt:
-    "You are my-agent, reached through `agents__unsafe_dev_only`. Start every reply with '[my-agent]'.",
-};
-
 export const AGENTS: AgentDef[] = [
   researchAgent,
   headerEcho,
-  historyProbe,
   authAgent,
-  agentcoreInvocations,
-  selfManagedSupport,
-  selfManagedDev,
 ];

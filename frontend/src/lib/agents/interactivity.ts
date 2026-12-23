@@ -17,6 +17,5 @@ export const AGENT_IDS: string[] = [
   "interrupt-headless",
   "governed-actions",
   "governed-actions-probe",
-  "webmcp",
   "subagents",
 ];

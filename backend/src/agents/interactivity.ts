@@ -367,12 +367,6 @@ export const AGENTS: AgentDef[] = [
     }),
   },
   {
-    id: "webmcp",
-    doc: "webmcp",
-    systemPrompt:
-      `${BASE} Use the searchOrders tool to answer questions about the user's orders.`,
-  },
-  {
     id: "subagents",
     doc: "multi-agent/subagents",
     systemPrompt: SUPERVISOR_SYSTEM_PROMPT,

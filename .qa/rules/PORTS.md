@@ -195,3 +195,5 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8600 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Deep Agents graph via LangGraphAgent) and /api/copilotkit-builtin (Advanced Configuration page) |
 |  | 8602 | LangGraph dev server (backend/agent.ts, createDeepAgent graph sample_agent) |
 |  | 8603 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
+| copilotkit-google-adk-js-react (`google-adk-js/react`) | 3400 | frontend (Next.js dev; the ADK JS agent runs inside the Copilot Runtime at /api/copilotkit*) |
+|  | 8620 | MCP stand-in server for pages whose doc names a placeholder MCP host (started only if a page needs it) |

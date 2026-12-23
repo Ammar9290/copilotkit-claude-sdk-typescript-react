@@ -48,17 +48,6 @@ export const GROUPS: NavGroup[] = [
         nestedProvider: true,
       },
       {
-        path: "/backend/custom-ag-ui-agent",
-        title: "Write your own AG-UI agent",
-        docPath: "/claude-sdk-typescript/backend/custom-ag-ui-agent",
-        summary:
-          "The doc's EchoAgent and SupportAgent (with clone override) on the runtime, the same agent without clone to reproduce the documented failure, and a remote HttpAgent.",
-        status: "working",
-        hasDemo: true,
-        agentId: "default",
-        nestedProvider: true,
-      },
-      {
         path: "/backend/agent-runner",
         title: "AgentRunner and persistence",
         docPath: "/claude-sdk-typescript/backend/agent-runner",
@@ -70,30 +59,6 @@ export const GROUPS: NavGroup[] = [
         nestedProvider: true,
       },
       {
-        path: "/backend/message-history",
-        title: "Message history",
-        docPath: "/claude-sdk-typescript/backend/message-history",
-        summary:
-          "messageFilter on the provider, TrimHistoryMiddleware in the runtime and on a selfManagedAgents agent — each checked by a probe agent that reports how many messages it received.",
-        status: "working",
-        hasDemo: true,
-        agentId: "message-history-probe",
-        nestedProvider: true,
-      },
-      {
-        path: "/backend/self-managed-agents",
-        title: "Self-managed agents",
-        docPath: "/claude-sdk-typescript/backend/self-managed-agents",
-        summary:
-          "selfManagedAgents and agents__unsafe_dev_only providers with no runtime, key-collision precedence, combination with runtimeUrl, and the doc's localhost:8000 URL verbatim.",
-        status: "partial",
-        statusNote:
-          "selfManagedAgents, agents__unsafe_dev_only and the key collision work (self-managed wins). The doc's dev sample verbatim (HttpAgent \u2192 http://localhost:8000) is blocked by CORS: the Quickstart agent server sends no Access-Control-Allow-Origin, so the browser run fails with 'Failed to fetch'.",
-        hasDemo: true,
-        agentId: "support-agent",
-        nestedProvider: true,
-      },
-      {
         path: "/backend/ag-ui",
         title: "Connect AG-UI agents",
         docPath: "/claude-sdk-typescript/backend/ag-ui",
@@ -102,19 +67,6 @@ export const GROUPS: NavGroup[] = [
         status: "working",
         hasDemo: true,
         agentId: "research-agent",
-      },
-      {
-        path: "/runtime-server-adapter",
-        title: "Deploy to any runtime",
-        docPath: "/claude-sdk-typescript/runtime-server-adapter",
-        summary:
-          "The doc's Bun, Node HTTP, Express, Hono and Cloudflare Worker servers started as real processes on :4240–4252, plus the Next.js App Router routes — each driven by a chat.",
-        status: "partial",
-        statusNote:
-          "All 12 Bun / Node HTTP / Express / Hono servers, the Cloudflare Worker module and the Next.js multi-route route start and answer chat (BuiltInAgent openai/gpt-6-luna), single-route servers auto-detected. The Next.js single-route sample does not connect with the doc's frontend: the transport probe's GET \u2026/info gets Next's 405 (POST-only route) and the chat never becomes usable. Deno, Elysia, React Router and TanStack Start samples are not runnable here (packages / runtime not installed).",
-        hasDemo: true,
-        agentId: "default",
-        nestedProvider: true,
       },
       {
         path: "/auth",

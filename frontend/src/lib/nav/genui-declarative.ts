@@ -62,6 +62,32 @@ export const GROUPS: NavGroup[] = [
         nestedProvider: true,
       },
       {
+        path: "/generative-ui/a2ui/dynamic-schema",
+        title: "Dynamic Schema A2UI",
+        docPath: "/claude-sdk-typescript/generative-ui/a2ui/dynamic-schema",
+        summary:
+          "Restored 2026-12-23 (back in the live sidebar): the page's dashboard catalog on the provider (a2ui={{ catalog: myCatalog }}), runtime with no a2ui block, generate_a2ui auto-injected.",
+        status: "not-started",
+        statusNote:
+          "Rebuilt from the live page 2026-12-23; not probed yet (the local Anthropic key was rejected). Result: assignment.json.",
+        hasDemo: true,
+        agentId: "declarative-gen-ui",
+        nestedProvider: true,
+      },
+      {
+        path: "/generative-ui/a2ui/fixed-schema",
+        title: "Fixed Schema A2UI",
+        docPath: "/claude-sdk-typescript/generative-ui/a2ui/fixed-schema",
+        summary:
+          "Restored 2026-12-23 (back in the live sidebar): flight_schema.json on the agent, backend display_flight tool returning a2ui_operations, runtime injectA2UITool: false, 5-component catalog on the provider.",
+        status: "not-started",
+        statusNote:
+          "Rebuilt from the live page 2026-12-23; not probed yet (the local Anthropic key was rejected). Result: assignment.json.",
+        hasDemo: true,
+        agentId: "a2ui-fixed-schema",
+        nestedProvider: true,
+      },
+      {
         path: "/generative-ui/json-render",
         title: "JSON Render",
         docPath: "/claude-sdk-typescript/generative-ui/json-render",

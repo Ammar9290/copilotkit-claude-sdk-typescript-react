@@ -7,14 +7,14 @@
  * Run from frontend/:  ../backend/node_modules/.bin/tsx src/app/backend/agent-runner/check-bounded-runner.ts
  *
  * Uses the doc's constructor options (with maxThreads lowered to 2 so eviction
- * is observable) and the doc's EchoAgent from /backend/custom-ag-ui-agent.
+ * is observable) and the EchoAgent sample of the custom-ag-ui-agent doc page (./echo-agent.ts).
  */
 import { InMemoryAgentRunner } from "@copilotkit/runtime/v2";
 import { lastValueFrom, toArray } from "rxjs";
 import { Observable } from "rxjs";
 import { AbstractAgent, EventType, type BaseEvent, type RunAgentInput } from "@ag-ui/client";
 
-import { EchoAgent } from "../custom-ag-ui-agent/echo-agent";
+import { EchoAgent } from "./echo-agent"; // CHANGED: was ../custom-ag-ui-agent/echo-agent (route removed)
 
 /** A slow agent so a second run can overlap it. */
 class SlowAgent extends AbstractAgent {

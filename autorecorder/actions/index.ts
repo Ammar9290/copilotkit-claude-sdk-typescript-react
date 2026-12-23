@@ -8,6 +8,8 @@ import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
 import {
+  BACKEND_ACTIONS, // ADDED 2026-12-23
+  runA2uiDynamicAction, // ADDED 2026-12-23
   runChatControlsAction, // ADDED
   runHeadlessThreadsAction,
   runHeadlessUiAction, // ADDED
@@ -32,7 +34,6 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'generative-ui-a2ui': runKeyboardSendAction,
   'generative-ui-json-render': runKeyboardSendAction,
   'generative-ui-hashbrown': runKeyboardSendAction,
-  'generative-ui-mcp-apps': runPromptOrError,
   'generative-ui-tool-based': runPromptOrError,
   'generative-ui-open-generative-ui': runOpenGenUiAction,
   'custom-look-and-feel-headless-ui': runHeadlessUiAction, // CHANGED: composer is an <input>
@@ -41,6 +42,12 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'custom-look-and-feel-slots': runKeyboardSendAction,
   'prebuilt-components-copilot-threads-drawer': runThreadsDrawerAction,
   'headless-threads': runHeadlessThreadsAction,
+  // ADDED 2026-12-23: restored A2UI schema pages. The surface must render with no A2UI render error; the page's own
+  // components are checked with expectUi in pages.config.ts.
+  'generative-ui-a2ui-dynamic-schema': runA2uiDynamicAction,
+  'generative-ui-a2ui-fixed-schema': runA2uiDynamicAction,
+  // ADDED 2026-12-23: Backend pages (owner's decision): steps that check what each page documents.
+  ...BACKEND_ACTIONS,
 };
 
 export async function executePageAction(

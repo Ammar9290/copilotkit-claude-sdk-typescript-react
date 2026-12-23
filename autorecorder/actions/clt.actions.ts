@@ -839,3 +839,167 @@ export const runVoiceMicAction: PageActionHandler = async (page, _config, _root,
   if (!reply) ctx.fail(`No reply to the transcribed prompt "${text}".`);
   await glideTo(page, page.locator(assistant).last(), 2500);
 };
+
+// ---------------------------------------------------------------------------------------------
+// ADDED 2026-12-23: Backend pages (Copilot Runtime, Runtime HTTP endpoints, Use any model router, AgentRunner and
+// persistence, Connect AG-UI agents, Authentication), out of the QA-RULES §9 Backend exclusion by the owner's
+// decision. A take is a list of steps, and every step that stands for something the page promises checks that it
+// actually happened (an element, an HTTP status, a fired callback), so a plain chat reply never passes on its own:
+//   tap      click a control (CSS selector): a tab, a sign-in button
+//   select   choose an <option> by value
+//   prompt   type a message and wait for the reply (keyboard take; fails with no reply)
+//   expect   wait for an element (CSS, optional text); missing = the page's promised result did not happen
+//   fetch    press a RawFetch button (`<testId>-button`); its result must carry the documented HTTP status
+//   probe    Runtime HTTP endpoints: press a route button; the result pane must show the documented status
+//   reload   reload the demo (durability checks)
+// ---------------------------------------------------------------------------------------------
+type BackendStep =
+  | { tap: string; label: string; holdMs?: number }
+  | { select: string; value: string; label: string }
+  | { prompt: string }
+  | { expect: string; label: string; fail: string; text?: string; timeoutMs?: number }
+  | { fetch: string; status: number; label: string; text?: string }
+  | { probe: string; status: number; text?: string }
+  | { reload: true; holdMs?: number }
+  | { holdMs: number };
+
+function backendTake(steps: BackendStep[]): PageActionHandler {
+  return async (page, config, root, ctx) => {
+    for (const s of steps) {
+      if ('tap' in s) {
+        const el = page.locator(s.tap).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.label);
+        await glideClick(page, el);
+        await sleep(s.holdMs ?? 2500);
+      } else if ('select' in s) {
+        const el = page.locator(s.select).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.label);
+        await glideTo(page, el, 600);
+        await el.selectOption(s.value);
+        await sleep(2500);
+      } else if ('prompt' in s) {
+        await keyboardSend(page, { ...config, prompt: s.prompt }, root, ctx);
+      } else if ('expect' in s) {
+        const loc = s.text ? page.locator(s.expect, { hasText: s.text }).first() : page.locator(s.expect).first();
+        const ok = await loc.waitFor({ state: 'visible', timeout: s.timeoutMs ?? 30000 }).then(() => true).catch(() => false);
+        void checkpoint(s.label, s.label, () => probeText(loc), { ok: () => ok });
+        if (!ok) ctx.fail(s.fail);
+        else await glideTo(page, loc, 2500);
+      } else if ('fetch' in s) {
+        const btn = page.locator(`[data-testid="${s.fetch}-button"]`).first();
+        await btn.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.label);
+        await glideClick(page, btn);
+        const out = page.locator(`[data-testid="${s.fetch}"]`).first();
+        await out.waitFor({ state: 'visible', timeout: 60000 }).catch(() => {});
+        const status = Number(await out.getAttribute('data-status').catch(() => null));
+        const body = (await out.innerText().catch(() => '')) || '';
+        const ok = status === s.status && (!s.text || body.includes(s.text));
+        void checkpoint(`fetch:${s.fetch}`, `${s.label}: HTTP ${s.status}${s.text ? ` with "${s.text}"` : ''}`,
+          async () => `HTTP ${status || '-'}`, { ok: () => ok });
+        if (!ok) ctx.fail(`${s.label}: got HTTP ${status || 'none'}${s.text && !body.includes(s.text) ? ` without "${s.text}"` : ''}, the page says ${s.status}.`);
+        await glideTo(page, out, 2500);
+      } else if ('probe' in s) {
+        const btn = page.locator(`[data-testid="probe-${s.probe}"]`).first();
+        await btn.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', `route ${s.probe}`);
+        await glideClick(page, btn);
+        const done = page.locator(`[data-testid="probe-result"][data-probe="${s.probe}"][data-done="true"]`).first();
+        await done.waitFor({ state: 'attached', timeout: 120000 }).catch(() => {});
+        const status = Number(await done.getAttribute('data-status').catch(() => null));
+        const body = (await done.innerText().catch(() => '')) || '';
+        const ok = status === s.status && (!s.text || body.includes(s.text));
+        void checkpoint(`route:${s.probe}`, `${s.probe}: HTTP ${s.status}${s.text ? ` with "${s.text}"` : ''}`,
+          async () => `HTTP ${status || '-'}`, { ok: () => ok });
+        if (!ok) ctx.fail(`Route ${s.probe}: got HTTP ${status || 'none'}${s.text && !body.includes(s.text) ? ` without "${s.text}"` : ''}, the page says ${s.status}.`);
+        await sleep(2000);
+      } else if ('reload' in s) {
+        mark('action', 'reload');
+        await page.reload({ waitUntil: 'load' }).catch(() => {});
+        await sleep(s.holdMs ?? 6000);
+      } else {
+        await sleep(s.holdMs);
+      }
+    }
+  };
+}
+
+const RUN_FINISHED = '[data-testid="event-row"][data-event-type="RUN_FINISHED"]';
+const PAIR = (label: string, status: string) => `[data-testid="pair-row"][data-label="useSingleEndpoint ${label}"][data-status="${status}"]`;
+
+export const BACKEND_ACTIONS: Record<string, PageActionHandler> = {
+  // default (BuiltInAgent) and my_agent (HttpAgent -> Claude) both answer; the header probe shows every row as the
+  // page's forwarding rules say; /info lists the keys and an unregistered name throws.
+  'backend-copilot-runtime': backendTake([
+    { prompt: 'What can you do? Answer in one sentence.' },
+    { tap: '[data-testid="tab-my-agent"]', label: 'my_agent tab' },
+    { prompt: 'Say hello in one short sentence.' },
+    { tap: '[data-testid="tab-headers"]', label: 'Header forwarding tab' },
+    { prompt: 'hi' },
+    { expect: '[data-testid="header-table"]:not(:has([data-ok="false"])):not(:has([data-ok="pending"]))', label: 'every forwarded / stripped header as the page says', fail: 'The agent received headers other than the page\'s forwarding rules say (a ✗ row), or none were reported.', timeoutMs: 60000 },
+    { tap: '[data-testid="tab-names"]', label: 'Which name routes tab' },
+    { fetch: 'info', status: 200, label: 'GET /info', text: 'my_agent' },
+    { expect: '[data-testid="caught-error"]', text: 'not found', label: 'useAgent for an unregistered name throws "not found"', fail: 'useAgent({ agentId: "my-agent" }) did not throw the page\'s "not found after runtime sync" error.', timeoutMs: 45000 },
+  ]),
+  // No chat on this page: each documented route is sent and its status compared with the page's tables, then the
+  // provider / handler pairs.
+  'backend-runtime-endpoints': backendTake([
+    { probe: 'info', status: 200 },
+    { probe: 'inspector-metadata', status: 204 },
+    { probe: 'run', status: 200, text: 'RUN_FINISHED' },
+    { probe: 'connect', status: 200 },
+    { probe: 'messages', status: 200 },
+    { probe: 'threads', status: 403 },
+    { probe: 'stop-bad', status: 400 },
+    { probe: 'unknown-agent', status: 404 },
+    { probe: 'single-info', status: 200 },
+    { probe: 'single-run', status: 200, text: 'RUN_FINISHED' },
+    { expect: PAIR('omitted → multi-route', 'connected'), label: 'useSingleEndpoint omitted connects to the multi-route handler', fail: 'The default provider did not connect to the multi-route runtime.', timeoutMs: 30000 },
+    { expect: PAIR('{true} → single-route', 'connected'), label: 'useSingleEndpoint={true} connects to the single-route handler', fail: 'useSingleEndpoint={true} did not connect to the single-route runtime.', timeoutMs: 30000 },
+    { expect: PAIR('{true} → multi-route', 'error'), label: 'useSingleEndpoint={true} against multi-route fails discovery', fail: 'The mismatched pair did not fail as the page says.', timeoutMs: 30000 },
+  ]),
+  // Factory mode: AI SDK and TanStack AI Quick Start agents, then the AI SDK frontend-tool sample really calls
+  // highlightCity in the app.
+  'backend-custom-agent': backendTake([
+    { prompt: 'Say hello in five words.' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED from the AI SDK factory', fail: 'The AI SDK factory run never finished.' },
+    { select: '[data-testid="agent-picker"]', value: 'tanstack-quickstart', label: 'Quick Start · TanStack AI' },
+    { prompt: 'Say hello in five words.' },
+    { expect: RUN_FINISHED, label: 'RUN_FINISHED from the TanStack AI factory', fail: 'The TanStack AI factory run never finished.' },
+    { select: '[data-testid="agent-picker"]', value: 'aisdk-tools', label: 'With Tools · AI SDK' },
+    { prompt: 'Highlight the city Lisbon.' },
+    { expect: '[data-testid="highlighted-city"]', text: 'Lisbon', label: 'frontend tool highlightCity ran (Lisbon)', fail: 'The AI SDK tools sample never called the frontend tool (highlightCity still empty).', timeoutMs: 45000 },
+  ]),
+  // SqliteAgentRunner keeps the thread across a reload; MyRunner's onConcurrentRun "supersede" lets the second run on
+  // a busy thread finish.
+  'backend-agent-runner': backendTake([
+    { prompt: 'Remember the word mango. Reply in one short sentence.' },
+    { reload: true, holdMs: 8000 },
+    { expect: 'text=mango', label: 'transcript restored from the SQLite file after a reload', fail: 'After a reload the thread came back empty: SqliteAgentRunner did not persist it.', timeoutMs: 45000 },
+    { fetch: 'sqlite-messages', status: 200, label: 'GET /threads/:id/messages (SQLite)', text: 'mango' },
+    { tap: '[data-testid="tab-memory"]', label: 'MyRunner + supersede tab', holdMs: 4000 },
+    { tap: '[data-testid="supersede-button"]', label: 'Fire two runs on one thread', holdMs: 2000 },
+    { expect: '[data-testid="supersede"]', text: 'run #2: HTTP 200 · last event RUN_FINISHED', label: 'supersede: the second run finishes', fail: 'With onConcurrentRun "supersede" the second run on the busy thread did not finish.', timeoutMs: 120000 },
+  ]),
+  // useAgent + agent.subscribe on research-agent: the reply, then each of the page's three callbacks fires.
+  'backend-ag-ui': backendTake([
+    { prompt: 'Research the history of the bicycle.' },
+    { expect: '[data-testid="callback-onTextMessageContentEvent"][data-fired="true"]', label: 'onTextMessageContentEvent fired', fail: 'onTextMessageContentEvent never fired.' },
+    { expect: '[data-testid="callback-onToolCallEndEvent"][data-fired="true"]', label: 'onToolCallEndEvent fired', fail: 'onToolCallEndEvent never fired (no tool call in the stream).' },
+    { expect: '[data-testid="callback-onStateChanged"][data-fired="true"]', label: 'onStateChanged fired', fail: 'onStateChanged never fired.' },
+  ]),
+  // Signed in as Alice the agent receives her verified identity; with no token the runtime's onRequest rejects
+  // discovery (401); Bob cannot read Alice's thread.
+  auth: backendTake([
+    { expect: '[data-testid="runtime-status"]', text: 'connected', label: 'signed in: runtime connected', fail: 'Signed in as Alice, the runtime never connected.', timeoutMs: 60000 },
+    { prompt: 'Who am I? State my name and role.' },
+    { expect: '[data-testid="agent-saw-name"]', text: 'Alice', label: 'the agent received Alice\'s identity', fail: 'The agent never received the signed-in identity.', timeoutMs: 30000 },
+    { tap: '[data-testid="who-none"]', label: 'no token', holdMs: 4000 },
+    { expect: '[data-testid="not-connected"]', label: 'no token: discovery rejected', fail: 'With no token the runtime still connected.', timeoutMs: 30000 },
+    { fetch: 'auth-info', status: 401, label: 'GET /info with no token' },
+    { tap: '[data-testid="who-bob"]', label: 'Bob (viewer)', holdMs: 5000 },
+    { fetch: 'auth-foreign', status: 403, label: 'Bob reads Alice\'s thread' },
+  ]),
+};

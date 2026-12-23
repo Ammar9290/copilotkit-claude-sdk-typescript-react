@@ -19,9 +19,6 @@ import { GROUPS as genuiControlled } from "./nav/genui-controlled";
 import { GROUPS as genuiDeclarative } from "./nav/genui-declarative";
 import { GROUPS as genuiOpen } from "./nav/genui-open";
 import { GROUPS as interactivity } from "./nav/interactivity";
-import { GROUPS as intelligence } from "./nav/intelligence";
-import { GROUPS as agUiStreams } from "./nav/ag-ui-streams";
-import { GROUPS as intelligenceFeatures } from "./nav/intelligence-features";
 import { GROUPS as backendRuntime } from "./nav/backend-runtime";
 import { GROUPS as backendDeploy } from "./nav/backend-deploy";
 import { GROUPS as harness } from "./nav/harness";
@@ -71,9 +68,6 @@ export const NAV: NavGroup[] = [
   ...genuiDeclarative,
   ...genuiOpen,
   ...interactivity,
-  ...intelligence,
-  ...agUiStreams,
-  ...intelligenceFeatures,
   ...backendRuntime,
   ...backendDeploy,
   ...harness,

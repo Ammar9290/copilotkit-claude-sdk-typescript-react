@@ -39,27 +39,6 @@
       ]
     },
     {
-      "id": "build-with-agents",
-      "label": "Build with agents",
-      "kind": "guide",
-      "group": "Getting Started",
-      "child": true,
-      "docPath": "build-with-agents",
-      "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [
-        "Not in the team doc; source harness status \"working\" (MCP docs server + skills install exercised) -> ✅."
-      ],
-      "probed": false,
-      "links": [
-        {
-          "clip": "CLT-react-02-BuildWithAgents",
-          "loom": null
-        }
-      ]
-    },
-    {
       "id": "prebuilt-components-chat",
       "label": "CopilotChat",
       "kind": "guide",
@@ -586,6 +565,42 @@
       ]
     },
     {
+      "id": "generative-ui-a2ui-dynamic-schema",
+      "label": "Dynamic Schema A2UI",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/a2ui/dynamic-schema",
+      "reachable": "sidebar",
+      "status": "N/A",
+      "findings": [],
+      "notes": [
+        "2026-12-23: restored (back in the live sidebar, under A2UI). Rebuilt from the live page, which no longer matches the retired code; retired copies removed.",
+        "Seen in the page text, to confirm by probe: the renderers.tsx snippet has no imports and uses helpers it never defines (Card*, Badge, Button, DonutChart, CHART_COLORS, CHART_TOOLTIP_STYLE, useSeenIndices, AnimatedBar; the page says to use your own) and a MyDefinitions type definitions.ts does not export; the provider page.tsx snippet is cut off after </CopilotKit> (no closing `);` / `}`) and has no \"use client\" while passing a catalog of renderer functions; the runtime is not shown. Harness additions are marked ADDED.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
+      "id": "generative-ui-a2ui-fixed-schema",
+      "label": "Fixed Schema A2UI",
+      "kind": "guide",
+      "group": "Generative UI Â· Declarative",
+      "child": true,
+      "docPath": "generative-ui/a2ui/fixed-schema",
+      "reachable": "sidebar",
+      "status": "N/A",
+      "findings": [],
+      "notes": [
+        "2026-12-23: restored (back in the live sidebar, under A2UI). Rebuilt from the live page, which no longer matches the retired code; retired copies removed.",
+        "Seen in the page text, to confirm by probe: renderers.tsx has no imports and names a Definitions type definitions.ts does not export; a2ui-fixed-prompt.ts uses Anthropic.Tool without importing it (type-only); the provider snippet names no agent while the runtime registers only \"a2ui-fixed-schema\" (agent prop ADDED); the runtime's `agent` is never defined. The page now publishes the schema JSON and the backend wiring (runWithClaudeAgentSdk + buildBackendToolServer), which the retired route lacked.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
       "id": "generative-ui-json-render",
       "label": "JSON Render",
       "kind": "guide",
@@ -619,27 +634,6 @@
       "links": [
         {
           "clip": "CLT-react-24-Hashbrown",
-          "loom": null
-        }
-      ]
-    },
-    {
-      "id": "generative-ui-mcp-apps",
-      "label": "MCP Apps",
-      "kind": "guide",
-      "group": "Generative UI Â· Open-ended",
-      "child": true,
-      "docPath": "generative-ui/mcp-apps",
-      "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [
-        "Not in the team doc; source harness \"partial\": the doc's fallback URL https://mcp.excalidraw.com 308-redirects, works with .../mcp -> one-line fix, level 2 -> ✅ (FINDINGS minor note)."
-      ],
-      "probed": false,
-      "links": [
-        {
-          "clip": "CLT-react-25-McpApps",
           "loom": null
         }
       ]
@@ -820,23 +814,6 @@
       ]
     },
     {
-      "id": "webmcp",
-      "label": "WebMCP",
-      "kind": "guide",
-      "group": "Interactivity Â· Human-in-the-loop",
-      "child": true,
-      "docPath": "webmcp",
-      "reachable": "sidebar",
-      "status": "N/A",
-      "findings": [],
-      "notes": [
-        "2026-12-07: live page has code, but it needs a browser exposing document.modelContext (Chrome 149 origin trial or chrome://flags/#enable-webmcp-testing); the CI/probe Chromium lacks it, so CopilotKit no-ops and the page is untestable here -> kept N/A, not filmed.",
-        "2026-12-09: page rewritten (HIGH code drift); it still needs Chrome 149+ with chrome://flags/#enable-webmcp-testing or an origin trial plus Chrome's Model Context Tool Inspector extension, which the CI/probe Chromium lacks -> still N/A, not filmed."
-      ],
-      "probed": false,
-      "links": []
-    },
-    {
       "id": "multi-agent-subagents",
       "label": "Sub-agents",
       "kind": "guide",
@@ -856,174 +833,6 @@
       ]
     },
     {
-      "id": "intelligence-quickstart",
-      "label": "Quickstart",
-      "kind": "guide",
-      "group": "Intelligence Â· Get started",
-      "child": true,
-      "docPath": "intelligence/quickstart",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "AG-UI-Streams",
-      "label": "Overview",
-      "kind": "guide",
-      "group": "Intelligence Â· AG-UI Streams",
-      "child": true,
-      "docPath": "AG-UI-Streams",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-bring-your-own-thread-system",
-      "label": "Bring your own thread system",
-      "kind": "guide",
-      "group": "Intelligence Â· AG-UI Streams",
-      "child": true,
-      "docPath": "intelligence/bring-your-own-thread-system",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-server-side-runs",
-      "label": "Server-side runs",
-      "kind": "guide",
-      "group": "Intelligence Â· AG-UI Streams",
-      "child": true,
-      "docPath": "intelligence/server-side-runs",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "threads-lifecycle",
-      "label": "Thread & History Lifecycle",
-      "kind": "guide",
-      "group": "Intelligence Â· AG-UI Streams",
-      "child": true,
-      "docPath": "threads-lifecycle",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-threads-explained",
-      "label": "Streams & Framework Threads",
-      "kind": "guide",
-      "group": "Intelligence Â· AG-UI Streams",
-      "child": true,
-      "docPath": "intelligence/threads-explained",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "learning",
-      "label": "Overview",
-      "kind": "guide",
-      "group": "Intelligence Â· Automatic Learning",
-      "child": true,
-      "docPath": "learning",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-learned-skills",
-      "label": "Skill delivery",
-      "kind": "guide",
-      "group": "Intelligence Â· Automatic Learning",
-      "child": true,
-      "docPath": "intelligence/learned-skills",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-memories",
-      "label": "User Memories",
-      "kind": "guide",
-      "group": "Intelligence Â· Automatic Learning",
-      "child": true,
-      "docPath": "intelligence/memories",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-trajectories-quickstart",
-      "label": "Quickstart",
-      "kind": "guide",
-      "group": "Intelligence Â· Trajectories",
-      "child": true,
-      "docPath": "intelligence/trajectories-quickstart",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-capture-interactions",
-      "label": "Capture interactions",
-      "kind": "guide",
-      "group": "Intelligence Â· Trajectories",
-      "child": true,
-      "docPath": "intelligence/capture-interactions",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "intelligence-standalone-collector",
-      "label": "Standalone collector",
-      "kind": "guide",
-      "group": "Intelligence Â· Trajectories",
-      "child": true,
-      "docPath": "intelligence/standalone-collector",
-      "reachable": "sidebar",
-      "excluded": "Intelligence page (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
       "id": "backend-copilot-runtime",
       "label": "Copilot Runtime",
       "kind": "guide",
@@ -1031,11 +840,15 @@
       "child": true,
       "docPath": "backend/copilot-runtime",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (Go 1.26+, LangChain naming), no code; my_agent's doc URL http://localhost:8000/ re-pointed to AGENT_URL (QA-RULES §4).",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     },
     {
       "id": "backend-runtime-endpoints",
@@ -1045,11 +858,15 @@
       "child": true,
       "docPath": "backend/runtime-endpoints",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (thread-route authorization text, identifyUser on the /v2 runtime, auth-hook note), no code or documented status changes.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     },
     {
       "id": "backend-custom-agent",
@@ -1059,25 +876,15 @@
       "child": true,
       "docPath": "backend/custom-agent",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "backend-custom-ag-ui-agent",
-      "label": "Write your own AG-UI agent",
-      "kind": "guide",
-      "group": "Backend Â· Runtime",
-      "child": true,
-      "docPath": "backend/custom-ag-ui-agent",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: unchanged since the snapshot. Harness mock-LLM URL default moved off port 3000 to 3370.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     },
     {
       "id": "backend-agent-runner",
@@ -1087,39 +894,15 @@
       "child": true,
       "docPath": "backend/agent-runner",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "backend-message-history",
-      "label": "Message history",
-      "kind": "guide",
-      "group": "Backend Â· Runtime",
-      "child": true,
-      "docPath": "backend/message-history",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "backend-self-managed-agents",
-      "label": "Self-managed agents",
-      "kind": "guide",
-      "group": "Backend Â· Runtime",
-      "child": true,
-      "docPath": "backend/self-managed-agents",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: only prose changed since the snapshot (identifyUser callout reworded, new \"Stored message history\" prose section), no code. Its EchoAgent helper moved into the route folder (custom-ag-ui-agent route removed).",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     },
     {
       "id": "backend-ag-ui",
@@ -1129,25 +912,15 @@
       "child": true,
       "docPath": "backend/ag-ui",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "runtime-server-adapter",
-      "label": "Deploy to any runtime",
-      "kind": "guide",
-      "group": "Backend Â· Runtime",
-      "child": true,
-      "docPath": "runtime-server-adapter",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: unchanged since the snapshot.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     },
     {
       "id": "auth",
@@ -1157,67 +930,15 @@
       "child": true,
       "docPath": "auth",
       "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
       "status": "N/A",
       "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "deploy-agentcore",
-      "label": "AWS AgentCore",
-      "kind": "guide",
-      "group": "Backend Â· Deployment",
-      "child": true,
-      "docPath": "deploy/agentcore",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "deploy-aws-lambda",
-      "label": "AWS Lambda",
-      "kind": "guide",
-      "group": "Backend Â· Deployment",
-      "child": true,
-      "docPath": "deploy/aws-lambda",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "inspector",
-      "label": "Inspector",
-      "kind": "guide",
-      "group": "Backend Â· Debugging",
-      "child": true,
-      "docPath": "inspector",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
-    },
-    {
-      "id": "vs-code-extension",
-      "label": "VS Code Extension",
-      "kind": "guide",
-      "group": "Backend Â· Debugging",
-      "child": true,
-      "docPath": "vs-code-extension",
-      "reachable": "sidebar",
-      "excluded": "Backend sidebar section (QA-RULES §9)",
-      "status": "N/A",
-      "findings": [],
-      "notes": [],
-      "links": []
+      "notes": [
+        "2026-12-23: taken out of the QA-RULES §9 Backend exclusion by the owner's decision (only this and five other Backend pages); recorder entry + BACKEND_ACTIONS step list added.",
+        "Route checked against the live doc 2026-12-23: unchanged since the snapshot.",
+        "Not probed: the local ANTHROPIC_API_KEY was rejected on 2026-12-23 (HTTP 400, credit balance too low), so the probe was stopped (harness trouble, not a finding). Status pending; probe 2 runs once a working key is set."
+      ],
+      "links": [],
+      "probed": false
     }
   ]
 }

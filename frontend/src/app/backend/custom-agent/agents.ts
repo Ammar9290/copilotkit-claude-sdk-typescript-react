@@ -26,7 +26,7 @@ import { openaiText } from "@tanstack/ai-openai";
 import { streamText } from "ai";
 import { z } from "zod";
 
-const MOCK_LLM_URL = `http://localhost:${process.env.PORT ?? 3000}/api/copilotkit-custom-agent-llm`;
+const MOCK_LLM_URL = `http://localhost:${process.env.PORT ?? 3370}/api/copilotkit-custom-agent-llm`; // CHANGED: was ?? 3000; this harness serves on 3370 (QA-RULES §4)
 
 // #region aisdk-quickstart
 const aisdkQuickstart = new BuiltInAgent({

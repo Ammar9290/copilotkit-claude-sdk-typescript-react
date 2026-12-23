@@ -23,18 +23,6 @@ export const GROUPS: NavGroup[] = [
         hasDemo: true,
         agentId: "default",
       },
-      {
-        path: "/build-with-agents",
-        title: "Build with agents",
-        docPath: "/claude-sdk-typescript/build-with-agents",
-        summary:
-          "The CopilotKit MCP docs server (https://mcp.copilotkit.ai/mcp) wired into a Claude Agent SDK agent as an mcpServers entry, answering the page's own search-docs acceptance prompt. Skills install checked from the CLI.",
-        status: "working",
-        statusNote:
-          "Editor-specific setup tabs are not runnable here; the MCP server and `npx skills add` were exercised (skills install takes ~275 s on Windows and installs 9 skills, not the 2 the page describes).",
-        hasDemo: true,
-        agentId: "build-with-agents",
-      },
     ],
   },
   {
